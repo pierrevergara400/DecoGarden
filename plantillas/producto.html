@@ -70,7 +70,7 @@
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": "{{ENVIO_VALOR}}",
+          "value": "0",
           "currency": "USD"
         },
         "shippingDestination": {
@@ -115,8 +115,8 @@
 
   <div class="marquee-bar" aria-hidden="true">
     <div class="track">
-      <span>{{ENVIO_TAG}}</span><span>·</span><span>A domicilio en {{DOMICILIO_TXT}} o a tu oficina de {{TRANSPORTISTA}}</span><span>·</span><span>Envíos miércoles y viernes</span><span>·</span><span>Garantía de llegada sana</span><span>·</span><span>30 días de acompañamiento por WhatsApp</span><span>·</span><span>Guía de cuidado incluida</span><span>·</span>
-      <span>{{ENVIO_TAG}}</span><span>·</span><span>A domicilio en {{DOMICILIO_TXT}} o a tu oficina de {{TRANSPORTISTA}}</span><span>·</span><span>Envíos miércoles y viernes</span><span>·</span><span>Garantía de llegada sana</span><span>·</span><span>30 días de acompañamiento por WhatsApp</span><span>·</span><span>Guía de cuidado incluida</span><span>·</span>
+      <span>{{ENVIO_TAG}}</span><span>·</span><span>A domicilio en {{DOMICILIO_TXT}} o a tu oficina de {{TRANSPORTISTA}}</span><span>·</span><span>Despachos {{DIAS_DESPACHO}}</span><span>·</span><span>Garantía de llegada sana</span><span>·</span><span>30 días de acompañamiento por WhatsApp</span><span>·</span><span>Guía de cuidado incluida</span><span>·</span>
+      <span>{{ENVIO_TAG}}</span><span>·</span><span>A domicilio en {{DOMICILIO_TXT}} o a tu oficina de {{TRANSPORTISTA}}</span><span>·</span><span>Despachos {{DIAS_DESPACHO}}</span><span>·</span><span>Garantía de llegada sana</span><span>·</span><span>30 días de acompañamiento por WhatsApp</span><span>·</span><span>Guía de cuidado incluida</span><span>·</span>
     </div>
   </div>
 
@@ -146,7 +146,6 @@
             <em>{{PRECIO}}</em>
           </span>
         </button>
-{{COMBO}}
         <div class="trust-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3Z" />
@@ -235,8 +234,9 @@
           <div class="process-n">04</div>
           <div>
             <h3>Lo recibes</h3>
-            <p>A domicilio si vives en {{DOMICILIO_TXT}}, al día siguiente del despacho. En el resto del país lo retiras en la oficina de {{TRANSPORTISTA}} de tu
-              ciudad. Salidas miércoles y viernes, 48 a 72h.</p>
+            <p>A domicilio si vives en {{DOMICILIO_TXT}}: llega {{PLAZO_DOMICILIO}} después del despacho. En el resto del
+              país lo retiras en la oficina de {{TRANSPORTISTA}} de tu ciudad, y tarda {{PLAZO_OFICINA}}. Despachamos
+              {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día.</p>
           </div>
         </div>
         <div class="process-step">
@@ -314,7 +314,7 @@
       </svg>
       Comprar ahora — {{PRECIO}}
     </button>
-    <div class="micro">{{ENVIO_TAG}} · Domicilio en {{DOMICILIO_TXT}} u oficina de {{TRANSPORTISTA}} · Envíos {{DIAS_DESPACHO}}</div>
+    <div class="micro">{{ENVIO_TAG}} · Domicilio en {{DOMICILIO_TXT}} u oficina de {{TRANSPORTISTA}} · Despachos {{DIAS_DESPACHO}}</div>
   </section>
 
   <section class="blk">
@@ -408,8 +408,9 @@
     <span>Escríbeme</span>
   </a>
 
-  <!-- Pasarela de pedido. Tres pasos, y el medidor de envío gratis visible en
-       los tres: el pedido llega a $60 sumando piezas, no adivinando. -->
+  <!-- Pasarela de pedido. Tres pasos: qué llevas, a dónde va y cómo pagas. El
+       precio de cada bonsái ya incluye el envío, así que el total es la suma
+       de los árboles. -->
   <div class="checkout-overlay" id="checkoutOverlay" hidden>
     <div class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" tabindex="-1">
       <button type="button" class="checkout-close" id="checkoutClose" aria-label="Cerrar">
@@ -433,15 +434,6 @@
            paso a paso con reportValidity(). -->
       <form id="checkoutForm" class="checkout-form" novalidate>
         <div class="checkout-body" id="checkoutBody">
-          <div class="ship-meter" id="shipMeter">
-            <p class="ship-meter-msg" id="shipMeterMsg"></p>
-            <div class="ship-meter-track" id="shipMeterTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100"
-              aria-label="Progreso hacia el envío gratis">
-              <span class="ship-meter-fill" id="shipMeterFill"></span>
-            </div>
-            <p class="ship-meter-foot" id="shipMeterFoot"></p>
-          </div>
-
           <section class="checkout-step" data-step="1">
             <ul class="order-list" id="orderList" aria-label="Bonsáis de tu pedido"></ul>
             <p class="addons-title">Suma otro bonsái</p>
@@ -478,7 +470,7 @@
               <label class="payment-option">
                 <input type="radio" name="entrega" value="oficina">
                 <span>Paso a retirarlo
-                  <em>En la oficina de {{TRANSPORTISTA}} que te quede cerca. Misma tarifa.</em>
+                  <em>En la oficina de {{TRANSPORTISTA}} que te quede cerca. Mismo precio.</em>
                 </span>
               </label>
             </div>
@@ -535,7 +527,7 @@
         <div class="checkout-foot">
           <ul class="checkout-desglose">
             <li><span id="dgSubtotalLabel">Subtotal</span><b id="dgSubtotal">{{PRECIO}}</b></li>
-            <li><span id="dgEnvioLabel">Envío a todo el Ecuador</span><b id="dgEnvio">{{ENVIO_LINEA}}</b></li>
+            <li><span id="dgEnvioLabel">Envío a todo el Ecuador</span><b id="dgEnvio"><span class="free">Incluido</span></b></li>
             <li class="total"><span>Total</span><b id="dgTotal">{{ENVIO_TOTAL}}</b></li>
           </ul>
           <div class="checkout-actions">
@@ -568,7 +560,6 @@
   <script>
     (function () {
       const PRODUCTO = {{PRODUCTO_JS}};
-      const ENVIO = {{ENVIO_JS}};
       const PIEZA = {{PIEZA_JS}};        // el bonsái de esta página
       const SUMABLES = {{SUMABLES_JS}};  // el resto del catálogo disponible
       const OFICINAS = {{OFICINAS_JS}};  // ciudad -> puntos de retiro de {{TRANSPORTISTA}}
@@ -658,11 +649,6 @@
       const sumablesVacio = document.getElementById('addonsEmpty');
       const sumablesMas = document.getElementById('addonsMore');
       const recap = document.getElementById('checkoutRecap');
-      const medidor = document.getElementById('shipMeter');
-      const medidorMsg = document.getElementById('shipMeterMsg');
-      const medidorPista = document.getElementById('shipMeterTrack');
-      const medidorRelleno = document.getElementById('shipMeterFill');
-      const medidorPie = document.getElementById('shipMeterFoot');
       const campoDireccion = document.getElementById('campoDireccion');
       const campoOficina = document.getElementById('campoOficina');
       const bloqueModo = document.getElementById('bloqueModo');
@@ -676,63 +662,31 @@
       const btnVolver = document.getElementById('checkoutBack');
       const fallback = document.getElementById('checkoutFallback');
 
-      const ICONO_CAJA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h13v9H3zM16 11h3.5l1.5 3v3h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>';
-      const ICONO_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>';
       const ICONO_MAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>';
       const ICONO_QUITAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
       let paso = 1;
       let verTodos = false;
-      let envioEraGratis = false; // para pulsar el medidor solo al cruzar el umbral
       let recienSumado = null;    // id de la pieza que acaba de entrar al pedido
       const pedido = [PIEZA];
 
-      const dinero = (n) => '$' + (Math.round(n * 100) / 100);
+      // Como se escriben los precios en el catálogo: "$30,99", y "$70" si es
+      // redondo. El envío ya va dentro de cada precio, así que el total es la
+      // suma de los árboles y no hay más cuentas que hacer.
+      const dinero = (n) => {
+        const r = Math.round(n * 100) / 100;
+        return '$' + (Number.isInteger(r) ? String(r) : r.toFixed(2).replace('.', ','));
+      };
       const subtotal = () => pedido.reduce((t, p) => t + p.precio, 0);
-      const envioGratis = () => subtotal() >= ENVIO.gratisDesde;
-      const costoEnvio = () => (envioGratis() ? 0 : ENVIO.costo);
-      const total = () => subtotal() + costoEnvio();
-      const falta = () => Math.max(0, ENVIO.gratisDesde - subtotal());
+      const total = subtotal;
       const enPedido = (id) => pedido.some(p => p.id === id);
 
-      // Lo que todavía se puede sumar. Arriba va un solo recomendado —el más
-      // barato que ya cierra la brecha— y detrás el resto de menor a mayor
-      // precio. Poner arriba a todos los que la cierran arruinaba las páginas
-      // baratas: quien mira un bonsái de $20 se topaba con tres de $45 o más.
+      // Lo que todavía se puede sumar, de menor a mayor precio.
       function sumablesOrdenados() {
-        const disponibles = SUMABLES
+        return SUMABLES
           .filter(p => !enPedido(p.id))
           .slice()
           .sort((a, b) => a.precio - b.precio);
-        const brecha = falta();
-        const recomendado = brecha > 0
-          ? disponibles.find(p => p.precio >= brecha)
-          : null;
-        if (!recomendado) return disponibles;
-        return [recomendado, ...disponibles.filter(p => p !== recomendado)];
-      }
-
-      function pintarMedidor() {
-        const libre = envioGratis();
-        const pct = Math.min(100, Math.round((subtotal() / ENVIO.gratisDesde) * 100));
-        medidor.classList.toggle('is-free', libre);
-        // Solo en el salto de "no llega" a "llega". Si se pulsara en cada
-        // repintado, el medidor temblaría con cada tecla del formulario.
-        if (libre && !envioEraGratis) {
-          medidor.classList.remove('celebra');
-          void medidor.offsetWidth; // reinicia la animación si se repite
-          medidor.classList.add('celebra');
-        }
-        envioEraGratis = libre;
-        medidorRelleno.style.width = pct + '%';
-        medidorPista.setAttribute('aria-valuenow', String(pct));
-        if (libre) {
-          medidorMsg.innerHTML = ICONO_OK + `<span>Envío gratis desbloqueado — te ahorras $${ENVIO.costo}</span>`;
-          medidorPie.textContent = `Tu pedido pasa de $${ENVIO.gratisDesde}, así que la entrega corre por nuestra cuenta.`;
-        } else {
-          medidorMsg.innerHTML = ICONO_CAJA + `<span>Te faltan <b>${dinero(falta())}</b> para el envío gratis</span>`;
-          medidorPie.textContent = `Hoy el envío suma $${ENVIO.costo}. Desde $${ENVIO.gratisDesde} en un mismo pedido, va gratis.`;
-        }
       }
 
       function pintarPedido() {
@@ -750,29 +704,19 @@
 
       function pintarSumables() {
         const lista = sumablesOrdenados();
-        const brecha = falta();
 
         sumablesVacio.hidden = lista.length > 0;
-        sumablesSub.textContent = envioGratis()
-          ? 'Ya tienes el envío gratis: cualquier bonsái que sumes viaja en la misma caja sin costo extra.'
-          : 'Van todos en el mismo envío. Con uno más el pedido suele pasar los $' + ENVIO.gratisDesde + '.';
-
-        // Marcamos uno solo: el que sumablesOrdenados() dejó de primero. Si se
-        // marcan todos los que cierran la brecha, el distintivo no señala nada.
-        const recomendado = brecha > 0 && lista.length && lista[0].precio >= brecha
-          ? lista[0].id
-          : null;
+        sumablesSub.textContent =
+          'Viajan juntos, en la misma caja. Cada precio ya incluye el envío: lo que ves es lo que pagas.';
 
         const visibles = verTodos ? lista : lista.slice(0, VISIBLES);
         listaSumables.innerHTML = visibles.map(p => {
-          const libera = p.id === recomendado;
           return `
-          <li class="addon-row${libera ? ' is-key' : ''}">
+          <li class="addon-row">
             <img src="${p.imagen}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
             <div class="addon-text">
               <strong>${p.nombre}</strong>
               <span>${p.nota}</span>
-              ${libera ? '<span class="addon-flag">Con este, envío gratis</span>' : ''}
             </div>
             <button type="button" class="addon-add" data-sumar="${p.id}" aria-label="Añadir ${p.nombre} por ${dinero(p.precio)}">
               ${ICONO_MAS}${dinero(p.precio)}
@@ -832,11 +776,15 @@
         if (!ciudad) {
           notaEntrega.textContent = 'Elige tu ciudad y te digo cómo llega.';
         } else if (modo === 'domicilio') {
-          notaEntrega.textContent = `Te lo llevamos hasta la puerta en ${ciudad}. Salimos {{DIAS_DESPACHO}} desde `
-            + 'San Antonio de Ibarra y llega en {{PLAZO_DOMICILIO}}; te confirmamos el día por WhatsApp.';
+          notaEntrega.textContent = `Te lo llevamos hasta la puerta en ${ciudad}: llega {{PLAZO_DOMICILIO}} después `
+            + 'del despacho. Despachamos {{DIAS_DESPACHO}} desde San Antonio de Ibarra; si confirmas antes de las '
+            + '{{HORA_CORTE}}, sale ese mismo día. Te avisamos por WhatsApp.';
         } else if (enOficina) {
-          notaEntrega.textContent = `Lo despachamos con {{TRANSPORTISTA}} a ${ciudad} y te pasamos la guía por `
-            + 'WhatsApp para que lo retires. Salidas {{DIAS_DESPACHO}}, {{PLAZO_OFICINA}}.';
+          // Donde también hay domicilio el paquete llega igual de rápido a la oficina
+          const plazo = conDomicilio ? '{{PLAZO_DOMICILIO}}' : '{{PLAZO_OFICINA}}';
+          notaEntrega.textContent = `Lo despachamos con {{TRANSPORTISTA}} a ${ciudad}: tarda ${plazo} desde el `
+            + 'despacho y te pasamos la guía por WhatsApp para que lo retires. Despachamos {{DIAS_DESPACHO}}; si '
+            + 'confirmas antes de las {{HORA_CORTE}}, sale ese mismo día.';
         } else {
           notaEntrega.textContent = `En ${ciudad} puedes recibirlo en tu casa o pasar a retirarlo. Elige arriba.`;
         }
@@ -879,9 +827,6 @@
           modo === 'domicilio' ? `Envío a domicilio en ${ciudad}`
             : modo === 'oficina' ? `Envío a {{TRANSPORTISTA}} de ${ciudad}`
               : 'Envío a todo el Ecuador';
-        document.getElementById('dgEnvio').innerHTML = envioGratis()
-          ? `<span class="was">$${ENVIO.costo}</span><span class="free">Gratis</span>`
-          : dinero(ENVIO.costo);
         document.getElementById('dgTotal').textContent = dinero(total());
       }
 
@@ -889,11 +834,10 @@
         recap.innerHTML = pedido
           .map(p => `<li><span>${p.nombre}</span><b>${dinero(p.precio)}</b></li>`)
           .join('') +
-          `<li><span>Envío</span><b>${envioGratis() ? 'Gratis' : dinero(ENVIO.costo)}</b></li>`;
+          '<li><span>Envío</span><b>Incluido</b></li>';
       }
 
       function refrescar() {
-        pintarMedidor();
         pintarPedido();
         pintarSumables();
         pintarTotales();
@@ -974,19 +918,6 @@
         btn.addEventListener('click', abrirCheckout);
       });
 
-      // El combo de la página: suma el compañero al pedido y abre la pasarela
-      // con los dos dentro.
-      const combo = document.querySelector('[data-combo]');
-      if (combo) {
-        combo.querySelector('[data-combo-abrir]').addEventListener('click', () => {
-          const companero = SUMABLES.find(p => p.id === combo.dataset.combo);
-          if (companero && !enPedido(companero.id)) {
-            pedido.push(companero);
-            recienSumado = companero.id;
-          }
-          abrirCheckout();
-        });
-      }
       document.getElementById('checkoutClose').addEventListener('click', cerrarCheckout);
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !overlay.hidden) cerrarCheckout();
@@ -1062,9 +993,7 @@
         let msg = 'Hola DecoGarden, quiero hacer este pedido:\n';
         msg += pedido.map(p => `• ${p.nombre} — ${dinero(p.precio)}`).join('\n') + '\n';
         msg += `Subtotal: ${dinero(subtotal())}\n`;
-        msg += envioGratis()
-          ? `Envío: gratis (el pedido pasa de $${ENVIO.gratisDesde})\n`
-          : `Envío: $${ENVIO.costo}\n`;
+        msg += 'Envío: incluido en el precio\n';
         msg += `Total: ${dinero(total())}\n`;
         msg += `Nombre: ${datos.get('nombre')}\n`;
         msg += `WhatsApp: ${datos.get('telefono')}\n`;
@@ -1126,7 +1055,7 @@
       });
 
       // Primer pintado: los totales del pie ya vienen del servidor, pero el
-      // medidor y las listas necesitan existir antes de que alguien abra el modal.
+      // pedido y las listas necesitan existir antes de que alguien abra el modal.
       refrescar();
     })();
   </script>

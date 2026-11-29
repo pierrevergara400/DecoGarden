@@ -6,9 +6,10 @@
     "domicilio": [
       "Quito"
     ],
-    "diasDespacho": "miércoles y viernes",
+    "diasDespacho": "de lunes a miércoles",
+    "horaCorte": "12:00",
     "plazoDomicilio": "24 horas",
-    "plazoOficina": "48 a 72 horas",
+    "plazoOficina": "hasta 72 horas",
     "origen": "San Antonio de Ibarra"
   },
   "ciudades": [

@@ -79,22 +79,28 @@ const tabs = document.querySelectorAll('.filter-tab');
 const moreWrap = document.querySelector('.more-wrap');
 const moreBtn = document.getElementById('verMas');
 
-// Reglas de envío vigentes. Un solo lugar: la tarjeta, el schema y los textos
-// del sitio salen todos de aquí para que no se contradigan entre sí.
-const ENVIO = { costo: 6, gratisDesde: 60 };
+// Reglas de envío vigentes. Desde el 29/11/2026 el precio de cada bonsái ya
+// incluye el envío a cualquier ciudad del país, igual que en WhatsApp y en los
+// anuncios: no hay recargo ni umbral. Lo mismo en scripts/generar_productos.py.
+const ENVIO = { incluido: true, etiqueta: 'Envío incluido' };
 
+// "$30,99" -> 30.99. Los precios se escriben con coma decimal, como en el resto
+// de canales; uno con punto ("$30.99") también se lee bien.
 function precioNumerico(precio) {
-  const n = parseFloat(String(precio || '').replace(/[^0-9.]/g, ''));
+  const limpio = String(precio || '').replace(/[^0-9.,]/g, '').replace(',', '.');
+  const n = parseFloat(limpio);
   return Number.isFinite(n) ? n : 0;
 }
 
-// Un pedido de una sola pieza paga envío hasta llegar al umbral
-function envioGratis(precio) {
-  return precioNumerico(precio) >= ENVIO.gratisDesde;
+// Para los datos estructurados, que piden punto decimal: "30.99" o "70"
+function precioSchema(precio) {
+  const n = Math.round(precioNumerico(precio) * 100) / 100;
+  if (!n) return '';
+  return Number.isInteger(n) ? String(n) : n.toFixed(2);
 }
 
-function etiquetaEnvio(precio) {
-  return envioGratis(precio) ? 'Envío gratis' : `+ $${ENVIO.costo} de envío`;
+function etiquetaEnvio() {
+  return ENVIO.etiqueta;
 }
 
 // Campos sin los que una tarjeta no se puede mostrar de forma confiable
@@ -182,7 +188,7 @@ function renderCatalog() {
       <div class="info">
         <div class="card-tags">
           <span class="chip">${item.categoria === 'entrada' ? 'Para empezar' : 'De colección'}</span>
-          <span class="ship-tag ${envioGratis(item.precio) ? 'free' : 'paid'}">${etiquetaEnvio(item.precio)}</span>
+          <span class="ship-tag free">${etiquetaEnvio()}</span>
         </div>
         ${titulo}
         <div class="meta">${item.especie} · ${item.altura} · ${item.edad}</div>
@@ -237,7 +243,7 @@ function injectCatalogSchema(items) {
           offers: {
             '@type': 'Offer',
             priceCurrency: 'USD',
-            price: (item.precio || '').replace(/[^0-9.]/g, ''),
+            price: precioSchema(item.precio),
             availability: sold.test(item.badgeTexto || '')
               ? 'https://schema.org/OutOfStock'
               : 'https://schema.org/InStock',
@@ -246,7 +252,7 @@ function injectCatalogSchema(items) {
               '@type': 'OfferShippingDetails',
               shippingRate: {
                 '@type': 'MonetaryAmount',
-                value: envioGratis(item.precio) ? '0' : String(ENVIO.costo),
+                value: '0', // incluido en el precio
                 currency: 'USD'
               },
               shippingDestination: {

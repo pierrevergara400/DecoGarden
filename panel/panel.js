@@ -685,7 +685,7 @@ function detalleColeccion(c) {
       ${campo(c, 'nombre', 'Nombre', { pista: 'ej. Colección Cítricos' })}
       ${campo(c, 'articulo', 'Artículo', { lista: [['la', 'la (la Colección…)'], ['el', 'el (el Set…)']], pista: 'para el mensaje de WhatsApp' })}
       ${campo(c, 'precio', 'Precio', { pista: 'con el $' })}
-      ${campo(c, 'detallePrecio', 'Bajo el precio', { pista: 'ej. tres bonsáis · envío gratis' })}
+      ${campo(c, 'detallePrecio', 'Bajo el precio', { pista: 'ej. tres bonsáis · envío incluido' })}
       ${campo(c, 'imagen', 'Foto', { ancho: true, pista: 'si nombra productos, se usan sus fotos' })}
       ${campo(c, 'descripcion', 'Descripción', { ancho: true, filas: 3 })}
       <div class="ad-campo ancho">

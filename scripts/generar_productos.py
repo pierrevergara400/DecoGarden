@@ -389,9 +389,11 @@ def bloque_specs(producto, specs_extra):
 
 
 # --- Reglas de envío -------------------------------------------------------
-# Mismos números que ENVIO en app.js. Si cambian, cámbialos en los dos sitios.
-ENVIO_COSTO = 6
-ENVIO_GRATIS_DESDE = 60
+# Desde el 29/11/2026 hay una sola política de precios en todos los canales: el
+# precio de cada bonsái ya incluye el envío a cualquier ciudad del país. No hay
+# recargo ni umbral de envío gratis, y por eso la web no hace cuentas de envío:
+# lo dice ("Envío incluido") y suma solo los precios. Lo mismo en app.js.
+ENVIO_ETIQUETA = "Envío incluido"
 
 # Cómo se entrega. Vive en envios.json porque cambia por motivos de negocio
 # —un transportista nuevo, una ciudad más— y no debería obligar a tocar código.
@@ -400,6 +402,7 @@ ENTREGA = ENVIOS.get("entrega", {})
 TRANSPORTISTA = ENTREGA.get("transportista", "nuestro transportista")
 CIUDADES_DOMICILIO = ENTREGA.get("domicilio", [])
 DIAS_DESPACHO = ENTREGA.get("diasDespacho", "")
+HORA_CORTE = ENTREGA.get("horaCorte", "")
 PLAZO_DOMICILIO = ENTREGA.get("plazoDomicilio", "")
 PLAZO_OFICINA = ENTREGA.get("plazoOficina", "")
 
@@ -431,32 +434,39 @@ ENTREGA_RESUMEN = (
 
 
 def precio_num(precio):
+    """"$30,99" -> 30.99. Igual que precioNumerico() en app.js.
+
+    Los precios se escriben como en WhatsApp y en los anuncios, con coma
+    decimal. Un precio con punto ("$30.99") también se lee bien; lo que no se
+    admite es el punto de miles, que en un bonsái no hace falta.
+    """
+    limpio = re.sub(r"[^0-9.,]", "", precio or "").replace(",", ".")
     try:
-        return float(re.sub(r"[^0-9.]", "", precio or ""))
+        return float(limpio)
     except ValueError:
         return 0.0
 
 
-def envio_gratis(precio):
-    """Una sola pieza solo viaja gratis si por sí sola pasa el umbral."""
-    return precio_num(precio) >= ENVIO_GRATIS_DESDE
+def dinero(n):
+    """30.99 -> "$30,99" y 70 -> "$70": como se escribe en catalog.json."""
+    n = round(n, 2)
+    if n == int(n):
+        return f"${int(n)}"
+    return f"${n:.2f}".replace(".", ",")
 
 
-def etiqueta_envio(precio):
-    return "Envío gratis" if envio_gratis(precio) else f"+ ${ENVIO_COSTO} de envío"
+def precio_schema(precio):
+    """Para los datos estructurados, que piden punto decimal: "30.99"."""
+    n = round(precio_num(precio), 2)
+    return str(int(n)) if n == int(n) else f"{n:.2f}"
 
 
-def nota_envio(precio):
-    if envio_gratis(precio):
-        return (
-            f"Envío gratis a todo el Ecuador: este bonsái ya pasa el umbral de "
-            f"${ENVIO_GRATIS_DESDE}. Llega {ENTREGA_RESUMEN}."
-        )
-    faltan = ENVIO_GRATIS_DESDE - precio_num(precio)
-    return (
-        f"Envío ${ENVIO_COSTO} por pedido: llega {ENTREGA_RESUMEN}. Te faltan "
-        f"${faltan:g} para que viaje gratis, y puedes sumar otro bonsái al confirmar."
-    )
+def etiqueta_envio():
+    return ENVIO_ETIQUETA
+
+
+def nota_envio():
+    return f"El envío ya está incluido en el precio: llega {ENTREGA_RESUMEN}."
 
 
 VENDIDO = re.compile(r"vendid|agotad|reservad", re.I)
@@ -489,10 +499,9 @@ def pieza_js(pid, producto, cortos):
 def bloque_sumables(pid, catalogo, cortos):
     """El resto del catálogo disponible, para que el pedido pueda crecer.
 
-    Sin esto la pasarela solo sabe vender una pieza, y como diez de doce bonsáis
-    valen menos que el umbral, el envío gratis sería una promesa inalcanzable:
-    ningún pedido podría llegar. Van ordenados por precio; la pasarela los
-    reordena en vivo para poner arriba al que cierra la brecha.
+    Sin esto la pasarela solo sabe vender una pieza, y quien quiere uno para
+    regalar y otro para su casa tendría que pedir dos veces. Van ordenados de
+    menor a mayor precio.
     """
     lista = [
         pieza_js(otro, prod, cortos)
@@ -501,99 +510,6 @@ def bloque_sumables(pid, catalogo, cortos):
     ]
     lista.sort(key=lambda p: p["precio"])
     return lista
-
-
-def total_envio(precio):
-    total = precio_num(precio) if envio_gratis(precio) else precio_num(precio) + ENVIO_COSTO
-    return f"${total:g}"
-
-
-def elegir_combo(pid, producto, catalogo):
-    """El bonsái que, sumado a este, deja el envío en cero.
-
-    Es la misma recomendación que ya hace la pasarela cuando abres el pedido; lo
-    único que cambia es que ahora se ve antes de abrirla. Que salga en la página
-    y no dentro del modal importa: la decisión de gastar treinta dólares más se
-    toma mirando el árbol, no en un formulario a medio llenar.
-
-    Elegimos el más barato que cierre la brecha, no el que más suba el pedido.
-    El más caro dejaría más margen, pero convierte peor y se nota que empuja.
-    """
-    if VENDIDO.search(producto.get("badgeTexto") or ""):
-        return None  # no hay combo que ofrecer sobre algo que ya no está
-    brecha = ENVIO_GRATIS_DESDE - precio_num(producto["precio"])
-    if brecha <= 0:
-        return None  # ya tiene envío gratis: el combo no ahorraría nada
-
-    candidatos = sorted(
-        (
-            (otro, prod)
-            for otro, prod in catalogo.items()
-            if otro != pid and not VENDIDO.search(prod.get("badgeTexto") or "")
-        ),
-        key=lambda par: precio_num(par[1]["precio"]),
-    )
-    for otro, prod in candidatos:
-        if precio_num(prod["precio"]) >= brecha:
-            return otro, prod
-    return None
-
-
-def pieza_combo(nombre, prod):
-    return (
-        '        <div class="combo-pieza">\n'
-        '          <img src="{src}" alt="{alt}" width="88" height="88" '
-        'loading="lazy" decoding="async">\n'
-        '          <span class="combo-nombre">{nombre}</span>\n'
-        '          <span class="combo-precio">{precio}</span>\n'
-        '        </div>'
-    ).format(
-        src=esc(prod["imagen"]),
-        alt=esc(prod["nombre"]),
-        nombre=esc(nombre),
-        precio=esc(prod["precio"]),
-    )
-
-
-def bloque_combo(pid, producto, catalogo, cortos):
-    """La tarjeta del combo: los dos árboles y lo que cuesta llevárselos.
-
-    Se arma aquí y no en el navegador para que exista en el HTML. Es parte de la
-    oferta de la página, y lo que solo aparece después de ejecutar un script no
-    lo ve ni un buscador ni quien llegue con la conexión a medias.
-
-    El texto no promete un descuento que no existe: los dos árboles cuestan lo
-    que cuestan. Lo que se ahorra es el envío, y eso es lo que dice.
-    """
-    elegido = elegir_combo(pid, producto, catalogo)
-    if not elegido:
-        return ""
-
-    otro_id, companero = elegido
-    juntos = precio_num(producto["precio"]) + precio_num(companero["precio"])
-    este = pieza_combo(nombre_corto(pid, producto, cortos), producto)
-    otro = pieza_combo(nombre_corto(otro_id, companero, cortos), companero)
-
-    return f"""      <div class="combo" data-combo="{esc(otro_id)}">
-        <div class="combo-cabecera">
-          <span class="combo-etiqueta">Combo</span>
-          <h3>Llévate los dos y la entrega corre por nuestra cuenta</h3>
-        </div>
-        <div class="combo-piezas">
-{este}
-          <span class="combo-mas" aria-hidden="true">+</span>
-{otro}
-        </div>
-        <div class="combo-cuentas">
-          <span class="combo-total">Los dos: <b>${juntos:g}</b></span>
-          <span class="combo-envio">envío gratis</span>
-        </div>
-        <p class="combo-letra">Un pedido de ${ENVIO_GRATIS_DESDE} o más viaja sin coste de entrega. Por separado,
-          cada uno sumaría ${ENVIO_COSTO} de envío.</p>
-        <button type="button" class="btn btn-ghost combo-btn" data-combo-abrir>
-          Llevar los dos — ${juntos:g}
-        </button>
-      </div>"""
 
 
 def opciones_ciudad():
@@ -611,12 +527,9 @@ def opciones_ciudad():
     return "\n".join(partes)
 
 
-def bloque_badge(badge, precio):
+def bloque_badge(badge):
     """El badge manual manda; si no hay, se muestra la regla de envío."""
-    if not badge:
-        badge = etiqueta_envio(precio)
-    clase = "save-tag" if envio_gratis(precio) else "save-tag ship-paid"
-    return f'          <span class="{clase}">{esc(badge)}</span>'
+    return f'          <span class="save-tag">{esc(badge or etiqueta_envio())}</span>'
 
 
 def bloque_porque(tarjetas):
@@ -735,14 +648,12 @@ def generar(pid, datos, catalogo, con_pagina, cortos, plantilla):
         "{{EYEBROW}}": esc(eyebrow),
         "{{H1}}": h1,
         "{{PRECIO}}": esc(precio),
-        "{{PRECIO_NUM}}": re.sub(r"[^0-9.]", "", precio),
+        "{{PRECIO_NUM}}": precio_schema(precio),
         "{{BENEFICIOS}}": bloque_beneficios(datos["beneficios"]),
-        "{{BADGE_PRECIO}}": bloque_badge(datos.get("badgePrecio"), precio),
-        "{{ENVIO_TAG}}": esc(etiqueta_envio(precio)),
-        "{{ENVIO_NOTA}}": esc(nota_envio(precio)),
-        "{{ENVIO_LINEA}}": "Gratis" if envio_gratis(precio) else f"${ENVIO_COSTO}",
-        "{{ENVIO_TOTAL}}": total_envio(precio),
-        "{{ENVIO_VALOR}}": "0" if envio_gratis(precio) else str(ENVIO_COSTO),
+        "{{BADGE_PRECIO}}": bloque_badge(datos.get("badgePrecio")),
+        "{{ENVIO_TAG}}": esc(etiqueta_envio()),
+        "{{ENVIO_NOTA}}": esc(nota_envio()),
+        "{{ENVIO_TOTAL}}": dinero(precio_num(precio)),
         "{{SPECS}}": bloque_specs(producto, datos.get("specsExtra", {})),
         "{{RESUMEN}}": esc(datos["resumen"]),
         "{{POR_QUE}}": bloque_porque(datos["porQue"]),
@@ -756,17 +667,15 @@ def generar(pid, datos, catalogo, con_pagina, cortos, plantilla):
         "{{CANAL}}": bloque_canal(),
         # Literales JS seguros (json.dumps escapa comillas y acentos correctamente)
         "{{PRODUCTO_JS}}": json.dumps(datos.get("nombreCorto", nombre), ensure_ascii=False),
-        "{{ENVIO_JS}}": json.dumps(
-            {"costo": ENVIO_COSTO, "gratisDesde": ENVIO_GRATIS_DESDE},
-            ensure_ascii=False,
-        ),
         # El pedido arranca con esta pieza y puede crecer con las demás
         "{{PIEZA_JS}}": json.dumps(pieza_js(pid, producto, cortos), ensure_ascii=False),
-        "{{COMBO}}": bloque_combo(pid, producto, catalogo, cortos),
         "{{TRANSPORTISTA}}": esc(TRANSPORTISTA),
         "{{DOMICILIO_TXT}}": esc(DOMICILIO_TXT),
         "{{ENTREGA_RESUMEN}}": esc(ENTREGA_RESUMEN),
+        # Estas marcas también valen dentro de los textos de productos.json (las
+        # preguntas frecuentes, por ejemplo): por eso van después de los bloques.
         "{{DIAS_DESPACHO}}": esc(DIAS_DESPACHO),
+        "{{HORA_CORTE}}": esc(HORA_CORTE),
         "{{PLAZO_DOMICILIO}}": esc(PLAZO_DOMICILIO),
         "{{PLAZO_OFICINA}}": esc(PLAZO_OFICINA),
         "{{CIUDADES_OPCIONES}}": opciones_ciudad(),
@@ -900,7 +809,6 @@ def tarjeta_home(item, pagina):
               </a>"""
 
     chip = "Para empezar" if item["categoria"] == "entrada" else "De colección"
-    envio = "free" if envio_gratis(item["precio"]) else "paid"
     meta = " · ".join(esc(item.get(c, "")) for c in ("especie", "altura", "edad"))
 
     return f"""          <article class="bonsai-card" data-cat="{esc(item["categoria"])}">
@@ -908,7 +816,7 @@ def tarjeta_home(item, pagina):
             <div class="info">
               <div class="card-tags">
                 <span class="chip">{chip}</span>
-                <span class="ship-tag {envio}">{etiqueta_envio(item["precio"])}</span>
+                <span class="ship-tag free">{etiqueta_envio()}</span>
               </div>
               {titulo}
               <div class="meta">{meta}</div>

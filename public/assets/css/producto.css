@@ -414,14 +414,6 @@
   border-radius: 100px;
 }
 
-/* Cuando el envío se cobra no es una promoción: se dice, no se celebra */
-.product-hero .save-tag.ship-paid {
-  background: transparent;
-  color: var(--muted-ink);
-  border: 1px solid var(--accent-line);
-  font-weight: 700;
-}
-
 .product-hero .envio-nota {
   margin: 10px 0 0;
   font-size: 13.5px;
@@ -544,162 +536,6 @@
 #campoOficina select:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
-}
-
-/* --- Combo: los dos árboles que dejan el envío en cero -------------------
-
-   Va debajo del botón de comprar, no encima. Quien entra viene a ver un árbol
-   concreto y con un precio en la cabeza: enseñarle primero una suma más alta
-   lo saca del sitio. Primero la decisión simple, después la que suma.
-
-   Se distingue del resto de la caja con fondo propio y borde discontinuo, para
-   que se lea como una oferta aparte y no como parte del precio del árbol. */
-
-.product-hero .combo {
-  margin-top: 16px;
-  padding: 16px;
-  border: 1px dashed var(--accent-line);
-  border-radius: 14px;
-  background: var(--paper-deep);
-}
-
-.combo-cabecera {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-
-.combo-etiqueta {
-  background: var(--sunshine);
-  color: var(--pine-deep);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  border-radius: 999px;
-  padding: 3px 9px;
-}
-
-.product-hero .combo-cabecera h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--pine);
-}
-
-.combo-piezas {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.combo-pieza {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
-  flex: 1;
-  min-width: 0;
-}
-
-.combo-pieza img {
-  width: 88px;
-  height: 88px;
-  max-width: 100%;
-  object-fit: cover;
-  border-radius: 11px;
-  background: var(--sage);
-}
-
-.combo-nombre {
-  font-size: 12.5px;
-  line-height: 1.3;
-  color: var(--muted-ink);
-}
-
-.combo-precio {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-/* Centrado sobre las fotos, no sobre la tarjeta entera: los nombres tienen
-   alturas distintas y el signo bailaría de un árbol a otro. */
-.combo-mas {
-  font-size: 19px;
-  font-weight: 300;
-  color: var(--accent);
-  line-height: 88px;
-  flex-shrink: 0;
-}
-
-.combo-cuentas {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(25, 83, 43, .14);
-}
-
-.combo-total {
-  font-size: 14.5px;
-  color: var(--muted-ink);
-}
-
-.combo-total b {
-  font-size: 19px;
-  color: var(--ink);
-}
-
-.combo-envio {
-  background: #DCEBD2;
-  color: #2B5A22;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 999px;
-  padding: 3px 10px;
-}
-
-.combo-letra {
-  margin: 9px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.product-hero .info .combo-btn {
-  width: 100%;
-  justify-content: center;
-  margin-top: 13px;
-  padding: 12px 20px;
-  font-size: 14.5px;
-  font-weight: 700;
-  background: transparent;
-  color: var(--accent-deep);
-  border: 1.5px solid var(--accent-deep);
-  box-shadow: none;
-}
-
-.product-hero .info .combo-btn:hover {
-  background: var(--accent-deep);
-  color: #FFFFFF;
-}
-
-@media (max-width: 420px) {
-  .combo-pieza img {
-    width: 72px;
-    height: 72px;
-  }
-
-  .combo-mas {
-    line-height: 72px;
-  }
 }
 
 .product-hero .trust-note {
@@ -1103,11 +939,10 @@
 }
 
 /* ==========================================================================
-   Pasarela de pedido — tres pasos con el medidor de envío siempre a la vista.
+   Pasarela de pedido — tres pasos: el pedido, a dónde va y cómo se paga.
 
-   La regla del negocio es que desde $60 el envío deja de costar $6. Antes eso
-   solo se anunciaba; aquí se puede accionar: el cliente ve cuánto le falta y
-   tiene a un toque los bonsáis que cierran esa brecha.
+   El precio de cada bonsái ya incluye el envío, así que aquí no hay cuentas de
+   envío que hacer: el total es la suma de los árboles y se ve siempre abajo.
    ========================================================================== */
 
 [hidden] {
@@ -1183,7 +1018,6 @@
 @media (prefers-reduced-motion: reduce) {
 
   .checkout-step:not([hidden]),
-  .ship-meter.celebra,
   .order-line.es-nueva {
     animation: none;
   }
@@ -1343,87 +1177,6 @@
   }
 }
 
-/* --- Medidor de envío gratis: el corazón de la pasarela --- */
-.ship-meter {
-  border-radius: 12px;
-  padding: 13px 15px;
-  margin-bottom: 16px;
-  background: #FFF8E1;
-  border: 1px solid rgba(255, 202, 38, .55);
-}
-
-.ship-meter.is-free {
-  background: rgba(169, 199, 154, .28);
-  border-color: rgba(47, 107, 62, .38);
-}
-
-/* Un pulso corto justo cuando el pedido cruza el umbral: es lo que queremos
-   que la gente note, y sin él el cambio de color pasa desapercibido. */
-.ship-meter.celebra {
-  animation: ship-celebra .55s cubic-bezier(.2, .8, .3, 1);
-}
-
-@keyframes ship-celebra {
-  35% {
-    transform: scale(1.028);
-  }
-}
-
-.ship-meter-msg {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 9px;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--ink);
-}
-
-.ship-meter-msg svg {
-  flex: none;
-  width: 17px;
-  height: 17px;
-  color: var(--accent-ink);
-}
-
-.ship-meter-msg b {
-  color: var(--pine);
-}
-
-.ship-meter-track {
-  height: 7px;
-  border-radius: 99px;
-  background: rgba(25, 83, 43, .13);
-  overflow: hidden;
-}
-
-.ship-meter-fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--sunshine), #F0A81E);
-  transition: width .45s cubic-bezier(.2, .8, .3, 1), background .3s ease;
-}
-
-.ship-meter.is-free .ship-meter-fill {
-  background: linear-gradient(90deg, var(--moss), var(--pine));
-}
-
-.ship-meter-foot {
-  margin: 8px 0 0;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted-ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ship-meter-fill {
-    transition: none;
-  }
-}
-
 /* --- Paso 1: las piezas del pedido --- */
 .order-list {
   list-style: none;
@@ -1550,11 +1303,6 @@
   transition: border-color .18s ease, background .18s ease;
 }
 
-.addon-row.is-key {
-  border-color: rgba(255, 202, 38, .85);
-  background: #FFFCF0;
-}
-
 .addon-row img {
   flex: none;
   width: 44px;
@@ -1582,18 +1330,6 @@
   font-size: 11.5px;
   color: var(--muted);
   margin-top: 2px;
-}
-
-.addon-flag {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 2px 7px;
-  border-radius: 99px;
-  background: var(--sunshine);
-  color: #4A3500;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .02em;
 }
 
 .addon-add {
@@ -1797,13 +1533,6 @@
   text-transform: uppercase;
   font-size: 12px;
   letter-spacing: .05em;
-}
-
-.checkout-desglose .was {
-  color: var(--muted);
-  text-decoration: line-through;
-  font-weight: 500;
-  margin-right: 6px;
 }
 
 .checkout-desglose li.total {

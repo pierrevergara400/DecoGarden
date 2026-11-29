@@ -799,14 +799,6 @@
       width: fit-content;
     }
 
-    /* El envío pagado es un dato, no un premio: se dice sin gritarlo */
-    .bonsai-card .ship-tag.paid {
-      color: #55705C;
-      background: transparent;
-      border: 1px solid rgba(85, 112, 92, .38);
-      font-weight: 700;
-    }
-
     .bonsai-card h3 {
       font-size: 26px;
       font-weight: 500;
@@ -2010,7 +2002,7 @@
 }
 
 /* ==========================================================================
-   Set Consultorio — la oferta que empuja el pedido por encima de los $60
+   Set Consultorio — tres bonsáis en un solo pedido
    ========================================================================== */
 
 .set-blk {

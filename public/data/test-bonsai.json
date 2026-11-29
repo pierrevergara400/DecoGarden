@@ -340,7 +340,7 @@
     {
       "id": "presupuesto",
       "titulo": "¿Cuál es tu presupuesto?",
-      "ayuda": "Te mostramos lo que entra en tu presupuesto. El envío a tu ciudad te lo confirmamos por WhatsApp.",
+      "ayuda": "Te mostramos lo que entra en tu presupuesto. Los precios ya incluyen el envío a tu ciudad.",
       "prioridad": 9,
       "opciones": [
         {
@@ -998,12 +998,12 @@
       "nombre": "Set Consultorio",
       "articulo": "el",
       "precio": "$99",
-      "detallePrecio": "tres bonsáis · envío gratis",
+      "detallePrecio": "tres bonsáis · envío incluido",
       "imagen": "Images/pendiente.svg",
       "descripcion": "Uno para el consultorio, uno para la sala de espera y uno para la casa, sin tener que pedir tres veces. Las tres especies se eligen contigo por WhatsApp.",
       "incluye": [
-        "Un bonsái de la línea grande y dos clásicos de $25",
-        "Envío gratis: el set pasa el umbral de $60",
+        "Un bonsái de la línea grande y dos clásicos",
+        "Envío incluido en el precio",
         "Ficha de cuidado por especie y garantía de 30 días en cada pieza"
       ],
       "productos": [],

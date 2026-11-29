@@ -72,7 +72,7 @@
       },
       {
         "p": "¿Cuándo llega y cómo pago?",
-        "r": "Los envíos salen los miércoles y viernes, y tardan entre 48 y 72 horas según tu distancia a San Antonio de Ibarra. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
+        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío ya incluido en el precio. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
       },
       {
         "p": "¿La garantía es real?",
@@ -163,7 +163,7 @@
       },
       {
         "p": "¿Cuándo llega y cómo pago?",
-        "r": "Los envíos salen los miércoles y viernes, y tardan entre 48 y 72 horas según tu distancia a San Antonio de Ibarra. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
+        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío ya incluido en el precio. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
       },
       {
         "p": "¿La garantía es real?",
@@ -256,7 +256,7 @@
       },
       {
         "p": "¿Cuándo llega y cómo pago?",
-        "r": "Los envíos salen los miércoles y viernes, y tardan entre 48 y 72 horas según tu distancia a San Antonio de Ibarra. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
+        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío ya incluido en el precio. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
       },
       {
         "p": "¿La garantía es real?",
@@ -349,7 +349,7 @@
       },
       {
         "p": "¿Cuándo llega y cómo pago?",
-        "r": "Los envíos salen los miércoles y viernes, y tardan entre 48 y 72 horas según tu distancia a San Antonio de Ibarra. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
+        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío ya incluido en el precio. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
       },
       {
         "p": "¿La garantía es real?",
@@ -378,16 +378,16 @@
       "Bonsái Junípero",
       "Cascada Mini"
     ],
-    "metaDescripcion": "Bonsái Junípero Cascada Mini (Juniperus horizontalis), 20 cm: el árbol ideal para aprender a alambrar y dar forma de cascada. $20 más $6 de envío a todo el país, gratis desde $60, con ficha de cuidado y acompañamiento por WhatsApp.",
+    "metaDescripcion": "Bonsái Junípero Cascada Mini (Juniperus horizontalis), 20 cm: el árbol ideal para aprender a alambrar y dar forma de cascada. $25,99 con envío incluido a todo el país, ficha de cuidado y acompañamiento por WhatsApp.",
     "beneficios": [
-      "Envío $6 a todo el país, gratis desde $60",
+      "Envío incluido a todo el país",
       "El árbol ideal para aprender a alambrar",
       "Guía de cuidado y acompañamiento 30 días"
     ],
     "specsExtra": {
       "Estilo": "Cascada (kengai)",
       "Maceta": "Terracota, incluida",
-      "Envío": "Gratis a todo el país"
+      "Envío": "Incluido, a todo el país"
     },
     "resumen": "Un Juniperus horizontalis de 20 cm con la rama principal ya cayendo por debajo de la maceta. Flexible, resistente y de precio bajo: el árbol con el que se practica el alambrado sin miedo, y el regalo que alguien que nunca ha tenido un bonsái sí va a saber cuidar.",
     "porQue": [
@@ -400,8 +400,8 @@
         "texto": "No arrancas de cero. La rama principal ya cae por debajo del borde de la maceta, así que ves de dónde sale el estilo cascada y decides hasta dónde llevarlo tú."
       },
       {
-        "titulo": "Veinte dólares, puesto en tu puerta",
-        "texto": "Envío de $6 —gratis si tu pedido pasa de $60—, a domicilio en Quito o a tu oficina de Urbano Express, ficha de cuidado dentro de la caja y me tienes por WhatsApp tus primeros 30 días. El precio que ves es el que pagas."
+        "titulo": "Un solo precio, con el envío dentro",
+        "texto": "El envío ya va en el precio, a domicilio en Quito o a tu oficina de Urbano Express; la ficha de cuidado viene dentro de la caja y me tienes por WhatsApp tus primeros 30 días. El precio que ves es el que pagas."
       }
     ],
     "cuidado": [
@@ -426,7 +426,7 @@
     ],
     "cierre": {
       "titulo": "Empieza por este",
-      "texto": "No hace falta gastar mucho para empezar. Este junípero cuesta $20, llega a donde estés por $6 más, y aguanta tus primeras equivocaciones — que son justo las que enseñan."
+      "texto": "No hace falta gastar mucho para empezar. Este junípero cuesta $25,99 con el envío incluido, llega a donde estés y aguanta tus primeras equivocaciones — que son justo las que enseñan."
     },
     "faq": [
       {
@@ -443,7 +443,7 @@
       },
       {
         "p": "¿Cuánto cuesta el envío?",
-        "r": "$6 a cualquier ciudad del Ecuador continental, y es por pedido: si llevas dos árboles pagas $6 una sola vez. Desde $60 el envío va gratis. A domicilio solo llegamos a Quito, donde llega al día siguiente del despacho; al resto del país el árbol viaja con Urbano Express y lo retiras en la oficina que elijas de tu ciudad. Los envíos salen los miércoles y viernes desde San Antonio de Ibarra y tardan entre 48 y 72 horas según tu ciudad. Pagas con tarjeta (link de pago) o por transferencia bancaria."
+        "r": "Nada aparte: el envío ya está incluido en el precio, a cualquier ciudad del Ecuador continental. A domicilio solo llegamos a Quito, donde llega {{PLAZO_DOMICILIO}} después del despacho; al resto del país el árbol viaja con Urbano Express, tarda {{PLAZO_OFICINA}} y lo retiras en la oficina que elijas de tu ciudad. Despachamos {{DIAS_DESPACHO}} desde San Antonio de Ibarra: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. Pagas con tarjeta (link de pago) o por transferencia bancaria."
       },
       {
         "p": "¿Y si llega mal?",
@@ -525,8 +525,8 @@
         "r": "60 cm de alto contando la maceta, con 24 años de formación. Es la pieza más grande del catálogo. Las fotos son de referencia de la especie, así que en una pieza de este valor te recomiendo pedirme fotos y video del ejemplar real antes de decidir: te los mando por WhatsApp el mismo día."
       },
       {
-        "p": "¿Por qué cuesta $150?",
-        "r": "Porque son 24 años de trabajo, no 24 meses. El precio de un bonsái es sobre todo el tiempo que alguien invirtió en formarlo, y este es el árbol con más horas encima de todo el vivero. Si buscas el mismo simbolismo en un formato más accesible, el Árbol de la Vida Mini está en $35."
+        "p": "¿Por qué cuesta $199,99?",
+        "r": "Porque son 24 años de trabajo, no 24 meses. El precio de un bonsái es sobre todo el tiempo que alguien invirtió en formarlo, y este es el árbol con más horas encima de todo el vivero. Si buscas el mismo simbolismo en un formato más accesible, el Árbol de la Vida Mini está en $40,99."
       },
       {
         "p": "¿Es difícil de cuidar?",
@@ -538,7 +538,7 @@
       },
       {
         "p": "¿Cuándo llega y cómo pago?",
-        "r": "Los envíos salen miércoles y viernes y tardan de 48 a 72h según tu distancia, con el envío incluido en el precio. Si vives en Quito te lo llevamos a domicilio; si no, viaja con Urbano Express y lo retiras en la oficina que elijas de tu ciudad. Pagas por transferencia o con tarjeta mediante un link de pago seguro. Por el tamaño, esta pieza se empaca aparte y con refuerzo: te mando foto del empaque antes de que salga."
+        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío incluido en el precio. Si vives en Quito te lo llevamos a domicilio; si no, viaja con Urbano Express y lo retiras en la oficina que elijas de tu ciudad. Pagas por transferencia o con tarjeta mediante un link de pago seguro. Por el tamaño, esta pieza se empaca aparte y con refuerzo: te mando foto del empaque antes de que salga."
       }
     ],
     "relacionados": [
@@ -627,7 +627,7 @@
       },
       {
         "p": "¿Cuánto cuesta el envío?",
-        "r": "$6 a cualquier ciudad del Ecuador continental, y es por pedido: si llevas dos árboles pagas $6 una sola vez. Desde $60 el envío va gratis. A domicilio solo llegamos a Quito, donde llega al día siguiente del despacho; al resto del país el árbol viaja con Urbano Express y lo retiras en la oficina que elijas de tu ciudad. Los envíos salen los miércoles y viernes desde San Antonio de Ibarra y tardan entre 48 y 72 horas según tu ciudad. Pagas con tarjeta (link de pago) o por transferencia bancaria."
+        "r": "Nada aparte: el envío ya está incluido en el precio, a cualquier ciudad del Ecuador continental. A domicilio solo llegamos a Quito, donde llega {{PLAZO_DOMICILIO}} después del despacho; al resto del país el árbol viaja con Urbano Express, tarda {{PLAZO_OFICINA}} y lo retiras en la oficina que elijas de tu ciudad. Despachamos {{DIAS_DESPACHO}} desde San Antonio de Ibarra: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. Pagas con tarjeta (link de pago) o por transferencia bancaria."
       },
       {
         "p": "¿Y si llega mal?",
