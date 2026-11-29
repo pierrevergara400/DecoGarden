@@ -262,7 +262,11 @@ async function correr() {
       ok(real && real.precio === c.producto.item.precio, 'precio distinto al catálogo');
       ok(c.producto.precio <= 20 || c.alternativa, `${c.producto.id} pasa de $20 y no va marcado como alternativa`);
     });
-    const hayDe20 = catalogo.some((x) => M.precioNumero(x.precio) <= 20 && cfg.perfiles[x.id]);
+    // Solo cuentan los publicados con precio: un «Por definir» da null, y null <= 20 es true en JS
+    const hayDe20 = catalogo.some((x) => {
+      const precio = M.precioNumero(x.precio);
+      return x.activo !== false && precio != null && precio <= 20 && cfg.perfiles[x.id];
+    });
     if (hayDe20) ok(!res.resultados[0].alternativa, 'el primero debería entrar en el presupuesto');
   });
 
