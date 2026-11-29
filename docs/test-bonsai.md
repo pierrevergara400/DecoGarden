@@ -138,8 +138,8 @@ bonsái**.
   nunca sombra ni interior sin sol.
 - Por precio, sale si cabe en el presupuesto o si la persona eligió uno de
   `ajustesColecciones.presupuestosAbiertos` (hoy: «Quiero conocer opciones»,
-  $40–$70 y más de $70); si se pasa, la tarjeta dice cuánto. A quien pidió
-  «Hasta $20» no se le ofrece un set de $99.
+  $45–$75 y más de $75); si se pasa, la tarjeta dice cuánto. A quien pidió
+  «Hasta $30» no se le ofrece un set de $99.
 - Necesita un mínimo de puntos (`puntosMinimos`, hoy 3): encajar al menos en el
   lugar, o en el uso y algo más. Si no, no se ofrece.
 - Si nombra productos del catálogo (`productos`), se enseñan sus fotos y **solo
@@ -195,16 +195,16 @@ Número: `whatsapp` en `test-bonsai.json` (hoy `593963136655`). Cada botón abre
 
 ```
 Hola, DecoGarden. Hice el test de bonsáis y me interesa el Guayacán.
-¿Está disponible y cuánto sale el envío a mi ciudad?
+¿Está disponible para enviarlo a mi ciudad?
 
 Mis respuestas: Para regalar (cumpleaños) · lugar: escritorio · luz: sol directo
-varias horas · presupuesto: $20 – $40.
+varias horas · presupuesto: $30 – $45.
 · web/test-bonsai-oct
 ```
 
-- Pregunta por la disponibilidad y el envío; **no afirma** que haya stock ni
-  que el envío sea gratis. Tampoco lo hace la página: debajo de los resultados
-  dice que eso se confirma por WhatsApp.
+- Pregunta por la disponibilidad; **no afirma** que haya stock. El envío ya va
+  incluido en el precio, así que no hay costo que preguntar: la nota debajo de
+  los resultados lo dice y deja la disponibilidad para WhatsApp.
 - **No pide «precio actualizado»** ni habla de «precios de referencia»: el
   precio ya se le enseñó, y ponerlo en duda abre la puerta a regatear.
 - **Solo el que eligió.** Quien pregunta por uno ya decidió: su mensaje no
@@ -332,7 +332,7 @@ catálogos de laboratorio, entre ellas:
 - un precio «Por definir» nunca cuenta como dentro del presupuesto
 - sin ningún compatible, la lista queda vacía en vez de rellenarse
 - presupuesto sin coincidencias: alternativas marcadas y ordenadas por cercanía
-- «Hasta $20» con el catálogo real da los de $20 como coincidencia, no como alternativa
+- «Hasta $30» con el catálogo real da los de $30 o menos como coincidencia, no como alternativa
 - vendidos, reservados, apagados y sin validar no se recomiendan
 - el mensaje de WhatsApp nombra los productos y no promete stock ni envío gratis
 - cada perfil apunta a un producto que existe y solo usa luces conocidas

@@ -27,25 +27,25 @@
     "mismaEspecie": -1.5
   },
   "presupuestos": {
-    "hasta-20": {
+    "hasta-30": {
       "min": 0,
-      "max": 20,
-      "texto": "hasta $20"
+      "max": 30,
+      "texto": "hasta $30"
     },
-    "20-40": {
-      "min": 20,
-      "max": 40,
-      "texto": "$20–$40"
+    "30-45": {
+      "min": 30,
+      "max": 45,
+      "texto": "$30–$45"
     },
-    "40-70": {
-      "min": 40,
-      "max": 70,
-      "texto": "$40–$70"
+    "45-75": {
+      "min": 45,
+      "max": 75,
+      "texto": "$45–$75"
     },
-    "mas-70": {
-      "min": 70.01,
+    "mas-75": {
+      "min": 75.01,
       "max": null,
-      "texto": "más de $70"
+      "texto": "más de $75"
     }
   },
   "luzAlternativa": {
@@ -64,8 +64,8 @@
     "_comentario": "Una colección se ofrece DEBAJO de los tres productos, como mucho una. Pasa el mismo filtro de luz. Por precio entra si cabe en el presupuesto o si la persona eligió uno de presupuestosAbiertos (entonces la tarjeta dice cuánto se pasa). puntosMinimos evita ofrecerla a quien no le encaja en nada.",
     "presupuestosAbiertos": [
       "abierto",
-      "40-70",
-      "mas-70"
+      "45-75",
+      "mas-75"
     ],
     "puntosMinimos": 3
   },
@@ -344,23 +344,23 @@
       "prioridad": 9,
       "opciones": [
         {
-          "id": "hasta-20",
-          "texto": "Hasta $20",
+          "id": "hasta-30",
+          "texto": "Hasta $30",
           "icono": "moneda"
         },
         {
-          "id": "20-40",
-          "texto": "$20 – $40",
+          "id": "30-45",
+          "texto": "$30 – $45",
           "icono": "moneda"
         },
         {
-          "id": "40-70",
-          "texto": "$40 – $70",
+          "id": "45-75",
+          "texto": "$45 – $75",
           "icono": "moneda"
         },
         {
-          "id": "mas-70",
-          "texto": "Más de $70",
+          "id": "mas-75",
+          "texto": "Más de $75",
           "icono": "moneda"
         },
         {
@@ -377,7 +377,7 @@
     "titulo1": "Este bonsái podría enamorarte",
     "tituloAlternativas": "Lo más cercano a lo que buscas",
     "etiquetaPrimero": "Tu mejor coincidencia",
-    "notaPrecios": "Te confirmamos por WhatsApp la disponibilidad y el costo de envío a tu ciudad.",
+    "notaPrecios": "Los precios ya incluyen el envío a tu ciudad. Te confirmamos la disponibilidad por WhatsApp.",
     "exacto": "Los elegimos según tu espacio, su luz y tu presupuesto.",
     "parcial": "No encontramos tres que cumplan todo, así que completamos con alternativas cercanas. Te explicamos en cada una qué cambia.",
     "pocos": "Son los únicos de nuestro catálogo que encajan con las condiciones de tu espacio. No te vamos a rellenar la lista con uno que no vaya a vivir bien.",

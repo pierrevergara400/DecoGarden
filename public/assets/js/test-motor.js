@@ -414,7 +414,7 @@
       elegidos = elegirDiversos(dentro, max, [], config);
       if (elegidos.length < max) {
         // Las alternativas por precio van por cercanía, no por puntos: a quien
-        // pidió hasta $20 le importa más lo barato que lo bonito.
+        // pidió hasta $30 le importa más lo barato que lo bonito.
         fuera.slice(0, max - elegidos.length).forEach((c) => {
           c.alternativa = true;
           elegidos.push(c);
@@ -458,7 +458,7 @@
      Pasa el mismo filtro de luz que los productos (con la luz alternativa, si
      la hubo). Por precio, entra si cabe en el presupuesto o si la persona
      eligió uno de config.ajustesColecciones.presupuestosAbiertos: a quien dijo
-     «hasta $20» no se le enseña un set de $99. Y necesita un mínimo de puntos,
+     «hasta $30» no se le enseña un set de $99. Y necesita un mínimo de puntos,
      para no colgarle una colección a quien no le pega. */
   function elegirColeccion(colecciones, r, config, borradores) {
     const ajustes = config.ajustesColecciones || {};
@@ -516,8 +516,9 @@
     return items.slice(0, -1).join(', ') + ' y ' + items[items.length - 1];
   }
 
-  /* El mensaje que llega escrito a WhatsApp. Pregunta por la disponibilidad y
-     el envío en vez de darlos por hechos: eso se confirma en el chat. No pide
+  /* El mensaje que llega escrito a WhatsApp. Pregunta por la disponibilidad en
+     vez de darla por hecha: eso se confirma en el chat. El envío ya va en el
+     precio, así que no hay costo de envío que preguntar. No pide
      «precio actualizado»: el precio ya se le enseñó, y ponerlo en duda invita
      a regatear. Sin seleccionado, es el mensaje de «ver los 3». */
   function mensajeWhatsApp(config, resultado, respuestas, seleccionado) {
@@ -532,10 +533,10 @@
       // otros en su propio mensaje lo devuelve a dudar. Si ese está vendido,
       // «Mis respuestas» basta para recomendarle otro en el chat.
       lineas.push(`Hola, DecoGarden. Hice el test de bonsáis y me interesa ${conArticulo(seleccionado)}.`);
-      lineas.push('¿Está disponible y cuánto sale el envío a mi ciudad?');
+      lineas.push('¿Está disponible para enviarlo a mi ciudad?');
     } else {
       lineas.push(`Hola, DecoGarden. Hice el test de bonsáis y me recomendaron: ${listaNatural(nombres)}.`);
-      lineas.push('¿Están disponibles y cuánto sale el envío a mi ciudad? ¿Me ayudan a elegir?');
+      lineas.push('¿Están disponibles para enviarlos a mi ciudad? ¿Me ayudan a elegir?');
     }
     if (resumen) lineas.push('', `Mis respuestas: ${resumen}.`);
     return lineas.join('\n');

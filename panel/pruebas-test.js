@@ -244,36 +244,36 @@ async function correr() {
   prueba('Presupuesto sin coincidencias: los más cercanos, marcados como alternativa', () => {
     const cfg = conPerfiles(config, { a: perfil(), b: perfil(), c: perfil(), d: perfil() });
     const productos = M.prepararProductos([
-      item('a', 150, 60), item('b', 41, 20), item('c', 45, 20), item('d', 55, 30),
+      item('a', 150, 60), item('b', 46, 20), item('c', 50, 20), item('d', 60, 30),
     ], cfg);
-    const res = M.recomendar(productos, { presupuesto: '20-40', luz: 'sol' }, cfg);
+    const res = M.recomendar(productos, { presupuesto: '30-45', luz: 'sol' }, cfg);
     igual(res.estado, 'fuera-presupuesto');
     igual(res.resultados.map((c) => c.producto.id), ['b', 'c', 'd']);
     ok(res.resultados.every((c) => c.alternativa));
     ok(res.resultados[0].avisos.some((a) => /Se pasa \$1 /.test(a)), res.resultados[0].avisos.join(' | '));
   });
 
-  prueba('Con el catálogo real, «hasta $20» recomienda los de $20 como coincidencia, no como alternativa', () => {
+  prueba('Con el catálogo real, «hasta $30» recomienda los de $30 o menos como coincidencia, no como alternativa', () => {
     const cfg = Object.assign({}, config, { modoRevision: true });
-    const res = M.recomendar(M.prepararProductos(catalogo, cfg), { presupuesto: 'hasta-20', luz: 'sol' }, cfg);
+    const res = M.recomendar(M.prepararProductos(catalogo, cfg), { presupuesto: 'hasta-30', luz: 'sol' }, cfg);
     ok(res.resultados.length, 'sin resultados');
     res.resultados.forEach((c) => {
       const real = catalogo.find((x) => x.id === c.producto.id);
       ok(real && real.precio === c.producto.item.precio, 'precio distinto al catálogo');
-      ok(c.producto.precio <= 20 || c.alternativa, `${c.producto.id} pasa de $20 y no va marcado como alternativa`);
+      ok(c.producto.precio <= 30 || c.alternativa, `${c.producto.id} pasa de $30 y no va marcado como alternativa`);
     });
-    // Solo cuentan los publicados con precio: un «Por definir» da null, y null <= 20 es true en JS
-    const hayDe20 = catalogo.some((x) => {
+    // Solo cuentan los publicados con precio: un «Por definir» da null, y null <= 30 es true en JS
+    const hayDe30 = catalogo.some((x) => {
       const precio = M.precioNumero(x.precio);
-      return x.activo !== false && precio != null && precio <= 20 && cfg.perfiles[x.id];
+      return x.activo !== false && precio != null && precio <= 30 && cfg.perfiles[x.id];
     });
-    if (hayDe20) ok(!res.resultados[0].alternativa, 'el primero debería entrar en el presupuesto');
+    if (hayDe30) ok(!res.resultados[0].alternativa, 'el primero debería entrar en el presupuesto');
   });
 
   prueba('Parcial: primero los que entran en el presupuesto, luego las alternativas', () => {
     const cfg = conPerfiles(config, { a: perfil(), b: perfil(), c: perfil() });
-    const productos = M.prepararProductos([item('a', 30, 30), item('b', 90, 30), item('c', 45, 30)], cfg);
-    const res = M.recomendar(productos, { presupuesto: '20-40', luz: 'sol' }, cfg);
+    const productos = M.prepararProductos([item('a', 35, 30), item('b', 90, 30), item('c', 50, 30)], cfg);
+    const res = M.recomendar(productos, { presupuesto: '30-45', luz: 'sol' }, cfg);
     igual(res.estado, 'parcial');
     igual(res.resultados[0].producto.id, 'a');
     igual(res.resultados[0].alternativa, false);
@@ -351,7 +351,7 @@ async function correr() {
   function conColecciones(perfiles, colecciones, extra) {
     return conPerfiles(config, perfiles, Object.assign({
       colecciones,
-      ajustesColecciones: { presupuestosAbiertos: ['abierto', 'mas-70'], puntosMinimos: 3 },
+      ajustesColecciones: { presupuestosAbiertos: ['abierto', 'mas-75'], puntosMinimos: 3 },
     }, extra || {}));
   }
 
@@ -383,14 +383,14 @@ async function correr() {
     igual(res.coleccion, null);
   });
 
-  prueba('A quien pide hasta $20 no se le ofrece un set de $99; con presupuesto abierto sí', () => {
+  prueba('A quien pide hasta $30 no se le ofrece un set de $99; con presupuesto abierto sí', () => {
     const cfg = conColecciones({ a: perfil() }, { set: coleccion() });
     const catalogoLab = [item('a', 20, 20)];
     const r = { para: 'negocio', lugar: 'oficina', luz: 'sol' };
-    igual(correrConColecciones(cfg, catalogoLab, Object.assign({ presupuesto: 'hasta-20' }, r)).coleccion, null);
+    igual(correrConColecciones(cfg, catalogoLab, Object.assign({ presupuesto: 'hasta-30' }, r)).coleccion, null);
     ok(correrConColecciones(cfg, catalogoLab, Object.assign({ presupuesto: 'abierto' }, r)).coleccion);
-    const conAviso = correrConColecciones(cfg, catalogoLab, Object.assign({ presupuesto: 'mas-70' }, r)).coleccion;
-    ok(conAviso && !conAviso.alternativa, 'un set de $99 entra en «más de $70»');
+    const conAviso = correrConColecciones(cfg, catalogoLab, Object.assign({ presupuesto: 'mas-75' }, r)).coleccion;
+    ok(conAviso && !conAviso.alternativa, 'un set de $99 entra en «más de $75»');
   });
 
   prueba('Sin encajar en nada (menos de los puntos mínimos), no se ofrece', () => {
@@ -444,7 +444,7 @@ async function correr() {
   prueba('Un precio «Por definir» nunca entra en el presupuesto y se avisa', () => {
     const cfg = conPerfiles(config, { a: perfil(), b: perfil() });
     const productos = M.prepararProductos([item('a', 30, 30, { precio: 'Por definir' }), item('b', 30, 30)], cfg);
-    const res = M.recomendar(productos, { luz: 'sol', presupuesto: '20-40' }, cfg, { borradores: true });
+    const res = M.recomendar(productos, { luz: 'sol', presupuesto: '30-45' }, cfg, { borradores: true });
     igual(res.resultados[0].producto.id, 'b');
     const a = res.resultados.find((c) => c.producto.id === 'a');
     ok(a.alternativa, 'sin precio debería ir como alternativa');
@@ -472,19 +472,19 @@ async function correr() {
   const resWa = M.recomendar(M.prepararProductos(
     [item('a', 30, 30, { nombre: 'Bonsái Guayacán' }), item('b', 30, 30, { nombre: 'Bonsái Azalea' }),
       item('c', 30, 30, { nombre: 'Bonsái del Árbol del Té' })], cfgWa),
-  { para: 'regalo', ocasion: 'cumpleanos', luz: 'sol', presupuesto: '20-40' }, cfgWa);
+  { para: 'regalo', ocasion: 'cumpleanos', luz: 'sol', presupuesto: '30-45' }, cfgWa);
 
   prueba('Mensaje de un producto: solo ese, sin los otros, y pregunta en vez de afirmar', () => {
-    const texto = M.mensajeWhatsApp(cfgWa, resWa, { para: 'regalo', ocasion: 'cumpleanos', presupuesto: '20-40' },
+    const texto = M.mensajeWhatsApp(cfgWa, resWa, { para: 'regalo', ocasion: 'cumpleanos', presupuesto: '30-45' },
       resWa.resultados[1].producto);
     ok(texto.startsWith('Hola, DecoGarden. Hice el test de bonsáis'));
     ok(texto.includes(`me interesa el ${M.nombreCorto(resWa.resultados[1].producto)}`));
     [0, 2].forEach((i) => ok(!texto.includes(M.nombreCorto(resWa.resultados[i].producto)),
       `nombra también ${M.nombreCorto(resWa.resultados[i].producto)}`));
     ok(!/También me recomendaron/.test(texto), texto);
-    ok(texto.includes('¿Está disponible y cuánto sale el envío a mi ciudad?'), texto);
+    ok(texto.includes('¿Está disponible para enviarlo a mi ciudad?'), texto);
     ok(!/precio actualizado/i.test(texto), 'pone el precio en duda');
-    ok(/presupuesto: \$20 – \$40/.test(texto), texto);
+    ok(/presupuesto: \$30 – \$45/.test(texto), texto);
     ok(/cumpleaños/.test(texto));
     // Preguntar «¿Está disponible…?» vale; afirmarlo, no.
     ok(!/gratis|en stock|(?<!¿)está disponible/i.test(texto), 'promete algo');
