@@ -488,9 +488,11 @@
     return String(p.item.nombre || p.id).replace(/^Bonsái\s+(de(l)?\s+)?/i, '');
   }
 
-  /* «el Guayacán», «la Colección Cítricos», «el Set Consultorio». */
+  /* «el Guayacán», «la Gardenia», «la Colección Cítricos», «el Set Consultorio».
+     El artículo sale de «articulo» en catalog.json (o en la colección); sin él,
+     un bonsái va con «el» y una colección con «la». */
   function conArticulo(p) {
-    const articulo = p.tipo === 'coleccion' ? (p.item.articulo || 'la') : 'el';
+    const articulo = p.item.articulo || (p.tipo === 'coleccion' ? 'la' : 'el');
     return `${articulo} ${nombreCorto(p)}`;
   }
 

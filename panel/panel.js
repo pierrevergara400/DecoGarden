@@ -147,6 +147,7 @@ function detalleProducto(p) {
   return `<div class="ad-detalle">
     <div class="ad-campos">
       ${campo(p, 'nombre', 'Nombre', { ancho: true })}
+      ${campo(p, 'articulo', 'Artículo', { lista: [['el', 'el (el Guayacán…)'], ['la', 'la (la Gardenia…)']], pista: 'para el mensaje de WhatsApp del test' })}
       ${campo(p, 'especie', 'Especie')}
       ${campo(p, 'altura', 'Altura', { pista: 'ej. 30 cm' })}
       ${campo(p, 'edad', 'Edad', { pista: 'ej. 10 años' })}

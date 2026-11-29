@@ -490,6 +490,16 @@ async function correr() {
     ok(!/gratis|en stock|(?<!¿)está disponible/i.test(texto), 'promete algo');
   });
 
+  prueba('El artículo sale del catálogo: «me interesa la Gardenia», y sin él, «el»', () => {
+    const cfg = conPerfiles(config, { a: perfil(), b: perfil() });
+    const res = M.recomendar(M.prepararProductos([
+      item('a', 30, 30, { nombre: 'Bonsái Gardenia', articulo: 'la' }), item('b', 30, 30, { nombre: 'Bonsái Guayacán' }),
+    ], cfg), { luz: 'sol' }, cfg);
+    const de = (id) => res.resultados.find((c) => c.producto.id === id).producto;
+    ok(M.mensajeWhatsApp(cfg, res, {}, de('a')).includes('me interesa la Gardenia.'), 'la Gardenia');
+    ok(M.mensajeWhatsApp(cfg, res, {}, de('b')).includes('me interesa el Guayacán.'), 'el Guayacán');
+  });
+
   prueba('Mensaje de «ver los 3»: los tres nombres', () => {
     const texto = M.mensajeWhatsApp(cfgWa, resWa, {});
     resWa.resultados.forEach((c) => ok(texto.includes(M.nombreCorto(c.producto)), M.nombreCorto(c.producto)));

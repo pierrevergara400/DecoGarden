@@ -62,6 +62,7 @@
   {
     "id": "gardenia",
     "nombre": "Bonsái Gardenia",
+    "articulo": "la",
     "especie": "Gardenia jasminoides",
     "altura": "25 cm",
     "edad": "5 años",
@@ -77,6 +78,7 @@
   {
     "id": "bequia-imperial",
     "nombre": "Bonsái Bequia Imperial o Árbol de la Vida",
+    "articulo": "la",
     "especie": "Tsuga canadensis",
     "altura": "60 cm",
     "edad": "24 años",
@@ -92,6 +94,7 @@
   {
     "id": "azalea",
     "nombre": "Bonsái Azalea",
+    "articulo": "la",
     "especie": "Rhododendron indicum",
     "altura": "25 cm",
     "edad": "8 años",
@@ -138,6 +141,7 @@
   {
     "id": "bequia-pequena",
     "nombre": "Bonsái Bequia o Árbol de la Vida Mini",
+    "articulo": "la",
     "especie": "Tsuga Canadensis",
     "altura": "20 cm",
     "edad": "9 años",
@@ -183,6 +187,7 @@
   {
     "id": "flor-arana",
     "nombre": "Bonsái Flor de Araña",
+    "articulo": "la",
     "especie": "Juniperus chinensis 'Variegata'",
     "altura": "20 cm",
     "edad": "8 años",
@@ -214,6 +219,7 @@
   {
     "id": "mandarina",
     "nombre": "Bonsái Mandarina",
+    "articulo": "la",
     "especie": "",
     "altura": "",
     "edad": "",
