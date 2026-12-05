@@ -14,6 +14,9 @@ panel de panel/ en /admin, que no se publica nunca.
     /index.html  308 a /
     /foo/        308 a /foo   (solo si existe foo.html, no para carpetas reales)
     desconocido  404.html con código 404
+    /m/<id>      mensaje.html, la página de los mensajes de voz (como _redirects)
+    /sobres/<id> el sobre cifrado de ese mensaje, desde privado/mensajes/ (en
+                 Cloudflare lo sirve functions/sobres/[id].js desde R2)
 
 Además atiende /api/*, que es lo que usa el panel de administración de /admin
 para leer el catálogo, guardarlo y regenerar el sitio. Esa parte solo responde a
@@ -24,9 +27,15 @@ Por defecto solo escucha en esta máquina (127.0.0.1): nadie más de la red ve
 el sitio ni el panel. Con --red escucha también en la red local, para abrir la
 web desde el móvil y ver cómo queda; el panel sigue siendo solo tuyo.
 
+Con --movil enciende además un servidor https en el puerto 8443 de la red
+local, con un certificado de prueba (ver movil.py). Es lo que hace falta para
+abrir un mensaje de voz desde el móvil: sin candado, el navegador no deja
+descifrarlo. El panel enseña entonces un QR de prueba en cada mensaje.
+
 Uso:
     python scripts/servidor.py [puerto]   # por defecto, 8435, solo esta máquina
     python scripts/servidor.py --red      # visible desde el móvil, panel cerrado
+    python scripts/servidor.py --movil    # además, https para probar los mensajes de voz
 """
 
 import json
@@ -38,14 +47,18 @@ import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 from rutas import (
     BLOG, CATALOGO, IMAGENES_PRODUCTOS, PANEL, PRODUCTOS, PUBLICO, RAIZ, SCRIPTS, TEST_BONSAI,
 )
 
-_args = [a for a in sys.argv[1:] if a != "--red"]
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
 PUERTO = int(_args[0]) if _args else 8435
+
+# La dirección https de la red local para probar los mensajes de voz en el
+# móvil (https://192.168.x.x:8443), o None si no se arrancó con --movil.
+MOVIL = None
 
 # A qué interfaz nos atamos. Escuchar en toda la red es cómodo para mirar la web
 # desde el móvil, pero mientras esté así cualquiera del wifi puede pedir las
@@ -69,6 +82,28 @@ ORIGENES_PANEL = {f"http://localhost:{PUERTO}", f"http://127.0.0.1:{PUERTO}"}
 # Cuerpo máximo que aceptamos. El catálogo entero pesa unos 10 KB y un blog con
 # cien artículos no llega a 1 MB; más que eso es un error o algo que no queremos.
 MAX_CUERPO = 4 * 1024 * 1024
+
+# Una nota de voz de WhatsApp de cinco minutos pesa unos 2 MB; un .wav de
+# celular, bastante más. 40 MB da margen sin abrir la puerta a cualquier cosa.
+MAX_AUDIO = 40 * 1024 * 1024
+
+# Los mensajes de voz. /m/<id> es la página (en Cloudflare, una reescritura
+# de _redirects a mensaje.html) y /sobres/<id> el sobre cifrado (en Cloudflare,
+# una función que lo lee de R2). Aquí los dos salen de esta máquina.
+RE_PAGINA_MENSAJE = re.compile(r"^/m/[A-Za-z0-9_-]{16}$")
+RE_SOBRE = re.compile(r"^/sobres/([A-Za-z0-9_-]{16})$")
+RE_API_MENSAJE = re.compile(r"^/api/mensajes/([A-Za-z0-9_-]{16})(?:/([a-z0-9.-]+))?$")
+
+
+def _mensajes():
+    """El módulo de mensajes de voz, cargado al usarlo.
+
+    Necesita cryptography, qrcode y Whisper, que el resto del sitio no usa: si
+    faltan, el panel y la web siguen funcionando y solo esta parte lo avisa.
+    """
+    import mensajes
+
+    return mensajes
 
 # Las tomas que debería tener la galería de un producto para que la ficha se
 # sostenga sola. Las claves son las mismas que usa descubrir_galeria() en
@@ -392,11 +427,116 @@ class ManejadorPages(SimpleHTTPRequestHandler):
             raise ValueError("Cuerpo vacío o demasiado grande")
         return json.loads(self.rfile.read(largo).decode("utf-8"))
 
+    def _cuerpo_crudo(self, maximo):
+        largo = int(self.headers.get("Content-Length") or 0)
+        if largo <= 0:
+            raise ValueError("No llegó ningún archivo")
+        if largo > maximo:
+            raise ValueError(f"El archivo pesa más de {maximo // (1024 * 1024)} MB")
+        return self.rfile.read(largo)
+
+    def _archivo(self, ruta, tipo, cabeceras=()):
+        cuerpo = ruta.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", tipo)
+        self.send_header("Content-Length", str(len(cuerpo)))
+        for nombre, valor in cabeceras:
+            self.send_header(nombre, valor)
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(cuerpo)
+
+    def _api_mensajes(self, ruta):
+        """La pestaña «Mensajes de voz» del panel.
+
+            GET    /api/mensajes                 la lista y si Whisper está listo
+            POST   /api/mensajes?nombre=&de=&para=   sube un audio (el cuerpo es el archivo)
+            PUT    /api/mensajes/<id>            corrige texto o nombres
+            DELETE /api/mensajes/<id>            lo borra de esta máquina
+            GET    /api/mensajes/<id>/qr.png     y tarjeta-qr.png, audio.m4a
+            GET    /api/mensajes/<id>/qr-movil.png   el QR de prueba (con --movil)
+            POST   /api/mensajes/<id>/subir      sube su sobre a la web (Cloudflare KV)
+            POST   /api/mensajes/conexion        conecta el panel con KV (prueba y guarda)
+        """
+        m = _mensajes()
+        import kv
+
+        try:
+            if ruta == "/api/mensajes/conexion":
+                if self.command == "POST":
+                    try:
+                        kv.conectar(self._cuerpo_json())
+                        self._json(200, m.estado_web())
+                    except kv.ErrorKV as e:
+                        self._json(400, {"error": str(e)})
+                else:
+                    self._json(405, {"error": "Método no permitido"})
+                return True
+
+            if ruta == "/api/mensajes":
+                if self.command == "GET":
+                    self._json(200, {
+                        "mensajes": m.listar(), "motor": m.estado_motor(), "movil": MOVIL, "web": m.estado_web(),
+                    })
+                elif self.command == "POST":
+                    consulta = parse_qs(urlsplit(self.path).query)
+                    dato = lambda clave: (consulta.get(clave) or [""])[0]  # noqa: E731
+                    audio = self._cuerpo_crudo(MAX_AUDIO)
+                    self._json(200, m.crear(dato("nombre"), audio, dato("de"), dato("para")))
+                else:
+                    self._json(405, {"error": "Método no permitido"})
+                return True
+
+            encontrado = RE_API_MENSAJE.match(ruta)
+            if not encontrado:
+                self._json(404, {"error": "Esa ruta de la API no existe"})
+                return True
+            mid, archivo = encontrado.groups()
+            if archivo == "subir" and self.command == "POST":
+                self._json(200, m.subir(mid))
+            elif archivo == "qr-movil.png" and self.command == "GET":
+                # El QR de prueba: el mismo mensaje, abierto en esta máquina
+                # por https en el wifi de casa. Se hace al pedirlo, porque la
+                # IP de la computadora puede cambiar de un día a otro.
+                if not MOVIL:
+                    self._json(404, {"error": "Arranca el servidor con --movil para probar en el móvil"})
+                else:
+                    png = m.qr_png(f"{MOVIL}/m/{mid}#{m.leer(mid)['llave']}")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/png")
+                    self.send_header("Content-Length", str(len(png)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    self.wfile.write(png)
+            elif archivo and self.command == "GET":
+                destino, tipo = m.archivo_del_panel(mid, archivo)
+                if destino:
+                    self._archivo(destino, tipo)
+                else:
+                    self._json(404, {"error": "Ese archivo no existe"})
+            elif not archivo and self.command == "PUT":
+                self._json(200, m.actualizar(mid, self._cuerpo_json()))
+            elif not archivo and self.command == "DELETE":
+                m.borrar(mid)
+                self._json(200, {"ok": True})
+            else:
+                self._json(405, {"error": "Método no permitido"})
+        except m.ErrorMensaje as e:
+            self._json(400, {"error": str(e)})
+        except (ValueError, json.JSONDecodeError) as e:
+            self._json(400, {"error": str(e)})
+        except Exception as e:  # local: mejor ver el error que un 500 mudo
+            self._json(500, {"error": f"{type(e).__name__}: {e}"})
+        return True
+
     def _api(self, ruta):
         permitido, motivo = self._puede_usar_el_panel()
         if not permitido:
             self._json(403, {"error": motivo})
             return True
+
+        if ruta == "/api/mensajes" or ruta.startswith("/api/mensajes/"):
+            return self._api_mensajes(ruta)
 
         try:
             if self.command == "GET" and ruta == "/api/estado":
@@ -444,17 +584,61 @@ class ManejadorPages(SimpleHTTPRequestHandler):
 
     # --- Servidor estático ------------------------------------------------
 
+    def _mensaje_publico(self, ruta):
+        """/m/<id> y /sobres/<id>: lo que en Cloudflare harán _redirects y R2.
+
+        La página es la misma para todos los mensajes; lo que cambia es el
+        sobre que pide. Y el sobre va cifrado: servirlo a cualquiera que lo
+        pida, también desde el móvil con --red, no enseña nada sin la llave.
+        """
+        privada = (
+            ("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet, noimageindex"),
+            ("Referrer-Policy", "no-referrer"),
+        )
+        if RE_PAGINA_MENSAJE.match(ruta):
+            self._archivo(PUBLICO / "mensaje.html", "text/html; charset=utf-8", privada)
+            return True
+        encontrado = RE_SOBRE.match(ruta)
+        if encontrado:
+            try:
+                sobre = _mensajes().ruta_sobre(encontrado.group(1))
+            except ImportError:
+                sobre = None
+            if sobre:
+                self._archivo(sobre, "application/octet-stream", privada)
+            else:
+                cuerpo = b"No existe"
+                self.send_response(404)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.send_header("Content-Length", str(len(cuerpo)))
+                self.end_headers()
+                if self.command != "HEAD":
+                    self.wfile.write(cuerpo)
+            return True
+        return False
+
     def do_GET(self):
         ruta = urlsplit(self.path).path
         if ruta.startswith("/api/"):
             self._api(ruta)
             return
+        if self._mensaje_publico(ruta):
+            return
         if not self._redirigido():
             super().do_GET()
 
     def do_HEAD(self):
+        if self._mensaje_publico(urlsplit(self.path).path):
+            return
         if not self._redirigido():
             super().do_HEAD()
+
+    def do_DELETE(self):
+        ruta = urlsplit(self.path).path
+        if ruta.startswith("/api/"):
+            self._api(ruta)
+        else:
+            self.send_error(405, "Method Not Allowed")
 
     def do_PUT(self):
         ruta = urlsplit(self.path).path
@@ -559,6 +743,11 @@ if __name__ == "__main__":
         print("Red        abierta: el sitio se ve desde el wifi. El panel no.")
     else:
         print("Red        cerrada: solo esta máquina. Usa --red para el móvil.")
+    if "--movil" in sys.argv:
+        import movil
+
+        MOVIL = movil.arrancar(ThreadingHTTPServer, manejador, movil.ip_local())
+        print(f"Móvil      {MOVIL}  (https de prueba en el wifi: el panel enseña un QR en cada mensaje)")
     try:
         # Con hilos, como hace `python -m http.server`: los navegadores dejan
         # conexiones abiertas sin pedir nada, y un servidor de una sola conexión

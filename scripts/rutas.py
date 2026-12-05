@@ -8,7 +8,7 @@ por su cuenta. Si una carpeta cambia de sitio, se cambia aquí y en nada más.
     datos/       las fuentes que editas tú o el panel, y que no se publican
     plantillas/  el diseño de las páginas generadas
     panel/       el panel de /admin, que solo sirve servidor.py en local
-    privado/     la guía en claro, su secreto y los QR (fuera de git)
+    privado/     la guía en claro, su secreto, los QR y los mensajes de voz (fuera de git)
     scripts/     generadores, servidor y mantenimiento
 """
 
@@ -32,6 +32,15 @@ TEST_BONSAI = PUBLICO / "data" / "test-bonsai.json"
 PRODUCTOS = DATOS / "productos.json"
 BLOG = DATOS / "blog.json"
 ENVIOS = DATOS / "envios.json"
+
+# Los mensajes de voz de las tarjetas de regalo: un audio de un cliente, su
+# texto y la llave que lo abre. Datos personales: viven fuera de git, siempre.
+MENSAJES = PRIVADO / "mensajes"
+
+# El certificado de prueba para abrir los mensajes desde el móvil en el wifi de
+# casa (servidor.py --movil). Lleva una llave privada: fuera de git, como todo
+# lo de privado/.
+CERTIFICADO_MOVIL = PRIVADO / "certificado-movil"
 
 IMAGENES_PRODUCTOS = PUBLICO / "Images" / "productos"
 SITEMAP = PUBLICO / "sitemap.xml"

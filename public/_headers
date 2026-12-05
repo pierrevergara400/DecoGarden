@@ -11,6 +11,17 @@
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
   Referrer-Policy: no-referrer
 
+# Los mensajes de voz son privados, como la guía. La página no guarda nada
+# (el mensaje va cifrado y la llave en el #), pero tampoco tiene nada que
+# hacer en un buscador ni en la caché de nadie.
+/m/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Referrer-Policy: no-referrer
+  Cache-Control: no-cache
+/mensaje
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Referrer-Policy: no-referrer
+
 # El panel de administracion no tiene nada que hacer en un buscador: sin el
 # servidor local detras es una pagina que no puede ni cargar sus datos.
 /admin*

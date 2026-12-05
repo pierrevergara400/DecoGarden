@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!--
+  La página de los mensajes de voz que llegan con un bonsái de regalo.
+
+  Es una sola página para todos los mensajes: /m/<id> la sirve tal cual (en
+  Cloudflare, una reescritura de _redirects). Aquí no hay ningún mensaje: el
+  navegador pide /sobres/<id>, que es un bloque cifrado, y lo abre con la
+  llave que trae el QR después del #. Esa parte del enlace no sale nunca del
+  teléfono. Sin ella, el sobre es ruido.
+
+  Cómo se cifra cada sobre: scripts/mensajes.py. Cómo se abre: assets/js/mensaje.js.
+-->
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F8F4E7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#091E11" media="(prefers-color-scheme: dark)">
+
+  <!-- Privada, como la guía: ni buscadores, ni archivos, ni vista previa al
+       pegar el enlace en WhatsApp. Nada de título revelador, de Open Graph
+       ni de analítica: esta página no le cuenta a nadie que existe. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Un mensaje para ti · DecoGarden</title>
+
+  <!-- Lo primero: pedir el sobre. Así viaja a la vez que la CSS, las fuentes
+       y el JS, en vez de esperar a que lleguen. mensaje.js lo recoge. -->
+  <script>
+    (function () {
+      var id = location.pathname.match(/^\/m\/([A-Za-z0-9_-]{16})\/?$/);
+      if (id && window.fetch && /^#(k=)?[A-Za-z0-9_-]{22}$/.test(location.hash)) {
+        window.__sobre = fetch('/sobres/' + id[1], { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' });
+        window.__sobre.catch(function () {});
+      }
+    })();
+  </script>
+
+  <link rel="icon" href="/Media/Decogarden 3.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/Icons/apple-touch-icon.png">
+
+  <!-- Solo los cortes que se usan, y sin bloquear la página: mientras se abre
+       el sobre no hace falta ninguna fuente, y el JS espera por ellas un
+       instante antes de enseñar el título. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" id="fuentes" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Karla:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=024e730f">
+  <link rel="stylesheet" href="/assets/css/mensaje.css?v=22615d23">
+</head>
+
+<body class="cargando">
+
+  <!-- Los iconos, una sola vez. Cada botón los usa con <use>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z" />
+    </symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24">
+      <rect fill="currentColor" x="6" y="4.5" width="4.2" height="15" rx="1.3" />
+      <rect fill="currentColor" x="13.8" y="4.5" width="4.2" height="15" rx="1.3" />
+    </symbol>
+    <symbol id="i-otra" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" />
+    </symbol>
+    <symbol id="i-compartir" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+        d="M12 15V3.5m0 0L7.5 8M12 3.5 16.5 8M5 12.5v5.75A1.75 1.75 0 0 0 6.75 20h10.5A1.75 1.75 0 0 0 19 18.25V12.5" />
+    </symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+        d="M12 3.5V15m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+    </symbol>
+    <symbol id="i-enlace" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+        d="M10 14a4.5 4.5 0 0 0 6.36 0l2.83-2.83a4.5 4.5 0 0 0-6.36-6.36L11.5 6.1M14 10a4.5 4.5 0 0 0-6.36 0L4.8 12.83a4.5 4.5 0 0 0 6.37 6.36l1.32-1.3" />
+    </symbol>
+  </svg>
+
+  <main class="escena">
+    <a class="logo" href="/" aria-label="DecoGarden"></a>
+
+    <!-- Mientras se abre el sobre, y cuando algo falla -->
+    <section class="aviso" id="aviso" aria-live="polite">
+      <div class="aviso-hoja" aria-hidden="true"></div>
+      <h1 class="aviso-titulo" id="avisoTitulo">Abriendo tu mensaje…</h1>
+      <p class="aviso-texto" id="avisoTexto"></p>
+      <button class="boton boton-lleno" type="button" id="reintentar" hidden>Intentar de nuevo</button>
+      <p class="aviso-ayuda" id="avisoAyuda" hidden>
+        ¿Sigue sin abrir?
+        <a href="https://wa.me/593963136655?text=Hola%2C%20recib%C3%AD%20un%20bons%C3%A1i%20con%20un%20mensaje%20de%20voz%20y%20no%20puedo%20abrirlo"
+          target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+      </p>
+    </section>
+
+    <!-- El sobre cerrado: un toque para abrirlo. El navegador no deja que un
+         audio suene solo, y está bien así: el momento lo elige quien lo recibe. -->
+    <section class="sobre" id="sobre" hidden>
+      <p class="rotulo" id="sobreOjo">Un mensaje para ti</p>
+      <h1 class="sobre-titulo" id="sobreTitulo">Alguien que te quiere te mandó un mensaje</h1>
+      <button class="escuchar" type="button" id="abrir" aria-describedby="sobreTexto">
+        <svg class="escuchar-icono" aria-hidden="true"><use href="#i-play" /></svg>
+        <span>Escuchar</span>
+        <span class="escuchar-dur" id="sobreDur"></span>
+      </button>
+      <p class="sobre-texto" id="sobreTexto">Un mensaje de voz, solo para ti.</p>
+    </section>
+
+    <!-- El mensaje abierto -->
+    <section class="escenario" id="escenario" hidden>
+      <!-- El bonsái de la marca crece mientras suena la voz: se llena de
+           tinta desde la maceta hasta la copa, y al final está entero. -->
+      <div class="encabezado">
+        <span class="crece" id="crece" aria-hidden="true"></span>
+        <div>
+          <p class="rotulo" id="escenarioOjo">Tu mensaje de voz</p>
+          <p class="fecha" id="fecha" hidden></p>
+        </div>
+      </div>
+
+      <div class="reproductor" id="reproductor">
+        <button class="play" type="button" id="play" aria-label="Reproducir" data-icono="play">
+          <svg class="play-i play-i-play" aria-hidden="true"><use href="#i-play" /></svg>
+          <svg class="play-i play-i-pausa" aria-hidden="true"><use href="#i-pausa" /></svg>
+          <svg class="play-i play-i-otra" aria-hidden="true"><use href="#i-otra" /></svg>
+        </button>
+        <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Avance del mensaje"
+          aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+          <div class="onda-forma" id="ondaForma"></div>
+        </div>
+        <span class="tiempo" id="tiempo" aria-hidden="true">0:00</span>
+      </div>
+
+      <!-- La transcripción: cada palabra se llena de tinta mientras suena.
+           Tocar una palabra lleva el audio a ese momento. -->
+      <p class="letra" id="letra" lang="es"></p>
+      <p class="letra-nota">Transcripción automática · toca una palabra para ir a ese momento</p>
+
+      <!-- Aparece cuando el mensaje termina la primera vez, y se queda. -->
+      <div class="cierre" id="cierre">
+        <div>
+          <p>Guarda la tarjeta junto a tu bonsái: cada vez que la escanees, volverás a escuchar esta voz.</p>
+          <button class="gracias" type="button" id="gracias" tabindex="-1">Dar las gracias <span aria-hidden="true">&rarr;</span></button>
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button class="boton boton-lleno" type="button" id="compartir">
+          <svg aria-hidden="true"><use href="#i-compartir" /></svg>Compartir la frase
+        </button>
+        <a class="boton boton-suave" id="guardar" download>
+          <svg aria-hidden="true"><use href="#i-bajar" /></svg>Guardar audio
+        </a>
+        <button class="boton boton-suave" type="button" id="copiar">
+          <svg aria-hidden="true"><use href="#i-enlace" /></svg>Copiar enlace
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span class="pie-arbol" aria-hidden="true"></span>
+    <p>Este mensaje llegó con un bonsái de DecoGarden. <a href="/">Conoce la tienda</a></p>
+  </footer>
+
+  <p class="flotante" id="flotante" role="status" aria-live="polite"></p>
+
+  <!-- Compartir: primero se ve la imagen, después se comparte. Así el botón
+       de compartir del teléfono se abre con la imagen ya hecha. -->
+  <dialog class="hoja" id="hoja" aria-labelledby="hojaTitulo">
+    <div class="hoja-asa" aria-hidden="true"></div>
+    <h2 id="hojaTitulo">Comparte la frase</h2>
+    <p class="hoja-nota">Para tus historias de WhatsApp o Instagram. Lleva la frase, no el audio.</p>
+    <div class="hoja-marco" id="hojaMarco">
+      <img class="hoja-imagen" id="hojaImagen" alt="Imagen para compartir con una frase del mensaje">
+    </div>
+    <div class="hoja-botones">
+      <button class="boton boton-lleno" type="button" id="hojaCompartir" disabled>
+        <svg aria-hidden="true"><use href="#i-compartir" /></svg>Compartir imagen
+      </button>
+      <a class="boton boton-suave" id="hojaDescargar" download="mensaje-decogarden.png" aria-disabled="true">
+        <svg aria-hidden="true"><use href="#i-bajar" /></svg>Descargar
+      </a>
+    </div>
+    <button class="hoja-cerrar" type="button" id="hojaCerrar" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+  </dialog>
+
+  <script src="/assets/js/mensaje.js?v=3ee6a384" defer></script>
+</body>
+
+</html>

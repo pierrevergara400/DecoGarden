@@ -37,6 +37,7 @@
 
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="admin/panel.css">
+  <link rel="stylesheet" href="admin/mensajes.css">
 </head>
 
 <body>
@@ -75,6 +76,9 @@
     </button>
     <button type="button" class="ad-pestana" role="tab" data-panel="test" aria-selected="false">
       Test de bonsái <span class="ad-cuenta ad-cuenta-alerta" id="adCuentaTest"></span>
+    </button>
+    <button type="button" class="ad-pestana" role="tab" data-panel="mensajes" aria-selected="false">
+      Mensajes de voz <span class="ad-cuenta ad-cuenta-alerta" id="adCuentaMensajes"></span>
     </button>
   </nav>
 
@@ -151,6 +155,83 @@
       <div id="adColecciones" class="ad-lista"></div>
     </section>
 
+    <!-- ---------------------------------------------------------------- -->
+    <!-- Mensajes de voz: su lógica vive en admin/mensajes.js, aparte de la del
+         catálogo. No usa "Guardar cambios" ni "Publicar al sitio": cada
+         mensaje se guarda solo, en privado/mensajes/, fuera de git. -->
+    <section class="ad-panel" id="panel-mensajes" role="tabpanel">
+      <p class="ad-intro">
+        La nota de voz que te manda el cliente por WhatsApp se convierte aquí en un QR para la tarjeta del regalo.
+        Whisper la transcribe <strong>en esta computadora</strong>: el audio no sale de aquí. Revisa siempre el texto
+        antes de imprimir el QR, sobre todo los nombres propios, que es lo que más falla. Todo se guarda en
+        <code>privado/mensajes/</code>, que nunca entra en git.
+      </p>
+      <p class="mv-motor" id="mvMotor" role="status"></p>
+
+      <!-- La conexión con Cloudflare Workers KV: donde viven los sobres que abre
+           el QR. Gratis y sin tarjeta. Se guarda en privado/kv.json (fuera de
+           git) solo si la prueba sale bien. -->
+      <details class="ad-item mv-web" id="mvWeb">
+        <summary id="mvWebEstado">Web: comprobando…</summary>
+        <form class="mv-web-form" id="mvWebForm" autocomplete="off">
+          <p class="mv-pista">
+            Los mensajes se guardan en <strong>Cloudflare Workers KV</strong>, del plan gratis y sin tarjeta: si algún
+            día se pasara de lo gratis, Cloudflare no cobra, solo deja de subir hasta el día siguiente. El token sale
+            de <strong>My Profile → API Tokens → Create Token</strong>, con el permiso
+            <strong>Workers KV Storage: Edit</strong>. Al pulsar «Conectar y probar», el panel escribe y borra una
+            entrada de prueba; si sale bien, lo guarda en <code>privado/kv.json</code>, que nunca entra en git.
+          </p>
+          <div class="ad-campos">
+            <div class="ad-campo">
+              <label for="mvWebCuenta">Account ID</label>
+              <input id="mvWebCuenta" name="cuenta" spellcheck="false" placeholder="32 letras y números">
+            </div>
+            <div class="ad-campo">
+              <label for="mvWebEspacio">ID del espacio KV <span class="pista">(Namespace ID)</span></label>
+              <input id="mvWebEspacio" name="espacio" spellcheck="false" placeholder="32 letras y números">
+            </div>
+            <div class="ad-campo ancho">
+              <label for="mvWebToken">Token de la API</label>
+              <input id="mvWebToken" name="token" type="password" spellcheck="false">
+            </div>
+          </div>
+          <div class="ad-pie-detalle">
+            <span class="mv-progreso" id="mvWebProgreso" role="status" aria-live="polite"></span>
+            <button type="submit" class="ad-btn ad-btn-solido" id="mvWebConectar">Conectar y probar</button>
+          </div>
+        </form>
+      </details>
+
+      <form class="ad-item mv-subida" id="mvSubida">
+        <label class="mv-zona" id="mvZona">
+          <input type="file" id="mvArchivo" accept="audio/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.aac,.amr,.3gp,.webm,.flac">
+          <strong id="mvZonaTitulo">Suelta aquí la nota de voz</strong>
+          <span id="mvZonaDetalle">o haz clic para elegirla. WhatsApp la guarda como .opus u .ogg</span>
+        </label>
+        <div class="ad-campos">
+          <div class="ad-campo">
+            <label for="mvDe">De <span class="pista">(opcional)</span></label>
+            <input id="mvDe" maxlength="60" placeholder="Mariana" autocomplete="off">
+          </div>
+          <div class="ad-campo">
+            <label for="mvPara">Para <span class="pista">(opcional)</span></label>
+            <input id="mvPara" maxlength="60" placeholder="Rosa" autocomplete="off">
+          </div>
+        </div>
+        <p class="mv-pista">Con nombre, la página dice «Mariana te mandó un mensaje». Sin nombre, «Alguien que te
+          quiere te mandó un mensaje».</p>
+        <p class="mv-pista">Lo ideal es <strong>hasta 1 minuto</strong>: se escucha entero, el texto cabe en una
+          pantalla y ocupa poco en la web. Más de 2 minutos sale marcado como largo; más de 10 no se acepta.</p>
+        <div class="ad-pie-detalle">
+          <span class="mv-progreso" id="mvProgreso" role="status" aria-live="polite"></span>
+          <button type="submit" class="ad-btn ad-btn-solido" id="mvEnviar" disabled>Transcribir y crear el QR</button>
+        </div>
+      </form>
+
+      <h2 class="ad-subtitulo">Mensajes</h2>
+      <div id="mvLista" class="ad-lista"></div>
+    </section>
+
   </main>
 
   <!-- Registro de la última publicación -->
@@ -163,6 +244,7 @@
   </dialog>
 
   <script src="admin/panel.js" defer></script>
+  <script src="admin/mensajes.js" defer></script>
 </body>
 
 </html>

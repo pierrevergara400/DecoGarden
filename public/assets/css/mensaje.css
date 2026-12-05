@@ -1,0 +1,985 @@
+/* ==========================================================================
+   mensaje.css — la página de los mensajes de voz (/m/<id>).
+
+   Se carga después de tokens.css. Es una hoja de papel: fondo crema, tinta
+   verde casi negra, y nada que grite. Lo que importa es la voz y sus
+   palabras, así que todo lo demás se hace pequeño y se aparta. Mientras
+   suena, cada palabra pasa de gris a tinta, como si se fuera escribiendo.
+
+   Si el teléfono está en modo oscuro, la misma hoja de noche: pino casi
+   negro y letras de papel.
+
+   Se abre casi siempre desde un teléfono, recién escaneado el QR. Todo está
+   pensado primero para eso.
+   ========================================================================== */
+
+:root {
+  /* Derivados de tokens.css: la misma paleta, con la opacidad que pide cada
+     uso. Si cambias un color de marca, cámbialo allí. */
+  --m-fondo: var(--paper);
+  --m-hoja: #FCFAF3;
+  --m-hoja: color-mix(in srgb, var(--paper) 45%, #fff);
+  --m-tinta: var(--ink);
+  --m-suave: var(--muted);
+  --m-tenue: rgba(28, 38, 32, .3);
+  --m-linea: rgba(28, 38, 32, .1);
+  --m-linea-fuerte: rgba(28, 38, 32, .2);
+  --m-superficie: rgba(28, 38, 32, .05);
+  --m-onda: rgba(28, 38, 32, .16);
+  --m-onda-llena: var(--pine);
+  --m-boton: var(--pine);
+  --m-boton-hover: var(--pine-deep);
+  --m-boton-texto: var(--paper);
+  --m-velo: rgba(18, 30, 22, .42);
+  --m-sombra: 0 1px 2px rgba(18, 59, 33, .08), 0 10px 28px -14px rgba(18, 59, 33, .45);
+
+  /* El movimiento: rápido al empezar y muy suave al llegar. */
+  --m-sale: cubic-bezier(.22, 1, .36, 1);
+  --m-entra: cubic-bezier(.55, 0, .75, .3);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --m-fondo: #091E11;
+    --m-fondo: color-mix(in srgb, var(--pine-deep) 50%, #000);
+    --m-hoja: #12291A;
+    --m-hoja: color-mix(in srgb, var(--pine-deep) 72%, #000);
+    --m-tinta: var(--on-dark);
+    --m-suave: rgba(243, 240, 230, .58);
+    --m-tenue: rgba(243, 240, 230, .3);
+    --m-linea: rgba(243, 240, 230, .1);
+    --m-linea-fuerte: rgba(243, 240, 230, .2);
+    --m-superficie: rgba(243, 240, 230, .07);
+    --m-onda: rgba(243, 240, 230, .2);
+    --m-onda-llena: var(--on-dark);
+    --m-boton: var(--on-dark);
+    --m-boton-hover: #FFFFFF;
+    --m-boton-texto: var(--pine-deep);
+    --m-velo: rgba(0, 0, 0, .55);
+    --m-sombra: 0 10px 28px -14px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--m-fondo);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--body);
+  color: var(--m-tinta);
+  background: var(--m-fondo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+@keyframes entra {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes se-va {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes aparece {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- La escena ------------------------------------------------------------ */
+
+.escena {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(20px, env(safe-area-inset-top)) 24px 64px;
+}
+
+.escena > section {
+  width: 100%;
+  max-width: 540px;
+}
+
+/* El logo en tinta: la misma silueta del SVG, pintada con máscara para no
+   tener una copia del archivo en otro color. */
+.logo {
+  display: block;
+  flex: none;
+  width: 104px;
+  height: 18px;
+  margin: 6px 0 0;
+  background: var(--m-tinta);
+  opacity: .72;
+  transition: opacity .3s ease;
+  -webkit-mask: url("/Media/Decogarden%202.svg") no-repeat center / contain;
+  mask: url("/Media/Decogarden%202.svg") no-repeat center / contain;
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+/* El rótulo: versalita pequeña y espaciada, en gris. */
+.rotulo {
+  margin: 0 0 18px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--m-suave);
+}
+
+/* --- Avisos: abriendo, o algo no salió ----------------------------------- */
+
+.aviso {
+  margin: auto 0;
+  padding-bottom: 8vh;
+  text-align: center;
+  /* Si el sobre abre enseguida, el aviso ni se llega a ver. */
+  animation: aparece .5s .35s ease both;
+}
+
+.aviso-hoja {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 20px;
+  background: var(--m-suave);
+  opacity: .55;
+  -webkit-mask: url("/Media/Decogarden%203.svg") no-repeat center / contain;
+  mask: url("/Media/Decogarden%203.svg") no-repeat center / contain;
+}
+
+body.cargando .aviso-hoja {
+  animation: respira 2.2s ease-in-out infinite;
+}
+
+@keyframes respira {
+  0%, 100% { opacity: .25; }
+  50% { opacity: .7; }
+}
+
+.aviso-titulo {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(32px, 8.5vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+/* Mientras abre, el título es una línea discreta, no un titular. */
+body.cargando .aviso-titulo {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: .92rem;
+  letter-spacing: .01em;
+  color: var(--m-suave);
+}
+
+.aviso-texto {
+  margin: 0 auto 28px;
+  max-width: 34ch;
+  font-size: .98rem;
+  line-height: 1.65;
+  color: var(--m-suave);
+}
+
+.aviso-texto:empty {
+  display: none;
+}
+
+.aviso-ayuda {
+  margin: 24px 0 0;
+  font-size: .88rem;
+  color: var(--m-suave);
+}
+
+.aviso-ayuda a {
+  color: var(--m-tinta);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--m-linea-fuerte);
+}
+
+/* --- El sobre cerrado ------------------------------------------------------ */
+
+.sobre {
+  margin: auto 0;
+  padding: 0 0 6vh;
+  text-align: center;
+}
+
+/* Cada pieza llega un poco después de la anterior. */
+.sobre > * {
+  animation: entra .9s var(--m-sale) both;
+}
+
+.sobre > :nth-child(2) { animation-delay: .07s; }
+.sobre > :nth-child(3) { animation-delay: .16s; }
+.sobre > :nth-child(4) { animation-delay: .24s; }
+
+.sobre.sale > * {
+  animation: se-va .26s var(--m-entra) both;
+}
+
+.sobre-titulo {
+  margin: 0 auto 38px;
+  max-width: 14ch;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(42px, 11.5vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+/* El botón que abre el mensaje: una píldora clara, sin brillos. */
+.escuchar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 26px 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--m-boton);
+  color: var(--m-boton-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  cursor: pointer;
+  box-shadow: var(--m-sombra);
+  transition: transform .5s var(--m-sale), background-color .25s ease, box-shadow .4s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.escuchar-icono {
+  width: 18px;
+  height: 18px;
+}
+
+.escuchar-dur {
+  position: relative;
+  padding-left: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: .62;
+}
+
+.escuchar-dur::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 14px;
+  background: currentColor;
+  opacity: .45;
+  transform: translateY(-50%);
+}
+
+.escuchar-dur:empty {
+  display: none;
+}
+
+@media (hover: hover) {
+  .escuchar:hover {
+    background: var(--m-boton-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.escuchar:active {
+  transform: scale(.97);
+  transition-duration: .15s;
+}
+
+.escuchar:focus-visible,
+.play:focus-visible,
+.boton:focus-visible,
+.hoja-cerrar:focus-visible {
+  outline: 2px solid var(--m-tinta);
+  outline-offset: 3px;
+}
+
+.sobre-texto {
+  margin: 22px 0 0;
+  font-size: .88rem;
+  color: var(--m-suave);
+}
+
+/* --- El mensaje abierto ---------------------------------------------------- */
+
+.escenario {
+  margin-top: clamp(36px, 8vh, 72px);
+}
+
+.escenario > :not(.cierre) {
+  animation: entra .8s var(--m-sale) both;
+}
+
+.escenario > :nth-child(2) { animation-delay: .06s; }
+.escenario > :nth-child(3) { animation-delay: .14s; }
+.escenario > :nth-child(4) { animation-delay: .24s; }
+.escenario > :nth-child(6) { animation-delay: .32s; }
+
+/* Arriba, como el membrete de una carta: el bonsái, quién lo manda y la fecha. */
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 4px;
+}
+
+.encabezado .rotulo {
+  margin: 0;
+}
+
+.fecha {
+  margin: 3px 0 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--m-suave);
+}
+
+/* El bonsái que crece: el logo usado como máscara y, dentro, un degradado
+   que sube con --p (lo pone el JS a la vez que el avance de la onda). El
+   borde es difuso, como agua que sube por la tierra. */
+.crece {
+  --p: 0;
+  flex: none;
+  width: 46px;
+  height: 37px;
+  background: linear-gradient(0deg,
+      var(--m-onda-llena) calc(var(--p) * 125% - 25%),
+      var(--m-onda) calc(var(--p) * 125%));
+  -webkit-mask: url("/Media/Decogarden%203.svg") no-repeat center bottom / contain;
+  mask: url("/Media/Decogarden%203.svg") no-repeat center bottom / contain;
+}
+
+/* El reproductor se queda arriba mientras la letra corre por debajo. */
+.reproductor {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding: 14px 0;
+  background: var(--m-fondo);
+}
+
+/* Un velo bajo el reproductor: la letra se desvanece al pasar por debajo. */
+.reproductor::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 22px;
+  background: linear-gradient(var(--m-fondo), transparent);
+  pointer-events: none;
+}
+
+.play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--m-boton);
+  color: var(--m-boton-texto);
+  cursor: pointer;
+  transition: transform .45s var(--m-sale), background-color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .play:hover {
+    background: var(--m-boton-hover);
+  }
+}
+
+.play:active {
+  transform: scale(.92);
+  transition-duration: .12s;
+}
+
+/* Los tres iconos están siempre ahí, uno encima del otro: el que toca
+   aparece y los otros se apartan, sin saltos. */
+.play-i {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity .2s ease, transform .4s var(--m-sale);
+}
+
+.play-i-play {
+  margin-left: 2px;
+}
+
+.play[data-icono="play"] .play-i-play,
+.play[data-icono="pausa"] .play-i-pausa,
+.play[data-icono="otra"] .play-i-otra {
+  opacity: 1;
+  transform: none;
+}
+
+.onda {
+  position: relative;
+  height: 40px;
+  padding: 2px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.onda:focus-visible {
+  outline: 2px solid var(--m-tinta);
+  outline-offset: 4px;
+}
+
+/* La forma del sonido es una sola caja recortada con un SVG de barras que
+   arma el JS; el avance es un degradado con borde duro. Cada fotograma solo
+   cambia --p: nada de cien barras que repintar. */
+.onda-forma {
+  --p: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--m-onda-llena) calc(var(--p) * 100%), var(--m-onda) 0);
+  -webkit-mask: linear-gradient(transparent 47%, #000 47% 53%, transparent 53%) center / 100% 100% no-repeat;
+  mask: linear-gradient(transparent 47%, #000 47% 53%, transparent 53%) center / 100% 100% no-repeat;
+}
+
+.tiempo {
+  min-width: 2.7em;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--m-suave);
+}
+
+/* --- La letra -------------------------------------------------------------- */
+
+.letra {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(28px, 7.4vw, 38px);
+  line-height: 1.36;
+  letter-spacing: -.005em;
+  color: var(--m-tenue);
+  text-wrap: pretty;
+}
+
+.letra .p {
+  cursor: pointer;
+  border-radius: 3px;
+  transition: color .5s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.letra .p.dicha,
+.letra .p.ahora,
+.letra.sin-tiempos .p {
+  color: var(--m-tinta);
+}
+
+.letra .p.ahora {
+  transition: none;
+}
+
+.letra.sin-tiempos .p {
+  cursor: default;
+}
+
+/* La palabra que suena se llena de tinta de izquierda a derecha, al ritmo
+   de la voz: --f (de 0 a 1) lo pone el JS en cada fotograma. El borde es
+   difuso, como tinta que corre, no una raya. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .letra .p.ahora {
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(90deg,
+        var(--m-tinta) calc(var(--f, 0) * 150% - 50%),
+        var(--m-tenue) calc(var(--f, 0) * 150%));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+@media (hover: hover) {
+  .letra:not(.sin-tiempos) .p:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .16em;
+    text-decoration-color: var(--m-linea-fuerte);
+  }
+}
+
+.letra-nota {
+  margin: 0 0 44px;
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--m-suave);
+  opacity: .85;
+}
+
+/* --- El cierre: cuando termina el mensaje ---------------------------------- */
+
+/* Se abre sin saltos: la fila de la rejilla pasa de 0 a su alto natural y
+   empuja los botones de abajo con suavidad. */
+.cierre {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0;
+  opacity: 0;
+  transition: grid-template-rows .8s var(--m-sale), margin .8s var(--m-sale), opacity .6s ease .15s;
+}
+
+.cierre > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.escenario.escuchado .cierre {
+  grid-template-rows: 1fr;
+  margin: -14px 0 40px;
+  opacity: 1;
+}
+
+.cierre p {
+  margin: 0 0 12px;
+  padding-top: 18px;
+  max-width: 34ch;
+  border-top: 1px solid var(--m-linea);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--m-suave);
+}
+
+.gracias {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--m-tinta);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--m-linea-fuerte);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gracias span {
+  display: inline-block;
+  transition: transform .4s var(--m-sale);
+}
+
+@media (hover: hover) {
+  .gracias:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .gracias:hover span {
+    transform: translateX(3px);
+  }
+}
+
+.gracias:focus-visible {
+  outline: 2px solid var(--m-tinta);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --- Botones --------------------------------------------------------------- */
+
+.acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.acciones .boton-lleno {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 560px) {
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .92rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .25s ease, border-color .25s ease, opacity .3s ease, transform .45s var(--m-sale);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boton svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: -3px;
+}
+
+.boton:active {
+  transform: scale(.97);
+  transition-duration: .12s;
+}
+
+.boton-lleno {
+  background: var(--m-boton);
+  color: var(--m-boton-texto);
+}
+
+.boton-suave {
+  background: transparent;
+  color: var(--m-tinta);
+  border-color: var(--m-linea-fuerte);
+}
+
+@media (hover: hover) {
+  .boton-lleno:hover {
+    background: var(--m-boton-hover);
+  }
+
+  .boton-suave:hover {
+    background: var(--m-superficie);
+  }
+}
+
+.boton:disabled,
+.boton[aria-disabled="true"] {
+  opacity: .4;
+  pointer-events: none;
+}
+
+/* --- Pie: la tienda, para quien llega aquí por un regalo ------------------ */
+
+.pie {
+  padding: 26px 24px max(28px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--m-linea);
+  text-align: center;
+  font-size: .84rem;
+  line-height: 1.6;
+  color: var(--m-suave);
+}
+
+.pie-arbol {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 10px;
+  background: var(--m-suave);
+  opacity: .6;
+  -webkit-mask: url("/Media/Decogarden%203.svg") no-repeat center / contain;
+  mask: url("/Media/Decogarden%203.svg") no-repeat center / contain;
+}
+
+.pie p {
+  margin: 0;
+}
+
+.pie a {
+  color: var(--m-tinta);
+  font-weight: 500;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--m-linea-fuerte);
+}
+
+/* --- El aviso flotante ----------------------------------------------------- */
+
+.flotante {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  z-index: 30;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--m-tinta);
+  color: var(--m-fondo);
+  font-size: .88rem;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: var(--m-sombra);
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity .3s ease, transform .5s var(--m-sale);
+}
+
+.flotante.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* --- La hoja de compartir -------------------------------------------------- */
+
+/* En el teléfono sube desde abajo; en pantallas grandes, una ventana al
+   centro. La abre y la cierra el JS con la clase .abierta, para poder
+   animar también la salida. */
+.hoja {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  padding: 10px 20px max(20px, env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--m-hoja);
+  color: var(--m-tinta);
+  text-align: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateY(100%);
+  transition: transform .45s var(--m-sale);
+}
+
+.hoja.abierta {
+  transform: none;
+}
+
+.hoja.cerrando {
+  transition-duration: .28s;
+  transition-timing-function: var(--m-entra);
+}
+
+.hoja::backdrop {
+  background: var(--m-velo);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.hoja.abierta::backdrop {
+  opacity: 1;
+}
+
+.hoja-asa {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 16px;
+  border-radius: 4px;
+  background: var(--m-linea-fuerte);
+}
+
+.hoja h2 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.hoja-nota {
+  margin: 0 auto 18px;
+  max-width: 32ch;
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--m-suave);
+}
+
+/* El marco ya tiene el tamaño de la imagen: mientras se dibuja, un brillo
+   lo cruza despacio; cuando está, la imagen aparece encima. */
+.hoja-marco {
+  position: relative;
+  height: min(52dvh, 460px);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--m-superficie);
+  box-shadow: 0 0 0 1px var(--m-linea);
+}
+
+.hoja-marco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, var(--m-superficie) 50%, transparent 70%) -100% 0 / 200% 100% no-repeat;
+  animation: brillo 1.6s ease-in-out infinite;
+}
+
+.hoja-marco.lista::before {
+  display: none;
+}
+
+@keyframes brillo {
+  to { background-position: 200% 0; }
+}
+
+.hoja-imagen {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .5s ease, transform .8s var(--m-sale);
+}
+
+.hoja-marco.lista .hoja-imagen {
+  opacity: 1;
+  transform: none;
+}
+
+.hoja-botones {
+  display: flex;
+  gap: 10px;
+}
+
+.hoja-botones .boton {
+  flex: 1 1 0;
+}
+
+.hoja-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--m-superficie);
+  color: var(--m-tinta);
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+.hoja-cerrar svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .hoja-cerrar:hover {
+    background: var(--m-linea);
+  }
+}
+
+@media (min-width: 600px) {
+  .hoja {
+    inset: 0;
+    width: min(420px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 28px 24px 24px;
+    border-radius: 24px;
+    box-shadow: var(--m-sombra);
+    opacity: 0;
+    transform: translateY(14px) scale(.98);
+    transition: opacity .3s ease, transform .45s var(--m-sale);
+  }
+
+  .hoja.abierta {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hoja-asa {
+    display: none;
+  }
+}
+
+/* --- Pantallas grandes ----------------------------------------------------- */
+
+@media (min-width: 760px) {
+  .escena {
+    padding-top: 32px;
+  }
+}
+
+/* --- Alto contraste -------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .letra .p.ahora {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+
+  .onda-forma,
+  .crece {
+    background: CanvasText;
+  }
+}
+
+/* --- Menos movimiento: solo fundidos, nada se desplaza --------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  body.cargando .aviso-hoja {
+    animation: none;
+  }
+}

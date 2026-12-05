@@ -25,10 +25,12 @@ scripts/       Generadores, servidor local y mantenimiento
   rutas.py       el único sitio que sabe dónde está cada carpeta
   sellado.py     la huella ?v= de los .css y .js, compartida por los generadores
 docs/          Roadmap y notas
-privado/       La guía en claro, su secreto y los QR. Fuera de git (ver .gitignore)
+privado/       La guía en claro, su secreto, los QR y los mensajes de voz. Fuera de git (ver .gitignore)
+functions/     Las funciones de Cloudflare Pages (el sobre de los mensajes de voz)
 ```
 
-La regla es simple: **si no está en `public/`, no sale a internet.** Los scripts,
+La regla es simple: **si no está en `public/`, no sale a internet** (salvo
+`functions/`, que es código que Cloudflare ejecuta, no archivos que sirva). Los scripts,
 las plantillas, los datos de trabajo y el panel ya no se publican.
 
 ## El día a día
@@ -85,6 +87,7 @@ Y los tres generadores:
 | `scripts/generar_productos.py` | `productos.json` + `catalog.json` → las fichas en `bonsais/`, el sitemap, las redirecciones y el sellado de assets |
 | `scripts/generar_guia.py` | La guía de cuidado cifrada |
 | `scripts/generar_qr.py` | Los QR de la guía de cuidado |
+| `scripts/mensajes.py` | Los mensajes de voz de las tarjetas de regalo (lo usa el panel) |
 
 El orden importa: **primero el blog, después los productos**. El segundo es el
 que sella los assets de todas las páginas y rehace el sitemap contando ya lo que
@@ -218,6 +221,14 @@ WhatsApp. Los perfiles se editan en la pestaña **Test de bonsái** del panel y 
 motor se prueba en `/admin/pruebas-test`. Todo —cómo decide, cómo medirlo, las
 UTM y qué falta validar antes de lanzarlo— en
 [docs/test-bonsai.md](docs/test-bonsai.md).
+
+## Mensajes de voz en la tarjeta del regalo
+
+En la pestaña **Mensajes de voz** del panel subes la nota de voz que te manda el
+cliente por WhatsApp. Whisper la transcribe en tu computadora, el panel la cifra
+y te da el QR para la tarjeta. Quien recibe el regalo lo escanea en `/m/<id>` y
+escucha el mensaje con el texto iluminándose palabra por palabra. Todo, incluido
+qué falta para ponerlo en línea, en [docs/mensajes-de-voz.md](docs/mensajes-de-voz.md).
 
 ## Reseñas de la home
 

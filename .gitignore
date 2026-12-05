@@ -55,6 +55,8 @@ scratchpad*
 #   privado/guia-fuente.md     el texto de la guía en claro
 #   privado/guia-secreto.json  el código de acceso y la sal del cifrado
 #   privado/qr/                los QR, que llevan el código dentro de la imagen
+#   privado/mensajes/          los mensajes de voz de los clientes: sus audios,
+#                              su texto y la llave de cada uno (datos personales)
 #
 # Lo único que se versiona es public/guia-<slug>.html, donde el contenido va
 # cifrado con AES-256-GCM: en GitHub se ve un bloque ilegible.

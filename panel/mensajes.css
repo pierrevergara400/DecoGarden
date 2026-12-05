@@ -1,0 +1,276 @@
+/* ==========================================================================
+   mensajes.css — la pestaña «Mensajes de voz» del panel.
+
+   Se carga después de panel.css y solo añade lo que esa pestaña tiene de
+   propio: la zona para soltar el audio, el texto de Whisper con las dudas
+   marcadas y la columna del QR. Tarjetas, campos y botones son los del panel.
+   ========================================================================== */
+
+.mv-motor {
+  margin: -8px 0 18px;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.mv-motor.ok {
+  color: #2B5A22;
+}
+
+.mv-motor.alerta {
+  color: #7A5410;
+}
+
+/* --- La conexión con la web (R2) ------------------------------------------ */
+
+.mv-web {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+}
+
+.mv-web summary {
+  cursor: pointer;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.mv-web summary.ok {
+  color: #2B5A22;
+}
+
+.mv-web summary.alerta {
+  color: #7A5410;
+}
+
+.mv-web-form {
+  margin-top: 12px;
+}
+
+.mv-web-form .mv-pista {
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+
+.mv-web-ok,
+.mv-web-aviso {
+  margin: 0;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.mv-web-ok {
+  color: #2B5A22;
+}
+
+.mv-web-aviso {
+  color: #7A5410;
+}
+
+/* --- La subida ------------------------------------------------------------- */
+
+.mv-subida {
+  padding: 18px 16px 16px;
+  margin-bottom: 28px;
+}
+
+.mv-zona {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 26px 16px;
+  border: 2px dashed var(--accent-line);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: center;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.mv-zona:hover,
+.mv-zona.encima {
+  background: var(--paper-deep);
+  border-color: var(--accent);
+}
+
+.mv-zona.con-archivo {
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.mv-zona input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.mv-zona:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mv-zona strong {
+  font-size: 1rem;
+  color: var(--pine);
+}
+
+.mv-zona span {
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.mv-pista {
+  margin: 10px 0 0;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.mv-progreso {
+  flex: 1;
+  align-self: center;
+  font-size: .84rem;
+  color: var(--muted-ink);
+}
+
+.mv-progreso.error {
+  color: #A33A2A;
+  font-weight: 600;
+}
+
+/* --- La lista -------------------------------------------------------------- */
+
+.mv-mini {
+  object-fit: contain;
+  background: var(--paper);
+  padding: 3px;
+}
+
+.mv-extracto {
+  margin: 6px 0 0;
+  font-size: .86rem;
+  color: var(--muted-ink);
+  line-height: 1.45;
+}
+
+.mv-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 24px;
+}
+
+@media (max-width: 760px) {
+  .mv-columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mv-texto audio {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.mv-rotulo {
+  margin: 0 0 6px;
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--muted-ink);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.mv-rotulo .pista {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.mv-whisper {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--accent-line);
+  line-height: 1.7;
+  font-size: .95rem;
+}
+
+.mv-whisper mark {
+  background: #FBE7C6;
+  color: #7A5410;
+  border-radius: 4px;
+  padding: 0 3px;
+  cursor: help;
+}
+
+.mv-qr {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mv-qr img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--accent-line);
+  margin-bottom: 4px;
+}
+
+.mv-qr .ad-btn {
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Dentro del detalle el fantasma va sobre papel, como en la lista */
+.mv-detalle .ad-btn-fantasma {
+  color: var(--pine);
+  border-color: var(--accent-line);
+}
+
+.mv-detalle .ad-btn-fantasma:hover:not(:disabled) {
+  background: var(--paper-deep);
+}
+
+.mv-nota {
+  margin: 4px 0 0;
+  font-size: .76rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* El QR de prueba del móvil: aparte y con borde discontinuo, para que no se
+   confunda con el de la tarjeta (ese es el que se imprime). */
+.mv-movil {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px dashed var(--accent-line);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.mv-movil img {
+  display: block;
+  width: 78%;
+  margin: 4px auto 10px;
+  border: 0;
+}
+
+.mv-movil .mv-nota {
+  text-align: left;
+}
+
+.mv-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--accent-line);
+}

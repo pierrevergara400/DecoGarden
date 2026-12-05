@@ -8,6 +8,16 @@
         "scripts/servidor.py"
       ],
       "port": 8435
+    },
+    {
+      "name": "static-site-movil",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "scripts/servidor.py",
+        "--movil"
+      ],
+      "port": 8435,
+      "autoPort": false
     }
   ]
 }

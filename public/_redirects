@@ -7,6 +7,12 @@
 /admin       /  302
 /admin.html  /  302
 
+# Los mensajes de voz de las tarjetas de regalo: todas las /m/<id> son la
+# misma página, mensaje.html, que después pide su sobre cifrado a
+# /sobres/<id> (functions/sobres/[id].js). Un 200 aquí no redirige: sirve
+# mensaje.html sin cambiar la dirección, que es lo que necesita el QR.
+/m/*  /mensaje  200
+
 # --- URLs antiguas: las escribe generar_productos.py, no las edites ---
 /producto-arbol-del-te  /bonsais/arbol-del-te  301
 /producto-arbol-del-te.html  /bonsais/arbol-del-te  301
