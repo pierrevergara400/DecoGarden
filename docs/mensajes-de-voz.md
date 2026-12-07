@@ -17,8 +17,9 @@ tarjeta impresa: ver «Ponerlo en línea», más abajo.
 2. `python scripts/servidor.py` y entra a <http://localhost:8435/admin>, pestaña
    **Mensajes de voz**.
 3. Suelta el audio en el recuadro. Si quieres, escribe **De** y **Para**: con
-   nombre, la página dice «Mariana te mandó esto»; sin nombre, «Alguien que te
-   quiere te mandó esto».
+   nombre, la página dice «Mariana te mandó un mensaje»; sin nombre, «Alguien
+   que te quiere te mandó un mensaje». Y el **WhatsApp de quien regala**, para
+   avisarle cuando lo escuchen (solo vive en tu computadora: no va en la web).
 4. **Transcribir y crear el QR.** Tarda más o menos lo que dura el audio (una
    nota de 30 segundos, unos 30 segundos).
 5. **Revisa el texto.** En «Lo que entendió Whisper» salen en amarillo las
@@ -31,6 +32,12 @@ tarjeta impresa: ver «Ponerlo en línea», más abajo.
    QR, una tira como la de una nota de voz del chat: el botón de play, **la
    forma de la voz de ese mensaje** y lo que dura. Se entiende de un vistazo
    que ahí hay un audio, y no hay dos tarjetas iguales.
+8. **Subir a la web** (cuando el texto esté revisado). Desde ese momento el QR
+   impreso abre.
+9. Cuando quien recibió el regalo lo escuche, el mensaje sale con **«♪ Lo
+   escuchó el …»** y un botón, **Avisarle a Mariana por WhatsApp**, con el
+   mensaje ya escrito. Sin su WhatsApp, el botón copia el aviso para que lo
+   pegues en su chat.
 
 Desde la terminal, sin el panel:
 
@@ -86,6 +93,60 @@ teléfono está en modo oscuro, la misma hoja de noche (pino casi negro).
   el sobre (cifrado) y solo pregunta si cambió. Si corriges el texto o lo
   borras, se nota al momento.
 
+## «Ya lo escuchó»: el aviso para quien regaló
+
+La primera vez que el audio suena en el teléfono de quien recibió el regalo, la
+página se lo cuenta a Cloudflare, y la función anota **solo la fecha** de esa
+primera escucha (en una entrada `escuchado:<id>` de KV). Nada más: ni quién, ni
+desde dónde, ni cuántas veces. El panel la recoge al abrir la pestaña (como
+mucho una consulta cada 2 minutos) y la guarda en el mensaje.
+
+Es un momento que vale oro: quien regaló se entera de que su mensaje llegó, en
+el mejor momento para volver a escribirte.
+
+Cómo no se puede falsear:
+
+- La página manda un **comprobante** que solo se puede calcular con la llave del
+  QR (`comprobante()` en `scripts/mensajes.py`, y lo mismo en `mensaje.js`). El
+  panel sube el que corresponde en los metadatos del sobre, y la función los
+  compara. Sin la tarjeta, nadie puede marcar un mensaje como escuchado, ni
+  llenar KV de escrituras.
+- Se manda una sola vez por teléfono, al empezar a sonar (no al abrir el
+  enlace: abrirlo no es escucharlo).
+- Tus pruebas en `servidor.py` no cuentan: en local no se anota nada.
+- Los mensajes subidos **antes** de esta función (5/12/2026) no llevan
+  comprobante: hay que darles **Volver a subir** una vez.
+- Al borrar un mensaje se borra también su marca de escuchado.
+
+Gasta, en lo gratis de KV, una lectura del sobre, una de la marca y una
+escritura la primera vez; y una lista cada vez que el panel pregunta.
+
+## Copia de seguridad
+
+`privado/` vive solo en esta computadora. Si el disco se muere, las tarjetas ya
+impresas siguen abriendo (la llave va en el QR y el sobre está en Cloudflare),
+pero ya no se podrían corregir, borrar ni volver a imprimir, y se pierde la
+conexión con Cloudflare y la guía.
+
+En el panel, **Mensajes de voz → Copia de seguridad**: contraseña dos veces y
+**Descargar respaldo**. Sale `respaldo-decogarden-AAAA-MM-DD.dgr`, un solo
+archivo con todo `privado/` cifrado con esa contraseña (AES-256-GCM, la llave
+sale de la contraseña con scrypt). Sin la contraseña es ruido: se puede guardar
+en un USB o en Google Drive. **La contraseña no se puede recuperar.**
+
+El panel avisa cuando hay mensajes nuevos desde el último respaldo. Lo sensato:
+uno nuevo cada vez que lo diga, y guardar los dos últimos.
+
+Desde la terminal:
+
+```bash
+python scripts/respaldo.py                       # hace el respaldo
+python scripts/respaldo.py --restaurar archivo.dgr   # lo abre en privado-restaurado/
+```
+
+Restaurar nunca pisa `privado/`: lo abre en `privado-restaurado/`, y si está
+todo, se le cambia el nombre.
+
 ## Cómo se protege cada mensaje
 
 Es el mismo principio de la guía de cuidado, con una llave distinta por mensaje.
@@ -125,6 +186,8 @@ manda por chat a quien no sea su destinatario.
 | `scripts/kv.py` | Sube y borra los sobres en KV (el botón «Subir a la web» del panel) |
 | `scripts/movil.py` | El https de prueba para abrir los mensajes en el móvil (`servidor.py --movil`) |
 | `privado/kv.json` | La conexión con KV: el token de la API. Fuera de git |
+| `scripts/respaldo.py` | La copia de seguridad cifrada de `privado/` (también desde el panel) |
+| `privado/respaldo.json` | Cuándo fue el último respaldo y qué mensajes llevaba |
 | `public/_redirects`, `public/_headers` | `/m/*` sirve `mensaje.html`; las dos rutas, privadas |
 | `privado/mensajes/<id>/` | Cada mensaje: el original, el audio, el texto, **la llave**, el sobre y los QR. Fuera de git |
 
@@ -284,13 +347,16 @@ Lo que conviene saber:
 
 ## Ideas para después
 
+- **Cuidados para quien recibe el regalo**: al terminar el mensaje, la especie y
+  tres cuidados clave (luz, «riega cuando el sustrato esté ligeramente seco»,
+  «escanea la etiqueta de la maceta»). Quien recibe un bonsái de regalo suele
+  ser primerizo, y un regalo que se muere es lo peor que le puede pasar a la
+  marca. Siempre con la regla de la casa: nunca sombra ni interior sin luz.
 - Elegir en el panel qué frase va en la imagen para compartir, cuando el mensaje
   es largo.
-- Borrado automático en la web pasado un tiempo, si algún día lo quieres. Por ahora
-  los mensajes se quedan hasta que tú los borres: un mensaje de regalo se vuelve
-  a escuchar años después.
-- Imprimir la tarjeta con el QR desde la app de escritorio, junto a la orden de
-  pedido.
+- Imprimir varias tarjetas en una hoja A4, como las etiquetas de la guía.
+- Antes de imprimir muchas tarjetas, decidir el dominio (ver ROADMAP §3): cada
+  QR impreso lleva `decogarden.pages.dev` para siempre. Si se cambia, la
+  redirección tiene que conservar la ruta `/m/...`.
 - Que el cliente suba el audio él mismo desde la web. Eso sí necesitaría
-  transcribir en la nube (Cloudflare Workers AI, unos $0,0005 por minuto) y
-  protección contra abusos.
+  transcribir en la nube (Cloudflare Workers AI) y protección contra abusos.

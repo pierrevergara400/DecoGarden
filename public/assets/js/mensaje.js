@@ -212,6 +212,7 @@
 
     abrirSobre(enlace.id, enlace.llave)
       .then(function (d) {
+        prepararAvisoDeEscucha(enlace.id, enlace.llave);
         return fuentesListas(700).then(function () { prepararSobre(d); });
       })
       .catch(function (e) {
@@ -568,6 +569,7 @@
 
   audio.addEventListener('play', function () {
     empezo = true;
+    avisarEscucha();
     actualizarBoton();
     $('escenario').classList.remove('termino');
     cancelAnimationFrame(cuadro);
@@ -601,6 +603,48 @@
       window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
     }
   });
+
+  /* «Lo escuché»: la primera vez que suena, la página se lo cuenta a
+     Cloudflare, que anota solo la fecha (ver onRequestPost en
+     functions/sobres/[id].js). Así la tienda puede decirle a quien regaló
+     «ya lo escuchó». Va con un comprobante que sale de la llave del QR, para
+     que nadie sin la tarjeta pueda marcarlo. Una vez por teléfono. */
+  var aviso = { id: null, comprobante: null, enviado: false };
+
+  function aB64url(bytes) {
+    var crudo = '';
+    for (var i = 0; i < bytes.length; i++) crudo += String.fromCharCode(bytes[i]);
+    return btoa(crudo).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  // Lo mismo que comprobante() en scripts/mensajes.py: si cambias uno,
+  // cambia el otro.
+  function prepararAvisoDeEscucha(id, llave) {
+    var prefijo = new TextEncoder().encode('DGV1-escuchado:' + id + ':');
+    var bytesLlave = deB64url(llave);
+    var junto = new Uint8Array(prefijo.length + bytesLlave.length);
+    junto.set(prefijo);
+    junto.set(bytesLlave, prefijo.length);
+    crypto.subtle.digest('SHA-256', junto).then(function (h) {
+      aviso.id = id;
+      aviso.comprobante = aB64url(new Uint8Array(h)).slice(0, 22);
+    }).catch(nada);
+  }
+
+  function avisarEscucha() {
+    if (aviso.enviado || !aviso.comprobante) return;
+    aviso.enviado = true;
+    var marca = 'dg-escuchado-' + aviso.id;
+    try { if (localStorage.getItem(marca)) return; } catch (e) { /* sin almacenamiento: se manda igual */ }
+    fetch('/sobres/' + aviso.id, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ comprobante: aviso.comprobante }),
+      keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+    }).then(function (r) {
+      if (r.ok) { try { localStorage.setItem(marca, '1'); } catch (e) { /* nada */ } }
+    }).catch(nada);
+  }
 
   /* La pantalla bloqueada y los auriculares: título, play, pausa y saltos. */
   function prepararControlesDelSistema(de) {

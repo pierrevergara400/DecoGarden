@@ -482,7 +482,7 @@ class ManejadorPages(SimpleHTTPRequestHandler):
                     consulta = parse_qs(urlsplit(self.path).query)
                     dato = lambda clave: (consulta.get(clave) or [""])[0]  # noqa: E731
                     audio = self._cuerpo_crudo(MAX_AUDIO)
-                    self._json(200, m.crear(dato("nombre"), audio, dato("de"), dato("para")))
+                    self._json(200, m.crear(dato("nombre"), audio, dato("de"), dato("para"), dato("whatsapp")))
                 else:
                     self._json(405, {"error": "Método no permitido"})
                 return True
@@ -529,6 +529,39 @@ class ManejadorPages(SimpleHTTPRequestHandler):
             self._json(500, {"error": f"{type(e).__name__}: {e}"})
         return True
 
+    def _api_respaldo(self):
+        """La copia de seguridad cifrada de privado/ (ver respaldo.py).
+
+            GET  /api/respaldo   cuándo fue el último y cuántos mensajes no tiene
+            POST /api/respaldo   {"contrasena": "..."} -> el archivo .dgr, para descargar
+
+        La contraseña llega a este servidor, que solo escucha a esta máquina
+        (_puede_usar_el_panel), se usa para cifrar y no se guarda en ningún sitio.
+        """
+        import respaldo
+        from rutas import MENSAJES
+
+        mensajes = [p.name for p in MENSAJES.iterdir() if p.is_dir()] if MENSAJES.is_dir() else []
+        try:
+            if self.command == "GET":
+                self._json(200, respaldo.estado(mensajes))
+            elif self.command == "POST":
+                datos, cuantos = respaldo.crear(str(self._cuerpo_json().get("contrasena") or ""))
+                respaldo.anotar(cuantos, mensajes)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Disposition", f'attachment; filename="{respaldo.nombre_de_archivo()}"')
+                self.send_header("Content-Length", str(len(datos)))
+                self.end_headers()
+                self.wfile.write(datos)
+            else:
+                self._json(405, {"error": "Método no permitido"})
+        except respaldo.ErrorRespaldo as e:
+            self._json(400, {"error": str(e)})
+        except (ValueError, json.JSONDecodeError) as e:
+            self._json(400, {"error": str(e)})
+        return True
+
     def _api(self, ruta):
         permitido, motivo = self._puede_usar_el_panel()
         if not permitido:
@@ -537,6 +570,9 @@ class ManejadorPages(SimpleHTTPRequestHandler):
 
         if ruta == "/api/mensajes" or ruta.startswith("/api/mensajes/"):
             return self._api_mensajes(ruta)
+
+        if ruta == "/api/respaldo":
+            return self._api_respaldo()
 
         try:
             if self.command == "GET" and ruta == "/api/estado":
@@ -651,6 +687,13 @@ class ManejadorPages(SimpleHTTPRequestHandler):
         ruta = urlsplit(self.path).path
         if ruta.startswith("/api/"):
             self._api(ruta)
+        elif RE_SOBRE.match(ruta):
+            # «Lo escuché»: en Cloudflare lo anota functions/sobres/[id].js. Aquí
+            # no se anota nada, para que tus propias pruebas no cuenten como
+            # que el destinatario ya lo escuchó.
+            self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 4096))
+            self.send_response(204)
+            self.end_headers()
         else:
             self.send_error(405, "Method Not Allowed")
 

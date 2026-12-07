@@ -68,3 +68,8 @@ privado/
 guia-fuente.md
 guia-secreto.json
 qr/
+
+# Los respaldos de privado/ (scripts/respaldo.py) van cifrados, pero tampoco
+# tienen nada que hacer en un repositorio público. Ni lo que sale al abrirlos.
+*.dgr
+privado-restaurado/

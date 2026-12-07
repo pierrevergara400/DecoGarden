@@ -217,6 +217,11 @@
             <label for="mvPara">Para <span class="pista">(opcional)</span></label>
             <input id="mvPara" maxlength="60" placeholder="Rosa" autocomplete="off">
           </div>
+          <div class="ad-campo">
+            <label for="mvWhatsapp">WhatsApp de quien regala <span class="pista">(opcional, para avisarle cuando lo
+                escuchen)</span></label>
+            <input id="mvWhatsapp" inputmode="tel" maxlength="20" placeholder="593991234567" autocomplete="off">
+          </div>
         </div>
         <p class="mv-pista">Con nombre, la página dice «Mariana te mandó un mensaje». Sin nombre, «Alguien que te
           quiere te mandó un mensaje».</p>
@@ -230,6 +235,34 @@
 
       <h2 class="ad-subtitulo">Mensajes</h2>
       <div id="mvLista" class="ad-lista"></div>
+
+      <!-- Copia de seguridad cifrada de privado/ (scripts/respaldo.py). Si el
+           disco se muere, las tarjetas impresas siguen abriendo, pero sin esto
+           ya no se podrían corregir, borrar ni reimprimir. -->
+      <h2 class="ad-subtitulo">Copia de seguridad</h2>
+      <form class="ad-item mv-respaldo" id="mvRespaldo" autocomplete="off">
+        <p class="mv-motor" id="mvRespaldoEstado" role="status">Comprobando…</p>
+        <p class="mv-pista">
+          Un solo archivo con todo <code>privado/</code>: los audios, las llaves de los mensajes, la conexión con
+          Cloudflare y la guía. Va cifrado con tu contraseña: sin ella es ruido, así que puedes guardarlo en un USB
+          o en Google Drive. <strong>La contraseña no se puede recuperar:</strong> si la olvidas, el respaldo no
+          sirve. Para abrirlo: <code>python scripts/respaldo.py --restaurar archivo.dgr</code>.
+        </p>
+        <div class="ad-campos">
+          <div class="ad-campo">
+            <label for="mvRespaldoClave">Contraseña <span class="pista">(mínimo 10 caracteres)</span></label>
+            <input id="mvRespaldoClave" type="password" minlength="10" autocomplete="new-password">
+          </div>
+          <div class="ad-campo">
+            <label for="mvRespaldoRepetir">Repítela</label>
+            <input id="mvRespaldoRepetir" type="password" minlength="10" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="ad-pie-detalle">
+          <span class="mv-progreso" id="mvRespaldoProgreso" role="status" aria-live="polite"></span>
+          <button type="submit" class="ad-btn ad-btn-solido" id="mvRespaldoBoton">Descargar respaldo</button>
+        </div>
+      </form>
     </section>
 
   </main>

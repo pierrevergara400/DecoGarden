@@ -151,7 +151,7 @@
 
     try {
       const consulta = new URLSearchParams({
-        nombre: archivo.name, de: q('#mvDe').value, para: q('#mvPara').value,
+        nombre: archivo.name, de: q('#mvDe').value, para: q('#mvPara').value, whatsapp: q('#mvWhatsapp').value,
       });
       const nuevo = await api(`/api/mensajes?${consulta}`, {
         method: 'POST',
@@ -192,6 +192,23 @@
 
   /* Subir a la web: lo que hace que el QR impreso abra. Va arriba de la
      tarjeta porque es el paso entre revisar el texto e imprimir. */
+  /* El texto para quien regaló, cuando quien lo recibió ya lo escuchó. */
+  function textoAviso(m) {
+    const saludo = m.de ? `¡Hola, ${m.de}!` : '¡Hola!';
+    const quien = m.para || 'Quien recibió tu bonsái';
+    return `${saludo} ${quien} ya escuchó tu mensaje de voz 💚 Gracias por regalar con DecoGarden.`;
+  }
+
+  function avisoEscuchado(m) {
+    if (!m.escuchado) return '';
+    const texto = textoAviso(m);
+    const accion = m.whatsapp
+      ? `<a class="ad-btn ad-btn-solido" href="https://wa.me/${escapar(m.whatsapp)}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Avisarle a ${escapar(m.de || 'quien regaló')} por WhatsApp</a>`
+      : `<button type="button" class="ad-btn ad-btn-solido" data-accion="copiar-aviso">Copiar el aviso para quien regaló</button>`;
+    return `<p class="mv-web-ok">♪ ${escapar(m.para || 'Quien lo recibió')} lo escuchó el ${escapar(fecha(m.escuchado))}</p>
+      ${accion}`;
+  }
+
   function enLaWeb(m) {
     if (!web.conectado) {
       return '<p class="mv-web-aviso">Para que el QR abra, conecta la web (arriba) y sube el mensaje.</p>';
@@ -229,6 +246,10 @@
               <label for="mvPara-${m.id}">Para</label>
               <input id="mvPara-${m.id}" data-campo="para" maxlength="60" value="${escapar(m.para)}" placeholder="(sin nombre)">
             </div>
+            <div class="ad-campo">
+              <label for="mvWhatsapp-${m.id}">WhatsApp de quien regala <span class="pista">— solo para avisarle; no va en la web</span></label>
+              <input id="mvWhatsapp-${m.id}" data-campo="whatsapp" inputmode="tel" maxlength="20" value="${escapar(m.whatsapp)}" placeholder="593991234567">
+            </div>
           </div>
           <div class="ad-pie-detalle">
             <span class="mv-progreso" data-estado role="status" aria-live="polite"></span>
@@ -236,6 +257,7 @@
           </div>
         </div>
         <div class="mv-qr">
+          ${avisoEscuchado(m)}
           ${enLaWeb(m)}
           <img src="${base}/tarjeta-qr.png?t=${encodeURIComponent(m.creado)}" alt="Tarjeta con el QR del mensaje" loading="lazy">
           <a class="ad-btn ad-btn-fantasma" href="${base}/tarjeta-qr.png" download="tarjeta-mensaje-${m.id}.png">Descargar la tarjeta</a>
@@ -272,6 +294,9 @@
       // Más de 2 minutos: ocupa el doble que uno de 1 y se lee peor en el teléfono.
       m.largo
         ? `<span class="ad-marca-estado ad-marca-alerta" title="Lo ideal es hasta 1 minuto; más de 2 ocupa más en la web y se hace largo de leer">Mensaje largo (${reloj(m.duracion)})</span>`
+        : '',
+      m.escuchado
+        ? `<span class="ad-marca-estado ad-marca-ok mv-escuchado">♪ Lo escuchó el ${escapar(fecha(m.escuchado))}</span>`
         : '',
     ].join('');
     return `<article class="ad-item" data-id="${escapar(m.id)}">
@@ -327,6 +352,14 @@
         estado.textContent = error.message;
         estado.classList.add('error');
       }
+      return;
+    }
+
+    if (boton.dataset.accion === 'copiar-aviso') {
+      const texto = textoAviso(m);
+      await navigator.clipboard.writeText(texto).catch(() => prompt('Copia el aviso:', texto));
+      boton.textContent = 'Copiado: pégalo en su chat';
+      setTimeout(() => { boton.textContent = 'Copiar el aviso para quien regaló'; }, 2200);
       return;
     }
 
@@ -394,7 +427,82 @@
       q('#mvMotor').className = 'mv-motor alerta';
       q('#mvMotor').textContent = '! ' + error.message;
     }
+    cargarRespaldo();
   }
+
+  /* --- La copia de seguridad ----------------------------------------------- */
+
+  async function cargarRespaldo() {
+    const caja = q('#mvRespaldoEstado');
+    try {
+      const estado = await api('/api/respaldo');
+      const nunca = !estado.fecha;
+      const faltan = estado.sinRespaldo;
+      caja.className = 'mv-motor ' + (nunca || faltan ? 'alerta' : 'ok');
+      if (nunca) {
+        caja.textContent = '! Todavía no hay ningún respaldo. Si este disco se daña, se pierden las llaves de los mensajes.';
+      } else if (faltan) {
+        caja.textContent = `! ${faltan} mensaje${faltan === 1 ? '' : 's'} nuevo${faltan === 1 ? '' : 's'} desde el último respaldo `
+          + `(${fecha(estado.fecha)}). Haz uno nuevo.`;
+      } else {
+        caja.textContent = `✓ Respaldo al día: el último es del ${fecha(estado.fecha)}.`;
+      }
+    } catch (error) {
+      caja.className = 'mv-motor alerta';
+      caja.textContent = '! ' + error.message;
+    }
+  }
+
+  q('#mvRespaldo').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const clave = q('#mvRespaldoClave');
+    const repetir = q('#mvRespaldoRepetir');
+    const progreso = q('#mvRespaldoProgreso');
+    const boton = q('#mvRespaldoBoton');
+    progreso.classList.remove('error');
+    if (clave.value.length < 10) {
+      progreso.textContent = 'La contraseña tiene que tener al menos 10 caracteres.';
+      progreso.classList.add('error');
+      return;
+    }
+    if (clave.value !== repetir.value) {
+      progreso.textContent = 'Las dos contraseñas no son iguales.';
+      progreso.classList.add('error');
+      return;
+    }
+    boton.disabled = true;
+    progreso.textContent = 'Cifrando…';
+    try {
+      const respuesta = await fetch('/api/respaldo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contrasena: clave.value }),
+      });
+      if (!respuesta.ok) {
+        const datos = await respuesta.json().catch(() => ({}));
+        throw new Error(datos.error || `Error ${respuesta.status}`);
+      }
+      // El nombre lo pone el servidor (respaldo-decogarden-AAAA-MM-DD.dgr).
+      const nombre = (respuesta.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/);
+      const url = URL.createObjectURL(await respuesta.blob());
+      const enlace = Object.assign(document.createElement('a'), {
+        href: url, download: nombre ? nombre[1] : 'respaldo-decogarden.dgr',
+      });
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      clave.value = '';
+      repetir.value = '';
+      progreso.textContent = 'Descargado. Guárdalo fuera de esta computadora y no olvides la contraseña.';
+      cargarRespaldo();
+    } catch (error) {
+      progreso.textContent = error.message;
+      progreso.classList.add('error');
+    } finally {
+      boton.disabled = false;
+    }
+  });
 
   cargar();
 })();

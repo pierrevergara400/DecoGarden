@@ -43,6 +43,7 @@ Desde la terminal, sin el panel:
 import argparse
 import base64
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -649,20 +650,79 @@ def resumen(m):
         # La web tiene una versión anterior: falló la subida de una corrección.
         "desactualizado": bool(m.get("desactualizado")),
         "largo": m.get("duracion", 0) > DURACION_LARGA,
+        # El WhatsApp de quien regala: solo vive aquí, no va en el sobre.
+        "whatsapp": m.get("whatsapp", ""),
+        # Cuándo lo escuchó por primera vez quien lo recibió (UTC, ISO), o None.
+        "escuchado": m.get("escuchado"),
     }
 
 
 def listar():
     if not MENSAJES.is_dir():
         return []
-    salida = []
+    todos = []
     for sub in MENSAJES.iterdir():
         if sub.is_dir() and RE_ID.match(sub.name) and (sub / "mensaje.json").is_file():
             try:
-                salida.append(resumen(json.loads((sub / "mensaje.json").read_text(encoding="utf-8"))))
+                todos.append(json.loads((sub / "mensaje.json").read_text(encoding="utf-8")))
             except (OSError, json.JSONDecodeError):
                 continue
-    return sorted(salida, key=lambda m: m["creado"], reverse=True)
+    _anotar_escuchas(todos)
+    return sorted((resumen(m) for m in todos), key=lambda m: m["creado"], reverse=True)
+
+
+# Cuándo se preguntó por última vez a Cloudflare quién escuchó qué. El panel
+# recarga la lista a menudo; con esto, como mucho una consulta cada 2 minutos.
+_ultima_consulta = 0.0
+ESPERA_CONSULTA = 120
+
+
+def _anotar_escuchas(todos):
+    """Trae de Cloudflare las primeras escuchas y las guarda en cada mensaje.
+
+    Solo pregunta si hay algún mensaje subido que todavía no conste como
+    escuchado. Una vez anotada, la fecha ya no cambia ni se vuelve a pedir.
+    Si Cloudflare no contesta, la lista se pinta igual, sin las novedades.
+    """
+    global _ultima_consulta
+    import kv
+
+    pendientes = [m for m in todos if m.get("subido") and not m.get("escuchado")]
+    if not pendientes or not kv.leer_config() or time.monotonic() - _ultima_consulta < ESPERA_CONSULTA:
+        return
+    _ultima_consulta = time.monotonic()
+    try:
+        escuchas = kv.listar_escuchados()
+    except kv.ErrorKV as e:
+        print(f"  ! escuchas: {e}", file=sys.stderr)
+        return
+    for m in pendientes:
+        if m["id"] in escuchas:
+            m["escuchado"] = escuchas[m["id"]]
+            guardar(m)
+
+
+def comprobante(m):
+    """La prueba de que quien avisa «lo escuché» tiene la llave del QR.
+
+    La página la calcula igual (assets/js/mensaje.js) y la manda al empezar a
+    sonar; functions/sobres/[id].js la compara con la que se subió en los
+    metadatos del sobre. Sin la llave no se puede calcular, así que nadie sin
+    la tarjeta puede marcar un mensaje como escuchado. Si cambias esto,
+    cambia los dos lados.
+    """
+    prefijo = f"DGV1-escuchado:{m['id']}:".encode("ascii")
+    return b64url(hashlib.sha256(prefijo + de_b64url(m["llave"])).digest())[:22]
+
+
+def _whatsapp(texto):
+    """Un WhatsApp con código de país, solo dígitos (593…), o vacío."""
+    digitos = re.sub(r"\D", "", str(texto or ""))
+    if digitos.startswith("0") and len(digitos) == 10:
+        digitos = "593" + digitos[1:]  # 0991234567 -> 593991234567
+    if digitos and not 10 <= len(digitos) <= 15:
+        raise ErrorMensaje("El WhatsApp tiene que llevar el código del país, por ejemplo 593991234567.")
+    return digitos
 
 
 def _nombre(texto):
@@ -670,7 +730,7 @@ def _nombre(texto):
     return re.sub(r"\s+", " ", str(texto or "")).strip()[:60]
 
 
-def crear(nombre_archivo, datos, de="", para=""):
+def crear(nombre_archivo, datos, de="", para="", whatsapp=""):
     """Un audio recién llegado -> un mensaje transcrito, sellado y con su QR."""
     extension = Path(nombre_archivo or "").suffix.lower()
     if extension not in EXTENSIONES:
@@ -680,6 +740,7 @@ def crear(nombre_archivo, datos, de="", para=""):
         )
     if len(datos) < 1000:
         raise ErrorMensaje("Ese archivo está vacío o no es un audio")
+    whatsapp = _whatsapp(whatsapp)
 
     mid = b64url(secrets.token_bytes(12))
     base = MENSAJES / mid
@@ -710,6 +771,7 @@ def crear(nombre_archivo, datos, de="", para=""):
             "archivo": Path(nombre_archivo).name,
             "de": _nombre(de),
             "para": _nombre(para),
+            "whatsapp": whatsapp,
             "texto": texto,
             "whisper": palabras,  # lo que entendió Whisper, intacto
             "palabras": [p[:3] for p in palabras],  # lo que se resalta
@@ -731,10 +793,13 @@ def crear(nombre_archivo, datos, de="", para=""):
 def actualizar(mid, cambios):
     """Tu corrección del texto o de los nombres. Rehace el sobre; el QR no cambia."""
     m = leer(mid)
+    antes = contenido_del_sobre(m)
     if "de" in cambios:
         m["de"] = _nombre(cambios["de"])
     if "para" in cambios:
         m["para"] = _nombre(cambios["para"])
+    if "whatsapp" in cambios:
+        m["whatsapp"] = _whatsapp(cambios["whatsapp"])
     if "texto" in cambios:
         texto = re.sub(r"\s+", " ", str(cambios["texto"] or "")).strip()
         if not texto:
@@ -745,8 +810,12 @@ def actualizar(mid, cambios):
         m["palabras"] = alinear(m.get("whisper", []), texto, m.get("duracion", 0))
         m["corregido"] = texto != " ".join(p[0] for p in m.get("whisper", []))
     guardar(m)
-    sellar(m)
     aviso = None
+    if contenido_del_sobre(m) == antes:
+        # Solo cambió algo que no va en el sobre (el WhatsApp de quien regala):
+        # ni se vuelve a cifrar ni se gasta una subida.
+        return resumen(m)
+    sellar(m)
     if m.get("subido"):
         # Ya estaba en la web: la corrección se sube sola, para que quien
         # escanee la tarjeta vea el texto bueno. Si no se puede, la web sigue
@@ -754,7 +823,7 @@ def actualizar(mid, cambios):
         import kv
 
         try:
-            kv.subir(mid, (carpeta(mid) / "sobre.bin").read_bytes())
+            kv.subir(mid, (carpeta(mid) / "sobre.bin").read_bytes(), {"comprobante": comprobante(m)})
             m["subido"] = datetime.now().isoformat(timespec="seconds")
             m.pop("desactualizado", None)
         except kv.ErrorKV as e:
@@ -814,7 +883,7 @@ def subir(mid):
             "antes, para no cobrarte nunca). Borra mensajes viejos que ya no hagan falta."
         )
     try:
-        kv.subir(mid, sobre)
+        kv.subir(mid, sobre, {"comprobante": comprobante(m)})
     except kv.ErrorKV as e:
         raise ErrorMensaje(str(e))
     m["subido"] = datetime.now().isoformat(timespec="seconds")
@@ -841,6 +910,8 @@ def borrar(mid):
         # y así no queda en la web un sobre subido a mano desde Cloudflare.
         try:
             kv.borrar(mid)
+            if m.get("escuchado"):
+                kv.borrar(kv.PREFIJO_ESCUCHADO + mid)
         except kv.ErrorKV as e:
             raise ErrorMensaje(f"No se pudo borrar de la web, así que no se borró nada: {e}")
     elif m.get("subido"):

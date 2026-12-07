@@ -70,3 +70,47 @@ export async function onRequestGet({ request, params, env }) {
     },
   });
 }
+
+/* POST /sobres/<id> — «lo escuché».
+
+   La página lo manda una sola vez, cuando el audio empieza a sonar, con un
+   comprobante que solo se puede calcular con la llave del QR (ver
+   comprobante() en scripts/mensajes.py). Si coincide con el que el panel
+   subió en los metadatos del sobre, se anota la fecha de la primera escucha
+   en «escuchado:<id>». Nada más: ni quién, ni desde dónde, ni cuántas veces.
+   El panel lo lee y le avisa al dueño, que se lo cuenta a quien regaló.
+
+   Sin la tarjeta no hay comprobante: nadie puede marcar como escuchado un
+   mensaje ajeno, ni llenar KV de escrituras. */
+const ESCUCHADO = 'escuchado:';
+const COMPROBANTE = /^[A-Za-z0-9_-]{22}$/;
+
+function respuesta(status) {
+  return new Response(null, { status, headers: { 'Cache-Control': 'no-store', ...PRIVADA } });
+}
+
+export async function onRequestPost({ request, params, env }) {
+  const id = String(params.id || '');
+  if (!ID.test(id) || !env.MENSAJES) return noExiste();
+
+  let comprobante = '';
+  try {
+    comprobante = String((await request.json()).comprobante || '');
+  } catch (e) {
+    return respuesta(400);
+  }
+  if (!COMPROBANTE.test(comprobante)) return respuesta(400);
+
+  // Solo hacen falta los metadatos del sobre: se pide como stream y se
+  // descarta sin leerlo.
+  const { value, metadata } = await env.MENSAJES.getWithMetadata(id, { type: 'stream' });
+  if (value === null) return noExiste();
+  await value.cancel();
+  if (!metadata || metadata.comprobante !== comprobante) return respuesta(403);
+
+  // La primera escucha se queda: las siguientes no la pisan.
+  if ((await env.MENSAJES.get(ESCUCHADO + id)) === null) {
+    await env.MENSAJES.put(ESCUCHADO + id, '1', { metadata: { fecha: new Date().toISOString() } });
+  }
+  return respuesta(204);
+}

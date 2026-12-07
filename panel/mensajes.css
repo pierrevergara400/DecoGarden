@@ -66,6 +66,21 @@
   color: #7A5410;
 }
 
+/* --- La copia de seguridad -------------------------------------------------- */
+
+.mv-respaldo {
+  padding: 16px;
+}
+
+.mv-respaldo .mv-motor {
+  margin: 0 0 8px;
+}
+
+.mv-respaldo .mv-pista {
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+
 /* --- La subida ------------------------------------------------------------- */
 
 .mv-subida {

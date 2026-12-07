@@ -154,13 +154,44 @@ def huella(datos):
     return hashlib.sha256(datos).hexdigest()[:20]
 
 
-def subir(nombre, datos):
-    """Sube (o reemplaza) un sobre en el espacio KV."""
+def subir(nombre, datos, metadatos=None):
+    """Sube (o reemplaza) un sobre en el espacio KV, con su huella y lo que se añada."""
     if len(datos) > MAX_ENTRADA:
         raise ErrorKV("Este mensaje pesa más de 25 MB, lo máximo que guarda KV. Tendría que ser un audio más corto.")
-    _pedir(_config(), "PUT", nombre, datos, {"huella": huella(datos)})
+    _pedir(_config(), "PUT", nombre, datos, {"huella": huella(datos), **(metadatos or {})})
 
 
 def borrar(nombre):
-    """Borra un sobre del espacio KV. Si no estaba, no pasa nada."""
+    """Borra una entrada del espacio KV. Si no estaba, no pasa nada."""
     _pedir(_config(), "DELETE", nombre)
+
+
+# La primera escucha de cada mensaje la anota functions/sobres/[id].js en una
+# entrada «escuchado:<id>», con la fecha en sus metadatos. Una sola consulta
+# de lista las trae todas (lo gratis da 1.000 listas al día).
+PREFIJO_ESCUCHADO = "escuchado:"
+
+
+def listar_escuchados():
+    """{id del mensaje: fecha ISO en UTC de la primera escucha}."""
+    config = _config()
+    base = os.environ.get("DG_KV_API") or API
+    url = f"{base}/accounts/{config['cuenta']}/storage/kv/namespaces/{config['espacio']}/keys"
+    salida, cursor = {}, ""
+    for _ in range(50):  # 50 páginas de 1.000: de sobra
+        consulta = f"?prefix={quote(PREFIJO_ESCUCHADO)}&limit=1000" + (f"&cursor={quote(cursor)}" if cursor else "")
+        peticion = urllib.request.Request(url + consulta, headers={"Authorization": f"Bearer {config['token']}"})
+        try:
+            with urllib.request.urlopen(peticion, timeout=30) as respuesta:
+                datos = json.loads(respuesta.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            raise ErrorKV("No se pudo preguntar a Cloudflare qué mensajes se escucharon.")
+        for entrada in datos.get("result") or []:
+            nombre = entrada.get("name", "")
+            fecha = (entrada.get("metadata") or {}).get("fecha")
+            if nombre.startswith(PREFIJO_ESCUCHADO) and fecha:
+                salida[nombre[len(PREFIJO_ESCUCHADO):]] = fecha
+        cursor = (datos.get("result_info") or {}).get("cursor") or ""
+        if not cursor:
+            break
+    return salida
