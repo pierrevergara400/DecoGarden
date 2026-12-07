@@ -27,7 +27,7 @@ from datetime import date
 
 from rutas import BLOG, CARPETA_BLOG, PLANTILLAS, PUBLICO, SITIO
 from comun import esc, escribir_si_cambia, html_seguro, leer_json, renderizar, ruta_publica
-from sellado import cambiar_dominio, rutas_absolutas, sellar_assets
+from sellado import cambiar_dominio, pegar_pie, rutas_absolutas, sellar_assets
 
 try:
     from PIL import Image
@@ -404,6 +404,8 @@ def main():
 
     for nombre in cambiar_dominio():
         print(f"  ACT {nombre} (dominio de rutas.py)")
+    for nombre in pegar_pie():
+        print(f"  ACT {nombre} (pie común)")
 
     datos = leer_json(BLOG)
     posts = datos.get("posts", []) if isinstance(datos, dict) else datos

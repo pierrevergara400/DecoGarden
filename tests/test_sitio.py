@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 import pytest
 
 from rutas import PUBLICO, REDIRECCIONES, SITEMAP, SITIO
+from sellado import rutas_absolutas
 
 PAGINAS = sorted(PUBLICO.rglob("*.html"))
 
@@ -79,3 +80,18 @@ def test_enlaces_internos(pagina):
         and not existe(destino)
     }
     assert not rotos, f"enlaces rotos: {sorted(rotos)}"
+
+
+def test_mismo_pie_en_la_home_el_blog_y_las_legales():
+    """El pie sale de plantillas/parciales/pie.html: si alguien lo edita a mano
+    en una página, aquí se nota."""
+    paginas = ["index.html", "privacidad.html", "terminos.html", "blog.html",
+               *(p.relative_to(PUBLICO).as_posix() for p in (PUBLICO / "blog").glob("*.html"))]
+    # En el blog las rutas van absolutas (/Media/...): viven un nivel más abajo
+    pies = {
+        nombre: rutas_absolutas(re.search(
+            r"<footer>.*?</footer>", (PUBLICO / nombre).read_text(encoding="utf-8"), re.S
+        ).group(0))
+        for nombre in paginas
+    }
+    assert len(set(pies.values())) == 1, f"pies distintos: {sorted(pies)}"

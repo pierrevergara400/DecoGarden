@@ -9,7 +9,7 @@ import html
 import json
 from functools import cache
 
-from rutas import PLANTILLAS
+from rutas import CANAL_WHATSAPP, PLANTILLAS
 
 try:
     from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -23,7 +23,7 @@ except ImportError:
 
 @cache
 def _entorno():
-    return Environment(
+    entorno = Environment(
         loader=FileSystemLoader(PLANTILLAS),
         # Todo lo que llega a la plantilla se escapa, salvo lo marcado con
         # html_seguro(): el escape deja de depender de acordarse de llamar a esc().
@@ -33,6 +33,10 @@ def _entorno():
         undefined=StrictUndefined,
         keep_trailing_newline=True,
     )
+    # Lo que es igual en todo el sitio, para que ningún generador tenga que
+    # acordarse de pasarlo.
+    entorno.globals["canal"] = CANAL_WHATSAPP
+    return entorno
 
 
 def renderizar(plantilla, /, **valores):

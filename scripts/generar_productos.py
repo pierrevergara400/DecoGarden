@@ -30,19 +30,18 @@ except ImportError:  # sin Pillow se sigue publicando, con la imagen genérica
 from rutas import (
     BLOG, CARPETA_BLOG, CARPETA_BONSAIS, CATALOGO, ENVIOS as RUTA_ENVIOS,
     IMAGENES_PRODUCTOS, PAGINAS, PLANTILLAS, PRODUCTOS, PUBLICO, REDIRECCIONES,
-    SITEMAP, SITIO,
+    SITEMAP, SITIO, CANAL_WHATSAPP,
 )
 from comun import (
     esc, escribir_si_cambia, html_seguro, json_en_html, leer_json, renderizar, ruta_publica,
 )
-from sellado import cambiar_dominio, rutas_absolutas, sellar_assets
+from sellado import cambiar_dominio, pegar_pie, rutas_absolutas, sellar_assets
 
 PLANTILLA = PLANTILLAS / "producto.html"
 
 # Canal de WhatsApp del pie de página. Mientras esté vacío, la columna no se
 # imprime: mejor un pie de tres columnas que un botón que no lleva a ninguna
 # parte. Pega aquí la URL del canal (https://whatsapp.com/channel/...).
-CANAL_WHATSAPP = "https://whatsapp.com/channel/0029Vb8QEhIAYlUGzhu3G60J"
 
 PLANTILLA_CANAL = """      <div>
         <h4>Árboles nuevos cada temporada</h4>
@@ -922,6 +921,8 @@ def main():
 
     for nombre in cambiar_dominio():
         print(f"  ACT {nombre} (dominio de rutas.py)")
+    for nombre in pegar_pie():
+        print(f"  ACT {nombre} (pie común)")
 
     productos = leer_json(PRODUCTOS)
     # Solo el catálogo publicado llega a las plantillas: así el filtro se aplica

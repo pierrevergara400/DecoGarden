@@ -318,6 +318,11 @@ publicación se para con un error que dice cuál falta.
   las oficinas) va en la página, en `<script type="application/json" id="ficha-datos">`.
 - `post.html` y `blog.html` — el blog. Comparten cabecera y pie, en
   `plantillas/parciales/`: se cambian una vez para las dos.
+- `parciales/pie.html` — el pie de la home, el blog y las legales. En
+  `index.html`, `privacidad.html` y `terminos.html` lo pegan los generadores
+  entre las marcas `pie:inicio` y `pie:fin`: no lo edites ahí, edita el
+  parcial y publica. Las fichas tienen su propio pie, más completo, en
+  `producto.html`. El enlace al Canal sale de `CANAL_WHATSAPP` en `rutas.py`.
 - `guia.html` — la guía cifrada, que tiene su propio generador y sus marcas
   `{{ASI}}`.
 

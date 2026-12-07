@@ -54,3 +54,7 @@ CARPETA_BONSAIS = "bonsais"
 CARPETA_BLOG = "blog"
 
 SITIO = "https://decogarden.pages.dev/"
+
+# El canal de WhatsApp: sale en el pie de todas las páginas y en el de las
+# fichas. Vacío, desaparece de los dos.
+CANAL_WHATSAPP = "https://whatsapp.com/channel/0029Vb8QEhIAYlUGzhu3G60J"

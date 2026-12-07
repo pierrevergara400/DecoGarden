@@ -1,4 +1,7 @@
-{# Pie de las páginas del blog: /blog y cada artículo. #}  <footer>
+{# El pie de la home, el blog y las páginas legales. En la home y las legales
+   lo pegan los generadores entre las marcas pie:inicio y pie:fin; en el blog
+   lo incluyen las plantillas. Las fichas tienen el suyo, más completo, en
+   producto.html. #}  <footer>
     <div class="wrap">
       <div class="brand">
         <img src="Media/Decogarden 2.svg" style="width: 9rem;" alt="DecoGarden logo">
@@ -8,7 +11,8 @@
         <a href="https://www.facebook.com/decogarden.ec" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.tiktok.com/@decogarden_ibarra" target="_blank" rel="noopener">TikTok</a>
         <a href="https://wa.me/593963136655" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="/blog">Blog</a>
+{% if canal %}        <a href="{{ canal }}" target="_blank" rel="noopener">Canal</a>
+{% endif %}        <a href="/blog">Blog</a>
         <a href="/#catalogo">Catálogo</a>
         <a href="/privacidad">Privacidad</a>
         <a href="/terminos">Términos</a>

@@ -102,3 +102,36 @@ def cambiar_dominio():
             ruta.write_text(despues, encoding="utf-8")
             tocados.append(ruta.relative_to(PUBLICO).as_posix())
     return tocados
+
+
+# --- El pie común de las páginas a mano ---
+#
+# La home y las legales se escriben a mano, pero su pie es el mismo que el del
+# blog: plantillas/parciales/pie.html. Los generadores lo pegan entre estas dos
+# marcas, así que para cambiar el pie se cambia el parcial y se publica.
+
+INICIO_PIE = "<!-- pie:inicio"
+FIN_PIE = "<!-- pie:fin -->"
+PAGINAS_CON_PIE = ("index.html", "privacidad.html", "terminos.html")
+
+
+def pegar_pie():
+    """Pone el pie común en las páginas a mano que lo llevan. Devuelve cuáles cambió."""
+    from comun import renderizar  # aquí, para que sellado.py no exija Jinja a quien solo sella
+
+    pie = renderizar("parciales/pie.html")
+    tocadas = []
+    for nombre in PAGINAS_CON_PIE:
+        ruta = PUBLICO / nombre
+        antes = ruta.read_text(encoding="utf-8")
+        inicio, fin = antes.find(INICIO_PIE), antes.find(FIN_PIE)
+        if inicio < 0 or fin < inicio:
+            print(f"  ! {nombre} no tiene las marcas {INICIO_PIE} … {FIN_PIE}: pie sin actualizar")
+            continue
+        # La marca de inicio es un comentario: se conserva entero
+        cierre = antes.index("-->", inicio) + len("-->")
+        despues = antes[:cierre] + "\n" + pie + "  " + antes[fin:]
+        if despues != antes:
+            ruta.write_text(despues, encoding="utf-8")
+            tocadas.append(nombre)
+    return tocadas
