@@ -74,9 +74,17 @@ def sin_tildes(texto):
 
 
 def limpiar(texto):
-    """Quita etiquetas y deja el texto en una sola línea."""
-    texto = re.sub(r"<[^>]+>", " ", texto or "")
-    return re.sub(r"\s+", " ", unescape(texto).replace("\xa0", " ")).strip()
+    """Quita etiquetas y deja el texto en una sola línea.
+
+    Primero se decodifican las entidades y después se quitan las etiquetas: al
+    revés, un "&lt;b&gt;" de la web de Urbano sobreviviría como "<b>" de
+    verdad. Y lo que quede con < o > (un "<" suelto) se va también: en una
+    dirección no tiene nada que hacer, y este texto acaba en la ficha.
+    """
+    texto = unescape(texto or "").replace("\xa0", " ")
+    texto = re.sub(r"<[^>]*>", " ", texto)
+    texto = texto.replace("<", " ").replace(">", " ")
+    return re.sub(r"\s+", " ", texto).strip()
 
 
 def bajar(url, cabeceras=None):

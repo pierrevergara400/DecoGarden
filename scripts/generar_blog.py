@@ -326,7 +326,7 @@ def generar_post(post, publicados):
 
 def generar_indice(publicados):
     if publicados:
-        listado = f'      <div class="post-grid">\n' + "\n".join(
+        listado = '      <div class="post-grid">\n' + "\n".join(
             tarjeta(p) for p in publicados
         ) + "\n      </div>"
     else:

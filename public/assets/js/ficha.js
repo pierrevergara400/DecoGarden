@@ -20,6 +20,16 @@
     diasDespacho: DIAS_DESPACHO, horaCorte: HORA_CORTE,
   } = DATOS.entrega;
 
+  // Todo lo que se pinta con innerHTML pasa por aquí. Las oficinas, sobre
+  // todo, no las escribimos nosotros: salen de la web de Urbano
+  // (scripts/actualizar_oficinas.py), y un < en su texto no puede acabar
+  // siendo HTML en esta página.
+  function esc(texto) {
+    return String(texto == null ? '' : texto)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   // --- Galería: cambiar entre fotos y videos ---
   const galeria = document.getElementById('galeria');
   if (galeria) {
@@ -147,13 +157,13 @@
   function pintarPedido() {
     listaPedido.innerHTML = pedido.map((p, i) => `
       <li class="order-line${p.id === recienSumado ? ' es-nueva' : ''}">
-        <img src="${p.imagen}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+        <img src="${esc(p.imagen)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="order-line-text">
-          <strong>${p.nombre}</strong>
-          <span>${p.nota}</span>
+          <strong>${esc(p.nombre)}</strong>
+          <span>${esc(p.nota)}</span>
         </div>
         <span class="order-line-price">${dinero(p.precio)}</span>
-        ${i === 0 ? '' : `<button type="button" class="order-line-drop" data-quitar="${p.id}" aria-label="Quitar ${p.nombre} del pedido">${ICONO_QUITAR}</button>`}
+        ${i === 0 ? '' : `<button type="button" class="order-line-drop" data-quitar="${esc(p.id)}" aria-label="Quitar ${esc(p.nombre)} del pedido">${ICONO_QUITAR}</button>`}
       </li>`).join('');
   }
 
@@ -168,12 +178,12 @@
     listaSumables.innerHTML = visibles.map(p => {
       return `
       <li class="addon-row">
-        <img src="${p.imagen}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+        <img src="${esc(p.imagen)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="addon-text">
-          <strong>${p.nombre}</strong>
-          <span>${p.nota}</span>
+          <strong>${esc(p.nombre)}</strong>
+          <span>${esc(p.nota)}</span>
         </div>
-        <button type="button" class="addon-add" data-sumar="${p.id}" aria-label="Añadir ${p.nombre} por ${dinero(p.precio)}">
+        <button type="button" class="addon-add" data-sumar="${esc(p.id)}" aria-label="Añadir ${esc(p.nombre)} por ${dinero(p.precio)}">
           ${ICONO_MAS}${dinero(p.precio)}
         </button>
       </li>`;
@@ -252,8 +262,8 @@
     const lista = OFICINAS[selCiudad.value] || [];
     selOficina.innerHTML = lista.length > 1
       ? '<option value="">Elige dónde…</option>' + lista.map((o, i) =>
-          `<option value="${i}">${o.nombre}</option>`).join('')
-      : lista.map((o, i) => `<option value="${i}">${o.nombre}</option>`).join('');
+          `<option value="${i}">${esc(o.nombre)}</option>`).join('')
+      : lista.map((o, i) => `<option value="${i}">${esc(o.nombre)}</option>`).join('');
     pintarDatosOficina();
   }
 
@@ -268,7 +278,7 @@
     // Vaciarlo, y no solo esconderlo: si no, al cambiar de ciudad queda
     // dentro la dirección de la anterior esperando a volver a asomar.
     datosOficina.innerHTML = o
-      ? `<strong>${o.direccion}</strong>` + (o.horario ? `<span>${o.horario}</span>` : '')
+      ? `<strong>${esc(o.direccion)}</strong>` + (o.horario ? `<span>${esc(o.horario)}</span>` : '')
       : '';
   }
 
@@ -287,7 +297,7 @@
 
   function pintarRecap() {
     recap.innerHTML = pedido
-      .map(p => `<li><span>${p.nombre}</span><b>${dinero(p.precio)}</b></li>`)
+      .map(p => `<li><span>${esc(p.nombre)}</span><b>${dinero(p.precio)}</b></li>`)
       .join('') +
       '<li><span>Envío</span><b>Incluido</b></li>';
   }

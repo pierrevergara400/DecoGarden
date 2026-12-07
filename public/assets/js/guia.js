@@ -82,12 +82,12 @@
     return limpio.replace(/(.{4})(?=.)/g, '$1-');
   }
 
-  function derivarClave(codigo, sal) {
+  function derivarClave(codigo, sal, iteraciones) {
     return crypto.subtle
       .importKey('raw', new TextEncoder().encode(codigo), 'PBKDF2', false, ['deriveKey'])
       .then(function (base) {
         return crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: deB64(sal), iterations: ITERACIONES, hash: 'SHA-256' },
+          { name: 'PBKDF2', salt: deB64(sal), iterations: iteraciones || ITERACIONES, hash: 'SHA-256' },
           base,
           { name: 'AES-GCM', length: 256 },
           false,
@@ -106,7 +106,9 @@
 
   function abrirCon(codigo) {
     var carga = JSON.parse($('carga').textContent);
-    return derivarClave(codigo, carga.sal)
+    // La guía trae sus iteraciones ("it"): si un día suben en generar_guia.py,
+    // esta página sigue abriendo la guía sin tener que tocarla.
+    return derivarClave(codigo, carga.sal, carga.it)
       .then(function (clave) {
         // AES-GCM autentica lo que descifra: si el código está mal, esto
         // falla en vez de devolver basura. Por eso podemos distinguir

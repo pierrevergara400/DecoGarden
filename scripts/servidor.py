@@ -778,8 +778,38 @@ class ManejadorPages(SimpleHTTPRequestHandler):
         super().send_error(code, message, explain)
 
 
+class Servidor(ThreadingHTTPServer):
+    """El servidor de siempre, pero con el puerto para él solo.
+
+    http.server activa SO_REUSEADDR, y en Windows eso no significa lo mismo
+    que en Linux: deja que dos servidores escuchen a la vez en el mismo
+    puerto, sin error. Si queda abierto uno viejo y arrancas otro, el panel
+    habla con cualquiera de los dos —quizá con el código de ayer— y no hay
+    forma de notarlo. Aquí, si el puerto está ocupado, se dice y se para.
+    """
+
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self):
+        if os.name == "nt":
+            import socket
+
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 if __name__ == "__main__":
     manejador = partial(ManejadorPages, directory=str(PUBLICO))
+    try:
+        # Con hilos, como hace `python -m http.server`: los navegadores dejan
+        # conexiones abiertas sin pedir nada, y un servidor de una sola conexión
+        # se queda bloqueado esperándolas.
+        servidor = Servidor((INTERFAZ, PUERTO), manejador)
+    except OSError:
+        sys.exit(
+            f"El puerto {PUERTO} ya está ocupado: seguramente hay otro servidor.py abierto.\n"
+            f"Ciérralo (Ctrl+C en su terminal) o usa otro: python scripts/servidor.py {PUERTO + 1}"
+        )
     print(f"DecoGarden en http://localhost:{PUERTO}  (Ctrl+C para parar)")
     print(f"Panel      en http://localhost:{PUERTO}/admin")
     if RED_ABIERTA:
@@ -789,12 +819,9 @@ if __name__ == "__main__":
     if "--movil" in sys.argv:
         import movil
 
-        MOVIL = movil.arrancar(ThreadingHTTPServer, manejador, movil.ip_local())
+        MOVIL = movil.arrancar(Servidor, manejador, movil.ip_local())
         print(f"Móvil      {MOVIL}  (https de prueba en el wifi: el panel enseña un QR en cada mensaje)")
     try:
-        # Con hilos, como hace `python -m http.server`: los navegadores dejan
-        # conexiones abiertas sin pedir nada, y un servidor de una sola conexión
-        # se queda bloqueado esperándolas.
-        ThreadingHTTPServer((INTERFAZ, PUERTO), manejador).serve_forever()
+        servidor.serve_forever()
     except KeyboardInterrupt:
         print("\nServidor detenido.")

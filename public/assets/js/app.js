@@ -88,6 +88,15 @@ function etiquetaEnvio() {
   return ENVIO.etiqueta;
 }
 
+// Para todo lo que se pinta con innerHTML: un nombre con comillas no rompe el
+// alt, y lo que venga en catalog.json se lee como texto, no como HTML. Es lo
+// mismo que hace esc() en generar_productos.py con las tarjetas que ya trae la home.
+function esc(texto) {
+  return String(texto == null ? '' : texto)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 // Campos sin los que una tarjeta no se puede mostrar de forma confiable
 const REQUIRED_FIELDS = ['nombre', 'imagen', 'categoria', 'precio', 'whatsappMsg'];
 
@@ -136,21 +145,21 @@ function renderCatalog() {
     // Con página propia: la foto, el título y el botón llevan al detalle.
     // Sin página: se mantiene el flujo directo a WhatsApp.
     const foto = pagina
-      ? `<a class="shot" href="${pagina}" aria-label="Ver ${item.nombre}">
-        <img src="${item.imagen}" alt="${item.nombre}" onerror="this.remove()" loading="lazy" decoding="async">
-        <span class="badge ${item.badgeClass}">${item.badgeTexto}</span>
+      ? `<a class="shot" href="${esc(pagina)}" aria-label="Ver ${esc(item.nombre)}">
+        <img src="${esc(item.imagen)}" alt="${esc(item.nombre)}" onerror="this.remove()" loading="lazy" decoding="async">
+        <span class="badge ${esc(item.badgeClass)}">${esc(item.badgeTexto)}</span>
       </a>`
       : `<div class="shot">
-        <img src="${item.imagen}" alt="${item.nombre}" onerror="this.remove()" loading="lazy" decoding="async">
-        <span class="badge ${item.badgeClass}">${item.badgeTexto}</span>
+        <img src="${esc(item.imagen)}" alt="${esc(item.nombre)}" onerror="this.remove()" loading="lazy" decoding="async">
+        <span class="badge ${esc(item.badgeClass)}">${esc(item.badgeTexto)}</span>
       </div>`;
 
     const titulo = pagina
-      ? `<h3><a href="${pagina}">${item.nombre}</a></h3>`
-      : `<h3>${item.nombre}</h3>`;
+      ? `<h3><a href="${esc(pagina)}">${esc(item.nombre)}</a></h3>`
+      : `<h3>${esc(item.nombre)}</h3>`;
 
     const cta = pagina
-      ? `<a class="btn btn-primary" href="${pagina}">
+      ? `<a class="btn btn-primary" href="${esc(pagina)}">
             Ver bonsái
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
@@ -168,7 +177,7 @@ function renderCatalog() {
           </a>`;
 
     return `
-    <article class="bonsai-card" data-cat="${item.categoria}">
+    <article class="bonsai-card" data-cat="${esc(item.categoria)}">
       ${foto}
       <div class="info">
         <div class="card-tags">
@@ -176,9 +185,9 @@ function renderCatalog() {
           <span class="ship-tag free">${etiquetaEnvio()}</span>
         </div>
         ${titulo}
-        <div class="meta">${item.especie} · ${item.altura} · ${item.edad}</div>
-        <p class="desc">${item.descripcion}</p>
-        <div class="price">${item.precio} <small>· ${item.detallePrecio}</small></div>
+        <div class="meta">${esc(item.especie)} · ${esc(item.altura)} · ${esc(item.edad)}</div>
+        <p class="desc">${esc(item.descripcion)}</p>
+        <div class="price">${esc(item.precio)} <small>· ${esc(item.detallePrecio)}</small></div>
         <div class="buy">
           ${cta}
         </div>
