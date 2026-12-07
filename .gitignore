@@ -33,6 +33,7 @@ scratchpad*
 *.CR2
 *.NEF
 *.dng
+# Las fotos en bruto viven en originales/<id>/, en la raíz: fuera de public/.
 **/originales/
 **/raw/
 

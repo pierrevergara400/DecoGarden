@@ -26,6 +26,7 @@ scripts/       Generadores, servidor local y mantenimiento
   sellado.py     la huella ?v= de los .css y .js, compartida por los generadores
 docs/          Roadmap y notas
 privado/       La guía en claro, su secreto, los QR y los mensajes de voz. Fuera de git (ver .gitignore)
+originales/    Las fotos en bruto de cada bonsái, originales/<id>/. Fuera de git y fuera de public/
 functions/     Las funciones de Cloudflare Pages (el sobre de los mensajes de voz)
 ```
 
@@ -265,7 +266,10 @@ Si quieres que Google las vea como reseñas, añádelas también al bloque
 ## Fotos de producto
 
 Van en `public/Images/productos/<id>/`, y el nombre del archivo define de qué es la
-foto. El número solo ordena la galería:
+foto. El número solo ordena la galería. Las fotos en bruto (los .png de la
+cámara, antes de pasarlas a .webp) se guardan en `originales/<id>/`, en la raíz
+del proyecto: dentro de `public/` cualquier forma de publicar que no pase por
+git, como `wrangler pages deploy public`, las subiría.
 
 ```
 public/Images/productos/guayacan/

@@ -24,8 +24,8 @@ carpetas existen pero están vacías, y seis productos no tienen ni carpeta.
 | `azalea`, `pino-estrella`, `bosque-guayacanes`, `junipero-dorado`, `junipero-shakan-mayor`, `flor-arana` | sin carpeta |
 
 Mientras un árbol no tenga fotos, su ficha enseña una sola imagen del catálogo y
-la página no convence. No hay material en bruto esperando: los `originales/` solo
-existen para los dos que ya están hechos, así que **hay que fotografiar diez
+la página no convence. No hay material en bruto esperando: en `originales/` solo
+hay fotos de los que ya están hechos, así que **hay que fotografiar diez
 árboles**.
 
 El orden lo decide el precio: `bequia-imperial` ($150) y

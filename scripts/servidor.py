@@ -16,7 +16,7 @@ panel de panel/ en /admin, que no se publica nunca.
     desconocido  404.html con código 404
     /m/<id>      mensaje.html, la página de los mensajes de voz (como _redirects)
     /sobres/<id> el sobre cifrado de ese mensaje, desde privado/mensajes/ (en
-                 Cloudflare lo sirve functions/sobres/[id].js desde R2)
+                 Cloudflare lo sirve functions/sobres/[id].js desde Workers KV)
 
 Además atiende /api/*, que es lo que usa el panel de administración de /admin
 para leer el catálogo, guardarlo y regenerar el sitio. Esa parte solo responde a
@@ -89,7 +89,7 @@ MAX_AUDIO = 40 * 1024 * 1024
 
 # Los mensajes de voz. /m/<id> es la página (en Cloudflare, una reescritura
 # de _redirects a mensaje.html) y /sobres/<id> el sobre cifrado (en Cloudflare,
-# una función que lo lee de R2). Aquí los dos salen de esta máquina.
+# una función que lo lee de Workers KV). Aquí los dos salen de esta máquina.
 RE_PAGINA_MENSAJE = re.compile(r"^/m/[A-Za-z0-9_-]{16}$")
 RE_SOBRE = re.compile(r"^/sobres/([A-Za-z0-9_-]{16})$")
 RE_API_MENSAJE = re.compile(r"^/api/mensajes/([A-Za-z0-9_-]{16})(?:/([a-z0-9.-]+))?$")
@@ -621,7 +621,7 @@ class ManejadorPages(SimpleHTTPRequestHandler):
     # --- Servidor estático ------------------------------------------------
 
     def _mensaje_publico(self, ruta):
-        """/m/<id> y /sobres/<id>: lo que en Cloudflare harán _redirects y R2.
+        """/m/<id> y /sobres/<id>: lo que en Cloudflare hacen _redirects y KV.
 
         La página es la misma para todos los mensajes; lo que cambia es el
         sobre que pide. Y el sobre va cifrado: servirlo a cualquiera que lo
