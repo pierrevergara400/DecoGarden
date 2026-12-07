@@ -1,5 +1,5 @@
 """Los precios se escriben como en WhatsApp ("$30,99") y se leen para el
-schema y la pasarela. app.js tiene la misma lógica en precioNumerico()."""
+schema y la pasarela."""
 
 import pytest
 
@@ -40,3 +40,11 @@ def test_esta_publicado():
     assert gp.esta_publicado({"id": "a"})            # sin el campo: publicado
     assert gp.esta_publicado({"activo": True})
     assert not gp.esta_publicado({"activo": False})
+
+
+def test_marcas_de_plazos_en_los_textos():
+    datos = {"faq": [{"r": "Sale {{DIAS_DESPACHO}} antes de las {{HORA_CORTE}}"}], "n": 3}
+    rellenos = gp.con_plazos(datos)
+    assert "{{" not in rellenos["faq"][0]["r"]
+    assert gp.DIAS_DESPACHO in rellenos["faq"][0]["r"]
+    assert rellenos["n"] == 3

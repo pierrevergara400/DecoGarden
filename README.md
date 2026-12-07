@@ -302,9 +302,28 @@ siendo cosa de Cloudflare.
 ## El dominio
 
 Vive en `SITIO`, en `scripts/rutas.py`, y en ningún otro sitio. Las plantillas
-llevan `{{SITIO}}`; en las páginas escritas a mano (la home, las legales,
+llevan `{{ sitio }}`; en las páginas escritas a mano (la home, las legales,
 `robots.txt`, `app.js`, `mensaje.js`) los generadores reescriben el dominio
 viejo al publicar. Para cambiarlo, cambia `SITIO` y publica.
+
+## Las plantillas
+
+`plantillas/` usa [Jinja2](https://jinja.palletsprojects.com/): `{{ nombre }}` es
+un valor que pone el generador, y sale escapado solo (un `<` en un texto no rompe
+la página). Si la plantilla pide un valor que el generador no le pasa, la
+publicación se para con un error que dice cuál falta.
+
+- `producto.html` — la ficha. El JS de la galería y de la pasarela vive en
+  `public/assets/js/ficha.js`; lo propio de cada ficha (la pieza, los plazos,
+  las oficinas) va en la página, en `<script type="application/json" id="ficha-datos">`.
+- `post.html` y `blog.html` — el blog. Comparten cabecera y pie, en
+  `plantillas/parciales/`: se cambian una vez para las dos.
+- `guia.html` — la guía cifrada, que tiene su propio generador y sus marcas
+  `{{ASI}}`.
+
+En los textos de `datos/productos.json` siguen valiendo `{{DIAS_DESPACHO}}`,
+`{{HORA_CORTE}}`, `{{PLAZO_DOMICILIO}}` y `{{PLAZO_OFICINA}}`: se rellenan con
+lo que diga `datos/envios.json`.
 
 ## Sobre el panel
 

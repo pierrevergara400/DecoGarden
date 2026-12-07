@@ -23,7 +23,6 @@ import argparse
 import base64
 import gzip
 import hashlib
-import html
 import json
 import os
 import re
@@ -41,6 +40,7 @@ except ImportError:
     )
 
 from rutas import PLANTILLAS, PRIVADO, PUBLICO, SITIO
+from comun import esc
 from sellado import sellar_assets
 
 FUENTE = PRIVADO / "guia-fuente.md"
@@ -106,10 +106,6 @@ def cargar_secreto(rotar=False):
 #  no gana una dependencia más y el HTML de salida es exactamente el que
 #  necesita el diseño, con sus clases puestas.
 # ==========================================================================
-
-
-def esc(texto):
-    return html.escape(texto, quote=True)
 
 
 def inline(texto):

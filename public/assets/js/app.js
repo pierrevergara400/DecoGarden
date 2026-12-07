@@ -84,21 +84,6 @@ const moreBtn = document.getElementById('verMas');
 // anuncios: no hay recargo ni umbral. Lo mismo en scripts/generar_productos.py.
 const ENVIO = { incluido: true, etiqueta: 'Envío incluido' };
 
-// "$30,99" -> 30.99. Los precios se escriben con coma decimal, como en el resto
-// de canales; uno con punto ("$30.99") también se lee bien.
-function precioNumerico(precio) {
-  const limpio = String(precio || '').replace(/[^0-9.,]/g, '').replace(',', '.');
-  const n = parseFloat(limpio);
-  return Number.isFinite(n) ? n : 0;
-}
-
-// Para los datos estructurados, que piden punto decimal: "30.99" o "70"
-function precioSchema(precio) {
-  const n = Math.round(precioNumerico(precio) * 100) / 100;
-  if (!n) return '';
-  return Number.isInteger(n) ? String(n) : n.toFixed(2);
-}
-
 function etiquetaEnvio() {
   return ENVIO.etiqueta;
 }
@@ -220,62 +205,6 @@ function renderCatalog() {
   });
 }
 
-// Inyectar datos estructurados (SEO) de los bonsáis disponibles
-function injectCatalogSchema(items) {
-  const sold = /vendid|agotad|reservad/i;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    itemListElement: items.map((item, i) => {
-      return {
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'Product',
-          name: item.nombre,
-          image: `https://decogarden.pages.dev/${item.imagen}`,
-          description: item.descripcion,
-          category: item.categoria === 'entrada' ? 'Para empezar' : 'De colección',
-          brand: {
-            '@type': 'Brand',
-            name: 'DecoGarden'
-          },
-          offers: {
-            '@type': 'Offer',
-            priceCurrency: 'USD',
-            price: precioSchema(item.precio),
-            availability: sold.test(item.badgeTexto || '')
-              ? 'https://schema.org/OutOfStock'
-              : 'https://schema.org/InStock',
-            url: 'https://decogarden.pages.dev/#catalogo',
-            shippingDetails: {
-              '@type': 'OfferShippingDetails',
-              shippingRate: {
-                '@type': 'MonetaryAmount',
-                value: '0', // incluido en el precio
-                currency: 'USD'
-              },
-              shippingDestination: {
-                '@type': 'DefinedRegion',
-                addressCountry: 'EC'
-              }
-            }
-          }
-        }
-      };
-    })
-  };
-
-  let tag = document.getElementById('catalog-schema');
-  if (!tag) {
-    tag = document.createElement('script');
-    tag.type = 'application/ld+json';
-    tag.id = 'catalog-schema';
-    document.head.appendChild(tag);
-  }
-  tag.textContent = JSON.stringify(schema);
-}
-
 // Cargar catálogo desde JSON
 async function loadCatalog() {
   try {
@@ -295,7 +224,6 @@ async function loadCatalog() {
       console.warn(`Catálogo: se omitieron ${publicados.length - catalogData.length} bonsái(s) con datos incompletos.`);
     }
     renderCatalog();
-    injectCatalogSchema(catalogData);
   } catch (err) {
     console.error('Error cargando los bonsáis:', err);
     // Fallback: mostrar mensaje en el catálogo. Si el HTML ya trae las tarjetas
@@ -329,8 +257,11 @@ if (moreBtn) {
   });
 }
 
-// Cargar catálogo inicial
-loadCatalog();
+// Cargar catálogo inicial. Solo en la home: app.js va también en las fichas y
+// en el blog, que no tienen catálogo, y ahí sería bajarse dos JSON para nada.
+// Los datos estructurados del catálogo los escribe generar_productos.py en
+// index.html.
+if (grid) loadCatalog();
 
 // --- Lógica del Lightbox (Event Delegation para compatibilidad dinámica) ---
 // Los estilos viven en style.css (.dg-lightbox), no se inyectan desde aquí.

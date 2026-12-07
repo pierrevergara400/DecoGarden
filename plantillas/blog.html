@@ -13,22 +13,22 @@
   <link rel="icon" href="Media/Decogarden 3.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="Icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="canonical" href="{{SITIO}}blog">
+  <link rel="canonical" href="{{ sitio }}blog">
 
   <meta name="description"
     content="Cómo regar, podar y mantener vivo un bonsái en el clima de Ecuador. Lo que aprendo cuidando los árboles del vivero de San Antonio de Ibarra, contado sin tecnicismos.">
   <meta name="author" content="DecoGarden">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{SITIO}}blog">
+  <meta property="og:url" content="{{ sitio }}blog">
   <meta property="og:title" content="Blog — DecoGarden | Cuidado de bonsáis en Ecuador">
   <meta property="og:description"
     content="Cómo regar, podar y mantener vivo un bonsái en el clima de Ecuador, contado sin tecnicismos.">
-  <meta property="og:image" content="{{SITIO}}Images/og-preview.jpg">
+  <meta property="og:image" content="{{ sitio }}Images/og-preview.jpg">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:title" content="Blog — DecoGarden">
-  <meta property="twitter:image" content="{{SITIO}}Images/og-preview.jpg">
+  <meta property="twitter:image" content="{{ sitio }}Images/og-preview.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,32 +46,13 @@
   <link rel="stylesheet" href="assets/css/blog.css">
 
   <script type="application/ld+json">
-{{SCHEMA}}
+{{ schema }}
   </script>
 </head>
 
 <body>
 
-  <header>
-    <div class="wrap">
-      <div class="topbar">
-        <a class="brand" href="/" aria-label="Ir al inicio">
-          <img src="Media/Decogarden 2.svg" style="width: 9rem;" width="144" height="24" alt="DecoGarden logo">
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
-          aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="mainnav" id="mainNav">
-          <a class="navlink" href="/#catalogo">Catálogo</a>
-          <a class="navlink" href="/blog">Blog</a>
-          <a class="navlink" href="/#faq">Preguntas</a>
-          <a class="navlink" href="/#catalogo" style="color:var(--accent)">Ver bonsáis →</a>
-        </nav>
-      </div>
-    </div>
-  </header>
-
+{% include "parciales/cabecera-blog.html" %}
   <main>
     <section class="blog-intro">
       <div class="wrap">
@@ -85,32 +66,12 @@
 
     <section class="blog-listado">
       <div class="wrap">
-{{LISTADO}}
+{{ listado }}
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <div class="brand">
-        <img src="Media/Decogarden 2.svg" style="width: 9rem;" alt="DecoGarden logo">
-      </div>
-      <div class="fnav">
-        <a href="https://www.instagram.com/decogarden_ibarra" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.facebook.com/decogarden.ec" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.tiktok.com/@decogarden_ibarra" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://wa.me/593963136655" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="/blog">Blog</a>
-        <a href="/#catalogo">Catálogo</a>
-        <a href="/privacidad">Privacidad</a>
-        <a href="/terminos">Términos</a>
-        <a href="#" data-abrir-cookies>Cookies</a>
-      </div>
-      <div class="loc">Vivero de bonsáis y plantas · San Antonio de Ibarra, Imbabura — Ecuador · Envío incluido a todo el país
-      </div>
-    </div>
-  </footer>
-
+{% include "parciales/pie.html" %}
   <a class="float" href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20quiero%20info%20de%20sus%20bonsais"
     target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

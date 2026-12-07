@@ -15,7 +15,6 @@ También escribe el sitemap, paginas.json y las redirecciones de las URLs
 antiguas (/producto-x y /blog-x) en _redirects.
 """
 
-import html
 import io
 import json
 import re
@@ -32,6 +31,9 @@ from rutas import (
     BLOG, CARPETA_BLOG, CARPETA_BONSAIS, CATALOGO, ENVIOS as RUTA_ENVIOS,
     IMAGENES_PRODUCTOS, PAGINAS, PLANTILLAS, PRODUCTOS, PUBLICO, REDIRECCIONES,
     SITEMAP, SITIO,
+)
+from comun import (
+    esc, escribir_si_cambia, html_seguro, json_en_html, leer_json, renderizar, ruta_publica,
 )
 from sellado import cambiar_dominio, rutas_absolutas, sellar_assets
 
@@ -69,11 +71,6 @@ FONDOS_PORQUE = [
 ]
 
 
-def leer_json(ruta):
-    with open(ruta, encoding="utf-8") as f:
-        return json.load(f)
-
-
 def leer_articulos():
     """Los artículos de blog.json, o nada si todavía no hay blog."""
     if not BLOG.is_file():
@@ -94,30 +91,6 @@ def esta_publicado(producto):
     uno por uno los que ya estaban en línea.
     """
     return not producto or producto.get("activo") is not False
-
-
-def esc(texto):
-    """Escapa texto para insertarlo como contenido HTML."""
-    return html.escape(str(texto), quote=True)
-
-
-def ruta_publica(archivo):
-    """La URL con la que se anuncia un archivo, que no es su nombre en disco.
-
-    Cloudflare Pages sirve bonsais/x.html en /bonsais/x y redirige la versión
-    con extensión con un 308. Si declaramos las URLs con .html —en el canonical,
-    el sitemap o los enlaces internos— estamos anunciando rutas que redirigen.
-    Esta es la única función que traduce archivo -> URL: en disco los archivos
-    siguen llamándose igual.
-
-        bonsais/guayacan.html -> bonsais/guayacan
-        index.html            -> ''   (para que SITIO + ruta dé la home)
-    """
-    if archivo == "index.html":
-        return ""
-    if archivo.endswith(".html"):
-        return archivo[: -len(".html")]
-    return archivo
 
 
 IMAGENES = (".webp", ".jpg", ".jpeg", ".png", ".avif")
@@ -434,7 +407,9 @@ ENTREGA_RESUMEN = (
 
 
 def precio_num(precio):
-    """"$30,99" -> 30.99. Igual que precioNumerico() en app.js.
+    """"$30,99" -> 30.99. La pasarela recibe ya el número (pieza_js) y el
+    schema del catálogo sale de aquí. En el navegador solo los lee el test
+    (precioNumero() en test-motor.js), para el presupuesto.
 
     Los precios se escriben como en WhatsApp y en los anuncios, con coma
     decimal. Un precio con punto ("$30.99") también se lee bien; lo que no se
@@ -614,12 +589,37 @@ def bloque_canal():
     return PLANTILLA_CANAL.format(url=CANAL_WHATSAPP)
 
 
-def generar(pid, datos, catalogo, con_pagina, cortos, plantilla):
+# Los textos de productos.json pueden llevar estas marcas (las preguntas
+# frecuentes, por ejemplo, hablan de los plazos): así un cambio en envios.json
+# llega también a ellos sin tener que repasar ficha por ficha.
+MARCAS_EN_TEXTOS = {
+    "{{DIAS_DESPACHO}}": DIAS_DESPACHO,
+    "{{HORA_CORTE}}": HORA_CORTE,
+    "{{PLAZO_DOMICILIO}}": PLAZO_DOMICILIO,
+    "{{PLAZO_OFICINA}}": PLAZO_OFICINA,
+}
+
+
+def con_plazos(valor):
+    """Rellena las MARCAS_EN_TEXTOS en todos los textos de una ficha."""
+    if isinstance(valor, str):
+        for marca, texto in MARCAS_EN_TEXTOS.items():
+            valor = valor.replace(marca, texto)
+        return valor
+    if isinstance(valor, list):
+        return [con_plazos(v) for v in valor]
+    if isinstance(valor, dict):
+        return {k: con_plazos(v) for k, v in valor.items()}
+    return valor
+
+
+def generar(pid, datos, catalogo, con_pagina, cortos):
     producto = catalogo.get(pid)
     if not producto:
         print(f"  ! '{pid}' no existe en catalog.json — se omite")
         return None
 
+    datos = con_plazos(datos)
     nombre = producto["nombre"]
     precio = producto["precio"]
     archivo = con_pagina[pid]
@@ -635,79 +635,72 @@ def generar(pid, datos, catalogo, con_pagina, cortos, plantilla):
     galeria = datos.get("galeria") or descubrir_galeria(pid, nombre)
     og_imagen = generar_og(pid, foto_principal(producto, galeria))
 
-    reemplazos = {
-        "{{SITIO}}": SITIO,
-        "{{TITULO}}": esc(datos.get("titulo", nombre)),
-        "{{OG_IMAGEN}}": og_imagen or OG_GENERICA,
-        "{{OG_LADO}}": str(OG_LADO if og_imagen else OG_GENERICA_LADO),
-        "{{META_DESC}}": esc(datos["metaDescripcion"]),
-        "{{RUTA}}": ruta_publica(archivo),
-        "{{NOMBRE}}": esc(nombre),
-        "{{NOMBRE_CORTO}}": esc(datos.get("nombreCorto", nombre)),
-        "{{IMAGEN}}": esc(producto["imagen"]),
-        "{{GALERIA}}": bloque_galeria(producto, galeria),
-        "{{EYEBROW}}": esc(eyebrow),
-        "{{H1}}": h1,
-        "{{PRECIO}}": esc(precio),
-        "{{PRECIO_NUM}}": precio_schema(precio),
-        "{{BENEFICIOS}}": bloque_beneficios(datos["beneficios"]),
-        "{{BADGE_PRECIO}}": bloque_badge(datos.get("badgePrecio")),
-        "{{ENVIO_TAG}}": esc(etiqueta_envio()),
-        "{{ENVIO_NOTA}}": esc(nota_envio()),
-        "{{ENVIO_TOTAL}}": dinero(precio_num(precio)),
-        "{{SPECS}}": bloque_specs(producto, datos.get("specsExtra", {})),
-        "{{RESUMEN}}": esc(datos["resumen"]),
-        "{{POR_QUE}}": bloque_porque(datos["porQue"]),
-        "{{CUIDADO}}": bloque_cuidado(datos["cuidado"]),
-        "{{CIERRE_TITULO}}": esc(datos["cierre"]["titulo"]),
-        "{{CIERRE_TEXTO}}": esc(datos["cierre"]["texto"]),
-        "{{RELACIONADOS}}": bloque_relacionados(
+    # Los textos van tal cual: la plantilla los escapa. Lo que ya llega armado
+    # como HTML (o como JSON para un <script>) va en html_seguro().
+    salida = renderizar(
+        "producto.html",
+        sitio=SITIO,
+        titulo=datos.get("titulo", nombre),
+        og_imagen=og_imagen or OG_GENERICA,
+        og_lado=OG_LADO if og_imagen else OG_GENERICA_LADO,
+        meta_desc=datos["metaDescripcion"],
+        ruta=ruta_publica(archivo),
+        nombre=nombre,
+        nombre_corto=datos.get("nombreCorto", nombre),
+        imagen=producto["imagen"],
+        eyebrow=eyebrow,
+        precio=precio,
+        precio_num=precio_schema(precio),
+        envio_tag=etiqueta_envio(),
+        envio_nota=nota_envio(),
+        envio_total=dinero(precio_num(precio)),
+        resumen=datos["resumen"],
+        cierre_titulo=datos["cierre"]["titulo"],
+        cierre_texto=datos["cierre"]["texto"],
+        transportista=TRANSPORTISTA,
+        domicilio_txt=DOMICILIO_TXT,
+        dias_despacho=DIAS_DESPACHO,
+        hora_corte=HORA_CORTE,
+        plazo_domicilio=PLAZO_DOMICILIO,
+        plazo_oficina=PLAZO_OFICINA,
+        h1=html_seguro(h1),
+        galeria=html_seguro(bloque_galeria(producto, galeria)),
+        beneficios=html_seguro(bloque_beneficios(datos["beneficios"])),
+        badge_precio=html_seguro(bloque_badge(datos.get("badgePrecio"))),
+        specs=html_seguro(bloque_specs(producto, datos.get("specsExtra", {}))),
+        por_que=html_seguro(bloque_porque(datos["porQue"])),
+        cuidado=html_seguro(bloque_cuidado(datos["cuidado"])),
+        relacionados=html_seguro(bloque_relacionados(
             datos.get("relacionados", []), catalogo, con_pagina
-        ),
-        "{{FAQ}}": bloque_faq(datos["faq"]),
-        "{{CANAL}}": bloque_canal(),
-        # Literales JS seguros (json.dumps escapa comillas y acentos correctamente)
-        "{{PRODUCTO_JS}}": json.dumps(datos.get("nombreCorto", nombre), ensure_ascii=False),
-        # El pedido arranca con esta pieza y puede crecer con las demás
-        "{{PIEZA_JS}}": json.dumps(pieza_js(pid, producto, cortos), ensure_ascii=False),
-        "{{TRANSPORTISTA}}": esc(TRANSPORTISTA),
-        "{{DOMICILIO_TXT}}": esc(DOMICILIO_TXT),
-        "{{ENTREGA_RESUMEN}}": esc(ENTREGA_RESUMEN),
-        # Estas marcas también valen dentro de los textos de productos.json (las
-        # preguntas frecuentes, por ejemplo): por eso van después de los bloques.
-        "{{DIAS_DESPACHO}}": esc(DIAS_DESPACHO),
-        "{{HORA_CORTE}}": esc(HORA_CORTE),
-        "{{PLAZO_DOMICILIO}}": esc(PLAZO_DOMICILIO),
-        "{{PLAZO_OFICINA}}": esc(PLAZO_OFICINA),
-        "{{CIUDADES_OPCIONES}}": opciones_ciudad(),
-        "{{OFICINAS_JS}}": json.dumps(OFICINAS, ensure_ascii=False),
-        "{{DOMICILIO_JS}}": json.dumps(CIUDADES_DOMICILIO, ensure_ascii=False),
-        "{{SUMABLES_JS}}": json.dumps(
-            bloque_sumables(pid, catalogo, cortos), ensure_ascii=False
-        ),
-        # Para el píxel de Meta: id del catálogo y precio numérico
-        "{{ID_JS}}": json.dumps(pid, ensure_ascii=False),
-    }
-
-    salida = plantilla
-    for marca, valor in reemplazos.items():
-        salida = salida.replace(marca, valor)
+        )),
+        faq=html_seguro(bloque_faq(datos["faq"])),
+        canal=html_seguro(bloque_canal()),
+        ciudades_opciones=html_seguro(opciones_ciudad()),
+        # Literales JS (json.dumps escapa comillas y acentos correctamente).
+        # Para el píxel de Meta: el nombre y el id del catálogo.
+        producto_js=html_seguro(json.dumps(datos.get("nombreCorto", nombre), ensure_ascii=False)),
+        id_js=html_seguro(json.dumps(pid, ensure_ascii=False)),
+        # Lo que lee assets/js/ficha.js
+        ficha_datos=html_seguro(json_en_html({
+            "producto": datos.get("nombreCorto", nombre),
+            # El pedido arranca con esta pieza y puede crecer con las demás
+            "pieza": pieza_js(pid, producto, cortos),
+            "sumables": bloque_sumables(pid, catalogo, cortos),
+            "oficinas": OFICINAS,
+            "domicilio": CIUDADES_DOMICILIO,
+            "entrega": {
+                "transportista": TRANSPORTISTA,
+                "plazoDomicilio": PLAZO_DOMICILIO,
+                "plazoOficina": PLAZO_OFICINA,
+                "diasDespacho": DIAS_DESPACHO,
+                "horaCorte": HORA_CORTE,
+            },
+        })),
+    )
 
     # La ficha vive en /bonsais/: sin esto, cada Images/... buscaría /bonsais/Images/...
     salida = sellar_assets(rutas_absolutas(salida))
-
-    pendientes = re.findall(r"\{\{[A-Z_]+\}\}", salida)
-    if pendientes:
-        print(f"  ! Quedaron marcas sin reemplazar en {archivo}: {set(pendientes)}")
-
-    destino = PUBLICO / archivo
-    # Solo escribimos si algo cambió, para no falsear la fecha del sitemap
-    anterior = destino.read_text(encoding="utf-8") if destino.exists() else None
-    cambio = anterior != salida
-    if cambio:
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(salida, encoding="utf-8")
-    return archivo, cambio
+    return archivo, escribir_si_cambia(PUBLICO / archivo, salida)
 
 
 def sellar_paginas_a_mano():
@@ -830,6 +823,65 @@ def tarjeta_home(item, pagina):
           </article>"""
 
 
+# --- Datos estructurados del catálogo, en la home ---
+#
+# Antes los inyectaba app.js al cargar, y como app.js va en todas las páginas,
+# cada ficha y cada artículo acababan declarando a Google la lista entera de
+# bonsáis. Ahora van escritos en index.html, y solo ahí.
+
+INICIO_SCHEMA = "<!-- schema-catalogo:inicio -->"
+FIN_SCHEMA = "<!-- schema-catalogo:fin -->"
+NO_DISPONIBLE = re.compile(r"vendid|agotad|reservad", re.I)
+
+
+def schema_catalogo(items, enlaces):
+    """El ItemList de los bonsáis publicados. Cada uno apunta a su ficha si la tiene."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i,
+                "item": {
+                    "@type": "Product",
+                    "name": item["nombre"],
+                    "image": SITIO + item["imagen"].lstrip("/"),
+                    "description": item.get("descripcion", ""),
+                    "category": "Para empezar" if item["categoria"] == "entrada" else "De colección",
+                    "brand": {"@type": "Brand", "name": "DecoGarden"},
+                    "offers": {
+                        "@type": "Offer",
+                        "priceCurrency": "USD",
+                        "price": precio_schema(item["precio"]),
+                        "availability": (
+                            "https://schema.org/OutOfStock"
+                            if NO_DISPONIBLE.search(item.get("badgeTexto", ""))
+                            else "https://schema.org/InStock"
+                        ),
+                        "url": SITIO + (enlaces[item["id"]].lstrip("/")
+                                        if item["id"] in enlaces else "#catalogo"),
+                        "shippingDetails": {
+                            "@type": "OfferShippingDetails",
+                            # El envío va incluido en el precio
+                            "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "USD"},
+                            "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "EC"},
+                        },
+                    },
+                },
+            }
+            for i, item in enumerate(items, start=1)
+        ],
+    }
+
+
+def bloque_schema_catalogo(catalogo, enlaces):
+    items = [p for p in catalogo.values() if tarjeta_valida(p)]
+    datos = json.dumps(schema_catalogo(items, enlaces), ensure_ascii=False, indent=2)
+    datos = "\n".join("  " + linea for linea in datos.replace("</", "<\\/").splitlines())
+    return f'{INICIO_SCHEMA}\n  <script type="application/ld+json">\n{datos}\n  </script>\n  {FIN_SCHEMA}'
+
+
 def escribir_catalogo_home(catalogo, enlaces):
     """Escribe en index.html las tarjetas que la home muestra al abrir.
 
@@ -850,6 +902,14 @@ def escribir_catalogo_home(catalogo, enlaces):
     tarjetas = "\n".join(tarjeta_home(p, enlaces.get(p["id"])) for p in visibles)
 
     despues = antes[:cierre] + "\n" + tarjetas + "\n          " + antes[fin:]
+
+    # Y los datos estructurados de todo el catálogo, en el <head>
+    i, f = despues.find(INICIO_SCHEMA), despues.find(FIN_SCHEMA)
+    if i < 0 or f < i:
+        print(f"  ! index.html no tiene las marcas {INICIO_SCHEMA}: schema del catálogo sin escribir")
+    else:
+        despues = despues[:i] + bloque_schema_catalogo(catalogo, enlaces) + despues[f + len(FIN_SCHEMA):]
+
     if despues != antes:
         index.write_text(despues, encoding="utf-8")
     return len(visibles)
@@ -863,7 +923,6 @@ def main():
     for nombre in cambiar_dominio():
         print(f"  ACT {nombre} (dominio de rutas.py)")
 
-    plantilla = PLANTILLA.read_text(encoding="utf-8")
     productos = leer_json(PRODUCTOS)
     # Solo el catálogo publicado llega a las plantillas: así el filtro se aplica
     # de una vez a la ficha, a los relacionados y a las piezas de la pasarela.
@@ -907,7 +966,7 @@ def main():
     for pid, datos in paginas.items():
         if pid in ocultos:
             continue
-        resultado = generar(pid, datos, catalogo, con_pagina, cortos, plantilla)
+        resultado = generar(pid, datos, catalogo, con_pagina, cortos)
         if resultado:
             archivo, cambio = resultado
             creados.append(archivo)

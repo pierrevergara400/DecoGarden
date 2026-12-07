@@ -20,13 +20,13 @@ recorre todas las páginas al final. El orden correcto para publicar es siempre:
 El panel de administración (/admin) ejecuta los dos en ese orden por ti.
 """
 
-import html
 import json
 import re
 import sys
 from datetime import date
 
 from rutas import BLOG, CARPETA_BLOG, PLANTILLAS, PUBLICO, SITIO
+from comun import esc, escribir_si_cambia, html_seguro, leer_json, renderizar, ruta_publica
 from sellado import cambiar_dominio, rutas_absolutas, sellar_assets
 
 try:
@@ -43,16 +43,6 @@ MESES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
 ]
-
-
-def leer_json(ruta):
-    with open(ruta, encoding="utf-8") as f:
-        return json.load(f)
-
-
-def esc(texto):
-    """Escapa texto para insertarlo como contenido HTML."""
-    return html.escape(str(texto), quote=True)
 
 
 def fecha_larga(iso):
@@ -184,10 +174,6 @@ def archivo_de(post):
     return f"{CARPETA_BLOG}/{post['slug']}.html"
 
 
-def ruta_publica(archivo):
-    return archivo[: -len(".html")] if archivo.endswith(".html") else archivo
-
-
 def tarjeta(post, titulo="h2"):
     """La tarjeta de un artículo. En /blog el título es un h2 (bajo el h1 de la
     página); en la home, un h3, porque va dentro de una sección con su h2."""
@@ -287,36 +273,17 @@ def relacionados(post, publicados):
     )
 
 
-def rellenar(plantilla, reemplazos):
-    salida = plantilla
-    # El dominio va en todas las plantillas del blog: sale de rutas.py.
-    for clave, valor in {"{{SITIO}}": SITIO, **reemplazos}.items():
-        salida = salida.replace(clave, valor)
-    pendientes = set(re.findall(r"\{\{[A-Z_]+\}\}", salida))
-    for hueco in sorted(pendientes):
-        print(f"  ! Hueco sin rellenar en la plantilla: {hueco}")
-    return salida
-
-
-def escribir_si_cambia(ruta, contenido):
-    """Solo escribe si algo cambió.
-
-    La fecha de modificación de estos archivos alimenta el lastmod del sitemap;
-    reescribirlos idénticos le diría a Google que el artículo cambió cuando no.
+def escribir_sellada(ruta, contenido):
+    """Sella los assets y escribe si cambió.
 
     Sellamos antes de comparar, no después: en disco los archivos están sellados,
     y comparar contra la plantilla sin sellar daría distinto siempre. Ese era el
     caso que hacía que el blog entero se reescribiera en cada publicación.
     """
-    contenido = sellar_assets(contenido)
-    if ruta.exists() and ruta.read_text(encoding="utf-8") == contenido:
-        return False
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(contenido, encoding="utf-8")
-    return True
+    return escribir_si_cambia(ruta, sellar_assets(contenido))
 
 
-def generar_post(post, publicados, plantilla):
+def generar_post(post, publicados):
     titulo_partes = post.get("h1") or [post["titulo"]]
     h1 = (
         f"{esc(titulo_partes[0])} <em>{esc(titulo_partes[1])}</em>"
@@ -326,34 +293,38 @@ def generar_post(post, publicados, plantilla):
     portada = post.get("portada")
     og = SITIO + imagen_para_compartir(post)
 
-    salida = rellenar(plantilla, {
-        "{{TITULO}}": esc(post.get("tituloSeo", post["titulo"])),
-        "{{META_DESC}}": esc(post.get("metaDescripcion", post.get("resumen", ""))),
-        "{{RUTA}}": ruta_publica(archivo),
-        "{{H1}}": h1,
-        "{{RESUMEN}}": esc(post.get("resumen", "")),
-        "{{FECHA_ISO}}": esc(post["fecha"]),
-        "{{FECHA_LARGA}}": esc(fecha_larga(post["fecha"])),
-        "{{ACTUALIZADO_ISO}}": esc(post.get("actualizado", post["fecha"])),
-        "{{TAGS}}": "".join(
+    # Los textos van tal cual: la plantilla los escapa. El HTML ya armado
+    # (y el JSON de los datos estructurados) va en html_seguro().
+    salida = renderizar(
+        "post.html",
+        sitio=SITIO,
+        titulo=post.get("tituloSeo", post["titulo"]),
+        meta_desc=post.get("metaDescripcion", post.get("resumen", "")),
+        ruta=ruta_publica(archivo),
+        h1=html_seguro(h1),
+        resumen=post.get("resumen", ""),
+        fecha_iso=post["fecha"],
+        fecha_larga=fecha_larga(post["fecha"]),
+        actualizado_iso=post.get("actualizado", post["fecha"]),
+        tags=html_seguro("".join(
             f'<span class="post-tag">{esc(t)}</span>' for t in post.get("tags", [])
-        ),
-        "{{PORTADA}}": (
+        )),
+        portada=html_seguro(
             f'        <figure class="post-portada">'
             f'<img src="{esc(portada)}" alt="{esc(post.get("portadaAlt", post["titulo"]))}" '
             f'width="1200" height="800" fetchpriority="high" decoding="async"></figure>'
             if portada else ""
         ),
-        "{{OG_IMAGEN}}": esc(og),
-        "{{CUERPO}}": md_a_html(post.get("cuerpo", "")),
-        "{{RELACIONADOS}}": relacionados(post, publicados),
-        "{{SCHEMA}}": schema_articulo(post),
-    })
+        og_imagen=og,
+        cuerpo=html_seguro(md_a_html(post.get("cuerpo", ""))),
+        relacionados=html_seguro(relacionados(post, publicados)),
+        schema=html_seguro(schema_articulo(post).replace("</", "<\\/")),
+    )
     # El artículo vive en /blog/: sin esto, cada Images/... buscaría /blog/Images/...
-    return archivo, escribir_si_cambia(PUBLICO / archivo, rutas_absolutas(salida))
+    return archivo, escribir_sellada(PUBLICO / archivo, rutas_absolutas(salida))
 
 
-def generar_indice(publicados, plantilla):
+def generar_indice(publicados):
     if publicados:
         listado = f'      <div class="post-grid">\n' + "\n".join(
             tarjeta(p) for p in publicados
@@ -381,8 +352,13 @@ def generar_indice(publicados, plantilla):
         ],
     }, ensure_ascii=False, indent=2)
 
-    salida = rellenar(plantilla, {"{{LISTADO}}": listado, "{{SCHEMA}}": schema})
-    return "blog.html", escribir_si_cambia(PUBLICO / "blog.html", salida)
+    salida = renderizar(
+        "blog.html",
+        sitio=SITIO,
+        listado=html_seguro(listado),
+        schema=html_seguro(schema.replace("</", "<\\/")),
+    )
+    return "blog.html", escribir_sellada(PUBLICO / "blog.html", salida)
 
 
 # Cuántos artículos enseña la home. Los demás, en /blog.
@@ -418,7 +394,7 @@ def generar_home(publicados):
         '<section class="blk blog-home"' + ("" if ultimos else " hidden") + ' id="blog">',
         salida,
     )
-    return "index.html", escribir_si_cambia(HOME, salida)
+    return "index.html", escribir_sellada(HOME, salida)
 
 
 def main():
@@ -466,14 +442,11 @@ def main():
         vieja.unlink()
         print(f"  DEL {vieja.name} (ahora en /{CARPETA_BLOG}/)")
 
-    plantilla_post = PLANTILLA_POST.read_text(encoding="utf-8")
     for post in publicados:
-        archivo, cambio = generar_post(post, publicados, plantilla_post)
+        archivo, cambio = generar_post(post, publicados)
         print(f"  {'ACT' if cambio else ' = '} {archivo}")
 
-    archivo, cambio = generar_indice(
-        publicados, PLANTILLA_INDICE.read_text(encoding="utf-8")
-    )
+    archivo, cambio = generar_indice(publicados)
     print(f"  {'ACT' if cambio else ' = '} {archivo}")
 
     resultado = generar_home(publicados)
