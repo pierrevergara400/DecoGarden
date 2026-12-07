@@ -25,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # La historia entera: el lastmod de la home y las legales sale de git
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -40,16 +43,14 @@ jobs:
           python scripts/generar_blog.py
           python scripts/generar_productos.py
 
-      # Fuera de la comparación:
-      #   sitemap.xml   el lastmod de la home y las legales sale de la fecha del
-      #                 archivo, que en un clon recién hecho es siempre hoy
-      #   Images/og/    el JPEG puede salir con bytes distintos en Linux; lo que
-      #                 importa (que la ficha apunte a su imagen) está en el HTML
+      # Fuera de la comparación, Images/og/: el JPEG puede salir con bytes
+      # distintos en Linux, y lo que importa (que la ficha apunte a su imagen)
+      # ya está en el HTML.
       - name: ¿Estaba public/ al día?
         run: |
-          if ! git diff --exit-code --stat -- . ':(exclude)public/sitemap.xml' ':(exclude)public/Images/og'; then
+          if ! git diff --exit-code --stat -- . ':(exclude)public/Images/og'; then
             echo "::error::public/ no está al día: corre los generadores y haz commit del resultado"
-            git diff -- . ':(exclude)public/sitemap.xml' ':(exclude)public/Images/og' | head -100
+            git diff -- . ':(exclude)public/Images/og' | head -100
             exit 1
           fi
           # Solo los archivos nuevos: los modificados ya los miró el paso anterior

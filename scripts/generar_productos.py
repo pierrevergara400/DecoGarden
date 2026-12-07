@@ -18,6 +18,7 @@ antiguas (/producto-x y /blog-x) en _redirects.
 import io
 import json
 import re
+import subprocess
 import sys
 from datetime import date
 from urllib.parse import quote
@@ -28,6 +29,7 @@ except ImportError:  # sin Pillow se sigue publicando, con la imagen genérica
     Image = None
 
 from rutas import (
+    RAIZ,
     BLOG, CARPETA_BLOG, CARPETA_BONSAIS, CATALOGO, ENVIOS as RUTA_ENVIOS,
     IMAGENES_PRODUCTOS, PAGINAS, PLANTILLAS, PRODUCTOS, PUBLICO, REDIRECCIONES,
     SITEMAP, SITIO, CANAL_WHATSAPP,
@@ -1056,6 +1058,42 @@ def escribir_redirecciones(fichas):
     return sum(1 for ln in lineas if ln.endswith(" 301")) // 2
 
 
+def _git(*argumentos):
+    """La salida de un git en la raíz del proyecto, o None si no hay git."""
+    try:
+        r = subprocess.run(
+            ["git", *argumentos], cwd=RAIZ, capture_output=True, text=True, check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return r.stdout.strip()
+
+
+def fecha_pagina_a_mano(ruta, loc, previas, hoy):
+    """El lastmod de una página que no genera este script (la home, las legales).
+
+    Antes salía de la fecha del archivo en disco, que miente con facilidad: un
+    clon, un checkout o restaurar una copia la ponen a hoy sin que la página
+    haya cambiado. Ahora se le pregunta a git:
+
+      - Si la página cambió desde el último commit, cambió hoy.
+      - Si no, se queda la fecha que ya tenía el sitemap: es la que se calculó
+        cuando cambió de verdad. Así un clon nuevo da el mismo sitemap.
+      - Si el sitemap todavía no la tenía, la fecha de su último commit.
+
+    Sin git (una copia suelta del proyecto) se vuelve a la fecha del archivo.
+    """
+    relativa = ruta.relative_to(RAIZ).as_posix()
+    estado = _git("status", "--porcelain", "--", relativa)
+    if estado is None:
+        return date.fromtimestamp(ruta.stat().st_mtime).isoformat()
+    if estado:
+        return hoy
+    if loc in previas:
+        return previas[loc]
+    return _git("log", "-1", "--format=%cs", "--", relativa) or hoy
+
+
 def escribir_sitemap(archivos, cambiados):
     """Reescribe sitemap.xml con la home + las páginas de producto.
 
@@ -1081,25 +1119,19 @@ def escribir_sitemap(archivos, cambiados):
             return hoy
         return previas[loc]
 
-    # La home no la genera este script: usamos la fecha real de index.html
-    index = PUBLICO / "index.html"
-    fecha_home = (
-        date.fromtimestamp(index.stat().st_mtime).isoformat() if index.exists() else hoy
-    )
-
-    urls = [(SITIO, fecha_home, "weekly", "1.0")]
+    # La home no la genera este script (solo le escribe partes): su fecha, de git
+    urls = [(SITIO, fecha_pagina_a_mano(PUBLICO / "index.html", SITIO, previas, hoy), "weekly", "1.0")]
     for a in sorted(archivos):
         loc = SITIO + ruta_publica(a)
         urls.append((loc, fecha_de(loc, a in cambiados), "monthly", "0.8"))
 
-    # Páginas legales: se escriben a mano, así que su fecha sale del archivo
+    # Páginas legales: se escriben a mano, así que su fecha también sale de git
     for legal in ("privacidad.html", "terminos.html"):
         ruta_legal = PUBLICO / legal
         if not ruta_legal.exists():
             continue
         loc = SITIO + ruta_publica(legal)
-        fecha = date.fromtimestamp(ruta_legal.stat().st_mtime).isoformat()
-        urls.append((loc, fecha, "yearly", "0.3"))
+        urls.append((loc, fecha_pagina_a_mano(ruta_legal, loc, previas, hoy), "yearly", "0.3"))
 
     # El blog: la fecha sale de blog.json, no del archivo en disco.
     #
