@@ -27,7 +27,7 @@ import sys
 from datetime import date
 
 from rutas import BLOG, CARPETA_BLOG, PLANTILLAS, PUBLICO, SITIO
-from sellado import rutas_absolutas, sellar_assets
+from sellado import cambiar_dominio, rutas_absolutas, sellar_assets
 
 try:
     from PIL import Image
@@ -289,7 +289,8 @@ def relacionados(post, publicados):
 
 def rellenar(plantilla, reemplazos):
     salida = plantilla
-    for clave, valor in reemplazos.items():
+    # El dominio va en todas las plantillas del blog: sale de rutas.py.
+    for clave, valor in {"{{SITIO}}": SITIO, **reemplazos}.items():
         salida = salida.replace(clave, valor)
     pendientes = set(re.findall(r"\{\{[A-Z_]+\}\}", salida))
     for hueco in sorted(pendientes):
@@ -424,6 +425,9 @@ def main():
     for ruta in (PLANTILLA_POST, PLANTILLA_INDICE, BLOG):
         if not ruta.exists():
             sys.exit(f"Falta el archivo {ruta.name}")
+
+    for nombre in cambiar_dominio():
+        print(f"  ACT {nombre} (dominio de rutas.py)")
 
     datos = leer_json(BLOG)
     posts = datos.get("posts", []) if isinstance(datos, dict) else datos

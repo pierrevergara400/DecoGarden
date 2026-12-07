@@ -12,8 +12,9 @@ pedir un CSS con la versión equivocada.
 
 import hashlib
 import re
+from urllib.parse import urlsplit
 
-from rutas import PUBLICO
+from rutas import PUBLICO, SITIO
 
 _ENLACE = re.compile(r'(href|src)="([^"?:]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
 
@@ -53,3 +54,51 @@ def sellar_assets(html):
         return f'{atributo}="{archivo}?v={huella}"'
 
     return _ENLACE.sub(reemplazo, html)
+
+
+# --- El dominio de las páginas escritas a mano ---
+#
+# Las plantillas llevan {{SITIO}}, pero index.html, las legales, robots.txt y
+# un par de scripts se escriben a mano y llevan el dominio en claro (canonical,
+# og:url, datos estructurados, la imagen que se comparte de un mensaje de voz).
+# Para cambiar de dominio basta con cambiar SITIO en rutas.py: al publicar, esto
+# reescribe el dominio viejo en todos ellos.
+
+_CANONICAL = re.compile(r'<link rel="canonical" href="(https?://[^/"]+)/')
+
+
+def dominio_escrito():
+    """El dominio que llevan hoy las páginas a mano: el canonical de la home."""
+    m = _CANONICAL.search((PUBLICO / "index.html").read_text(encoding="utf-8"))
+    return urlsplit(m.group(1)).netloc if m else None
+
+
+def archivos_con_dominio():
+    """Los archivos publicados que no salen de ningún generador y llevan el dominio."""
+    return [
+        *sorted(PUBLICO.glob("*.html")),
+        PUBLICO / "robots.txt",
+        *sorted((PUBLICO / "assets" / "js").glob("*.js")),
+    ]
+
+
+def cambiar_dominio():
+    """Pasa las páginas a mano al dominio de rutas.py, si no lo llevan ya.
+
+    La llaman los dos generadores, lo primero de todo: si cambia un .js,
+    cambia su sello, y las páginas que se generen después ya tienen que pedir
+    el nuevo. El blog va antes que los productos, así que no puede esperar.
+    """
+    viejo, nuevo = dominio_escrito(), urlsplit(SITIO).netloc
+    if not viejo or viejo == nuevo:
+        return []
+    tocados = []
+    for ruta in archivos_con_dominio():
+        if not ruta.is_file():
+            continue
+        antes = ruta.read_text(encoding="utf-8")
+        despues = antes.replace(viejo, nuevo)
+        if despues != antes:
+            ruta.write_text(despues, encoding="utf-8")
+            tocados.append(ruta.relative_to(PUBLICO).as_posix())
+    return tocados

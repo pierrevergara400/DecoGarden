@@ -33,6 +33,14 @@ La regla es simple: **si no está en `public/`, no sale a internet** (salvo
 `functions/`, que es código que Cloudflare ejecuta, no archivos que sirva). Los scripts,
 las plantillas, los datos de trabajo y el panel ya no se publican.
 
+## Instalar
+
+```bash
+python -m pip install -r requirements.txt       # generadores y panel
+python -m pip install -r requirements-voz.txt   # además, los mensajes de voz (Whisper, ~200 MB)
+python -m pip install -r requirements-dev.txt   # además, las pruebas
+```
+
 ## El día a día
 
 ```bash
@@ -273,6 +281,30 @@ public/Images/productos/guayacan/
 No hay que declararlas en ningún sitio: el generador lee la carpeta. La pestaña
 "Fotos pendientes" del panel te dice cuáles faltan. Los nombres que entiende
 están en [docs/fotos-productos.md](docs/fotos-productos.md).
+
+## Pruebas y comprobación automática
+
+```bash
+python -m pytest -q
+```
+
+`tests/` prueba los generadores (el Markdown del blog, los precios, el sellado,
+el cambio de dominio) y revisa `public/` tal como está: que no queden marcas
+`{{...}}` sin rellenar, que cada `?v=` sea la huella del archivo actual, y que
+el sitemap, las redirecciones, los canonical y los enlaces internos lleven a
+páginas que existen.
+
+En cada push, GitHub hace lo mismo (`.github/workflows/comprobar.yml`) y además
+corre los dos generadores: si cambian algo, es que se subió una plantilla, un
+JSON o un CSS sin publicar, y te llega un aviso. No publica nada: eso sigue
+siendo cosa de Cloudflare.
+
+## El dominio
+
+Vive en `SITIO`, en `scripts/rutas.py`, y en ningún otro sitio. Las plantillas
+llevan `{{SITIO}}`; en las páginas escritas a mano (la home, las legales,
+`robots.txt`, `app.js`, `mensaje.js`) los generadores reescriben el dominio
+viejo al publicar. Para cambiarlo, cambia `SITIO` y publica.
 
 ## Sobre el panel
 

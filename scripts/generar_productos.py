@@ -33,7 +33,7 @@ from rutas import (
     IMAGENES_PRODUCTOS, PAGINAS, PLANTILLAS, PRODUCTOS, PUBLICO, REDIRECCIONES,
     SITEMAP, SITIO,
 )
-from sellado import rutas_absolutas, sellar_assets
+from sellado import cambiar_dominio, rutas_absolutas, sellar_assets
 
 PLANTILLA = PLANTILLAS / "producto.html"
 
@@ -636,6 +636,7 @@ def generar(pid, datos, catalogo, con_pagina, cortos, plantilla):
     og_imagen = generar_og(pid, foto_principal(producto, galeria))
 
     reemplazos = {
+        "{{SITIO}}": SITIO,
         "{{TITULO}}": esc(datos.get("titulo", nombre)),
         "{{OG_IMAGEN}}": og_imagen or OG_GENERICA,
         "{{OG_LADO}}": str(OG_LADO if og_imagen else OG_GENERICA_LADO),
@@ -858,6 +859,9 @@ def main():
     for ruta in (PLANTILLA, PRODUCTOS, CATALOGO):
         if not ruta.exists():
             sys.exit(f"Falta el archivo {ruta.name}")
+
+    for nombre in cambiar_dominio():
+        print(f"  ACT {nombre} (dominio de rutas.py)")
 
     plantilla = PLANTILLA.read_text(encoding="utf-8")
     productos = leer_json(PRODUCTOS)

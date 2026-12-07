@@ -62,18 +62,17 @@ que uno de doce donde la mitad decepciona.
 confianza en el momento de comprar y pierde autoridad en Google. Un `.ec` o un
 `.com` cuesta ~$12 al año.
 
-El cambio es pequeño porque el HTML se regenera solo. Los generadores ya leen
-el dominio de un solo sitio; fuera de ellos quedan:
+El cambio es pequeño: el dominio vive en un solo sitio, la constante `SITIO`
+de `scripts/rutas.py`. Cámbiala y publica: los generadores lo ponen en las
+fichas, el blog y el sitemap, y reescriben el viejo en lo que está escrito a
+mano (`index.html`, las legales, `robots.txt`, `app.js`, `mensaje.js`).
 
-- `scripts/rutas.py` — la constante `SITIO`
-- `privado/guia-secreto.json` — el campo `sitio` (los QR ya impresos llevan el viejo)
-- `public/robots.txt` — la línea del sitemap
-- las URLs absolutas escritas a mano en `public/index.html` y las legales
-  (canonical, og:url, datos estructurados)
+Lo único que no se toca solo es `privado/guia-secreto.json` (el campo `sitio`):
+los QR ya impresos de la guía y de los mensajes de voz llevan el dominio viejo,
+así que `pages.dev` tiene que seguir redirigiendo al nuevo.
 
-Después: apuntar el dominio
-en Cloudflare Pages y dejar `pages.dev` redirigiendo, para no perder lo poco que
-ya esté indexado.
+Después: apuntar el dominio en Cloudflare Pages y dejar `pages.dev`
+redirigiendo, para no perder lo poco que ya esté indexado ni romper los QR.
 
 **Esfuerzo:** una tarde, la mayor parte esperando al DNS.
 

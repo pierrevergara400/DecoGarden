@@ -1,0 +1,6 @@
+# Los mensajes de voz de las tarjetas de regalo (pestaña del panel), aparte
+# porque pesan: Whisper se baja unos 200 MB más el modelo.
+#   python -m pip install -r requirements-voz.txt
+-r requirements.txt
+faster-whisper==1.2.1
+imageio-ffmpeg==0.6.0

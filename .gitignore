@@ -73,3 +73,6 @@ qr/
 # tienen nada que hacer en un repositorio público. Ni lo que sale al abrirlos.
 *.dgr
 privado-restaurado/
+
+# --- Pruebas ---
+.pytest_cache/

@@ -1,0 +1,62 @@
+# Comprueba cada push a main y cada pull request:
+#
+#   1. Que public/ está al día: corre los dos generadores y falla si cambian
+#      algo. Si falla, en tu máquina:
+#        python scripts/generar_blog.py && python scripts/generar_productos.py
+#      y haz commit de lo que salga.
+#   2. Las pruebas de tests/ (python -m pytest).
+#
+# No publica nada: Cloudflare Pages sigue desplegando public/ tal cual, como
+# siempre. Esto solo te avisa (con una ✗ roja en GitHub y un correo) si lo
+# que se subió no cuadra.
+
+name: Comprobar el sitio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Regenerar el sitio
+        run: |
+          python scripts/generar_blog.py
+          python scripts/generar_productos.py
+
+      # Fuera de la comparación:
+      #   sitemap.xml   el lastmod de la home y las legales sale de la fecha del
+      #                 archivo, que en un clon recién hecho es siempre hoy
+      #   Images/og/    el JPEG puede salir con bytes distintos en Linux; lo que
+      #                 importa (que la ficha apunte a su imagen) está en el HTML
+      - name: ¿Estaba public/ al día?
+        run: |
+          if ! git diff --exit-code --stat -- . ':(exclude)public/sitemap.xml' ':(exclude)public/Images/og'; then
+            echo "::error::public/ no está al día: corre los generadores y haz commit del resultado"
+            git diff -- . ':(exclude)public/sitemap.xml' ':(exclude)public/Images/og' | head -100
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain --untracked-files=all -- public ':(exclude)public/Images/og')" ]; then
+            echo "::error::Los generadores crean archivos que no están en el repositorio:"
+            git status --porcelain --untracked-files=all -- public
+            exit 1
+          fi
+
+      - name: Pruebas
+        run: python -m pytest -q

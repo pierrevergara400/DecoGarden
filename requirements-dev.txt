@@ -1,0 +1,4 @@
+# Para correr las pruebas (python -m pytest):
+#   python -m pip install -r requirements-dev.txt
+-r requirements.txt
+pytest

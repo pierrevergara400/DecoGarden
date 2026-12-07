@@ -1,0 +1,14 @@
+# Lo que necesitan los generadores y el panel:
+#   python -m pip install -r requirements.txt
+#
+# Pillow       las imágenes para compartir (Images/og/) y los QR. Sin él se
+#              publica igual, pero con la imagen genérica en todas las fichas.
+# cryptography la guía cifrada, los mensajes de voz, respaldo.py y el
+#              certificado de servidor.py --movil
+# qrcode       los QR de la guía y de las tarjetas
+#
+# Versiones fijas: el JPEG de Images/og/ depende de la versión de Pillow, y
+# con otra distinta cada publicación reescribiría todas las imágenes.
+pillow==12.3.0
+cryptography==50.0.1
+qrcode==8.2
