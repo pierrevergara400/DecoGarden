@@ -24,9 +24,9 @@ jobs:
   comprobar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: pip
@@ -52,9 +52,11 @@ jobs:
             git diff -- . ':(exclude)public/sitemap.xml' ':(exclude)public/Images/og' | head -100
             exit 1
           fi
-          if [ -n "$(git status --porcelain --untracked-files=all -- public ':(exclude)public/Images/og')" ]; then
+          # Solo los archivos nuevos: los modificados ya los miró el paso anterior
+          nuevos=$(git ls-files --others --exclude-standard -- public ':(exclude)public/Images/og')
+          if [ -n "$nuevos" ]; then
             echo "::error::Los generadores crean archivos que no están en el repositorio:"
-            git status --porcelain --untracked-files=all -- public
+            echo "$nuevos"
             exit 1
           fi
 
