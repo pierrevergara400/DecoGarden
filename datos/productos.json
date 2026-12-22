@@ -200,13 +200,14 @@
     "specsExtra": {
       "Maceta": "Incluida",
       "Nivel": "Principiante",
+      "Floración": "No florece",
       "Origen": "Cultivado en Ibarra"
     },
     "resumen": "Un Guayacán con la resistencia de quien ya ha vivido varias estaciones. Crece rápido, perdona los descuidos de principiante y te da la confianza de ver resultados pronto. El primer bonsái de muchos coleccionistas ecuatorianos.",
     "porQue": [
       {
         "titulo": "Un árbol que reconoces",
-        "texto": "El guayacán amarillo es de los árboles más queridos del país. Tenerlo en versión bonsái es tener algo de aquí, no una especie importada que nadie identifica."
+        "texto": "El guayacán es de los árboles más queridos del país. Tenerlo en versión bonsái es tener algo de aquí, no una especie importada que nadie identifica."
       },
       {
         "titulo": "Perdona los descuidos",
@@ -227,7 +228,7 @@
       {
         "etiqueta": "Para quien quiere algo de aquí",
         "titulo": "Cultivado en Imbabura, no importado",
-        "texto": "De 6 a 8 años de formación en el vivero de Los Galeanos, Ibarra. No viajó desde el otro lado del mundo para llegar a tu casa: creció a unos kilómetros.",
+        "texto": "De 6 a 8 años de formación en el vivero de Los Galeanos, Ibarra. No viajó desde el otro lado del mundo para llegar a tus manos: creció a unos kilómetros.",
         "foto": "foto — detalle del tronco"
       },
       {
@@ -252,7 +253,7 @@
       },
       {
         "p": "¿Va a florecer?",
-        "r": "El guayacán amarillo es conocido por su floración, pero en formato bonsái depende de la madurez del árbol y de las condiciones donde lo tengas. No te lo prometo con fecha: si te interesa ese punto en particular, escríbeme y te cuento en qué estado está este ejemplar."
+        "r": "No. Este guayacán, en bonsái, no florece: lo que disfrutas es su follaje, su tronco y la forma que va tomando. Si buscas un bonsái con flores, mira la Gardenia."
       },
       {
         "p": "¿Cuándo llega y cómo pago?",
@@ -426,7 +427,7 @@
     ],
     "cierre": {
       "titulo": "Empieza por este",
-      "texto": "No hace falta gastar mucho para empezar. Este junípero cuesta $25,99 con el envío incluido, llega a donde estés y aguanta tus primeras equivocaciones — que son justo las que enseñan."
+      "texto": "No hace falta gastar mucho para empezar. Este junípero cuesta $25,99 con el envío incluido, llega a domicilio en Quito o a tu oficina de Urbano Express y aguanta tus primeras equivocaciones — que son justo las que enseñan."
     },
     "faq": [
       {
