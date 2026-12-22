@@ -242,7 +242,7 @@
       notaEntrega.textContent = 'Elige tu ciudad y te digo cómo llega.';
     } else if (modo === 'domicilio') {
       notaEntrega.textContent = `Te lo llevamos hasta la puerta en ${ciudad}: llega ${PLAZO_DOMICILIO} después `
-        + `del despacho. Despachamos ${DIAS_DESPACHO} desde San Antonio de Ibarra; si confirmas antes de las `
+        + `del despacho. Despachamos ${DIAS_DESPACHO} desde Los Galeanos, Ibarra; si confirmas antes de las `
         + `${HORA_CORTE}, sale ese mismo día. Te avisamos por WhatsApp.`;
     } else if (enOficina) {
       // Donde también hay domicilio el paquete llega igual de rápido a la oficina

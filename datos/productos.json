@@ -191,7 +191,7 @@
       "Bonsái",
       "Guayacán"
     ],
-    "metaDescripcion": "Bonsái Guayacán, 40 cm, 11 años de formación, cultivado en San Antonio de Ibarra. Incluye ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.",
+    "metaDescripcion": "Bonsái Guayacán, 40 cm, de 6 a 8 años de formación, cultivado en Los Galeanos, Ibarra. Incluye ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.",
     "beneficios": [
       "Árbol nuestro, cultivado en Ibarra",
       "Guía de cuidado incluida",
@@ -227,7 +227,7 @@
       {
         "etiqueta": "Para quien quiere algo de aquí",
         "titulo": "Cultivado en Imbabura, no importado",
-        "texto": "Once años de formación en el vivero de San Antonio de Ibarra. No viajó desde el otro lado del mundo para llegar a tu casa: creció a unos kilómetros.",
+        "texto": "De 6 a 8 años de formación en el vivero de Los Galeanos, Ibarra. No viajó desde el otro lado del mundo para llegar a tu casa: creció a unos kilómetros.",
         "foto": "foto — detalle del tronco"
       },
       {
@@ -238,13 +238,13 @@
       }
     ],
     "cierre": {
-      "titulo": "Once años, y recién empieza",
-      "texto": "Un guayacán bien cuidado acompaña décadas. Los primeros once ya los puso el vivero; los siguientes los pones tú."
+      "titulo": "De 6 a 8 años, y recién empieza",
+      "texto": "Un guayacán bien cuidado acompaña décadas. Los primeros años ya los puso el vivero; los siguientes los pones tú."
     },
     "faq": [
       {
         "p": "¿Qué tamaño tiene exactamente?",
-        "r": "40 cm de alto contando la maceta, con 11 años de formación. Cada árbol es una pieza cultivada a mano, así que puede variar levemente de la foto."
+        "r": "40 cm de alto contando la maceta, con 6 a 8 años de formación. Cada árbol es una pieza cultivada a mano, así que puede variar levemente de la foto."
       },
       {
         "p": "Nunca he cuidado un bonsái, ¿es muy difícil?",
@@ -443,7 +443,7 @@
       },
       {
         "p": "¿Cuánto cuesta el envío?",
-        "r": "Nada aparte: el envío ya está incluido en el precio, a cualquier ciudad del Ecuador continental. A domicilio solo llegamos a Quito, donde llega {{PLAZO_DOMICILIO}} después del despacho; al resto del país el árbol viaja con Urbano Express, tarda {{PLAZO_OFICINA}} y lo retiras en la oficina que elijas de tu ciudad. Despachamos {{DIAS_DESPACHO}} desde San Antonio de Ibarra: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. Pagas con tarjeta (link de pago) o por transferencia bancaria."
+        "r": "Nada aparte: el envío ya está incluido en el precio, a cualquier ciudad del Ecuador continental. A domicilio solo llegamos a Quito, donde llega {{PLAZO_DOMICILIO}} después del despacho; al resto del país el árbol viaja con Urbano Express, tarda {{PLAZO_OFICINA}} y lo retiras en la oficina que elijas de tu ciudad. Despachamos {{DIAS_DESPACHO}} desde Los Galeanos, Ibarra: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. Pagas con tarjeta (link de pago) o por transferencia bancaria."
       },
       {
         "p": "¿Y si llega mal?",
@@ -627,7 +627,7 @@
       },
       {
         "p": "¿Cuánto cuesta el envío?",
-        "r": "Nada aparte: el envío ya está incluido en el precio, a cualquier ciudad del Ecuador continental. A domicilio solo llegamos a Quito, donde llega {{PLAZO_DOMICILIO}} después del despacho; al resto del país el árbol viaja con Urbano Express, tarda {{PLAZO_OFICINA}} y lo retiras en la oficina que elijas de tu ciudad. Despachamos {{DIAS_DESPACHO}} desde San Antonio de Ibarra: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. Pagas con tarjeta (link de pago) o por transferencia bancaria."
+        "r": "Nada aparte: el envío ya está incluido en el precio, a cualquier ciudad del Ecuador continental. A domicilio solo llegamos a Quito, donde llega {{PLAZO_DOMICILIO}} después del despacho; al resto del país el árbol viaja con Urbano Express, tarda {{PLAZO_OFICINA}} y lo retiras en la oficina que elijas de tu ciudad. Despachamos {{DIAS_DESPACHO}} desde Los Galeanos, Ibarra: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. Pagas con tarjeta (link de pago) o por transferencia bancaria."
       },
       {
         "p": "¿Y si llega mal?",
