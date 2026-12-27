@@ -1,5 +1,3 @@
-
-
     /* Scrollbar personalizado */
     ::-webkit-scrollbar {
       width: 12px;
@@ -38,16 +36,17 @@
       overflow-x: hidden;
     }
 
+    /* Un solo eje: todas las secciones arrancan en la misma línea */
     .wrap {
-      max-width: 1160px;
+      max-width: calc(var(--ancho) + var(--margen) * 2);
       margin: 0 auto;
-      padding: 0 28px
+      padding: 0 var(--margen)
     }
 
     h1,
     h2,
     h3 {
-      font-family: var(--display);
+      font-family: var(--body);
       font-weight: 400;
       line-height: 1.06;
       color: var(--pine);
@@ -66,14 +65,6 @@
       gap: 12px;
     }
 
-    .eyebrow::before {
-      content: "";
-      width: 26px;
-      height: 1px;
-      background: var(--accent);
-      opacity: .6
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -83,7 +74,7 @@
       font-size: 15.5px;
       letter-spacing: .01em;
       padding: 16px 30px;
-      border-radius: 2px;
+      border-radius: var(--radio);
       text-decoration: none;
       cursor: pointer;
       transition: transform .35s cubic-bezier(.2, .8, .2, 1), background .3s, color .3s, box-shadow .3s;
@@ -119,244 +110,8 @@
       flex-shrink: 0
     }
 
-    .hero {
-      position: relative;
-      padding: 132px 0 96px
-    }
-
-    .topbar {
-      position: fixed;
-      top: 16px;
-      left: 0;
-      right: 0;
-      margin: 0 auto;
-      width: calc(100% - 40px);
-      max-width: 1160px;
-      z-index: 200;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 24px;
-      background: var(--paper);
-      border-radius: 16px;
-      box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .3);
-      transition: transform .35s ease;
-    }
-
-    .topbar.header-hidden {
-      transform: translateY(-140%);
-    }
-
-    .mainnav {
-      display: flex;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      width: 40px;
-      height: 40px;
-      background: transparent;
-      border: 1px solid rgba(147, 160, 140, .35);
-      border-radius: 8px;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .nav-toggle span {
-      display: block;
-      width: 18px;
-      height: 2px;
-      background: var(--pine);
-      transition: transform .25s ease, opacity .25s ease;
-    }
-
-    .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg)
-    }
-
-    .nav-toggle[aria-expanded="true"] span:nth-child(2) {
-      opacity: 0
-    }
-
-    .nav-toggle[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg)
-    }
-
-    .brand {
-      font-family: var(--display);
-      font-size: 25px;
-      font-weight: 600;
-      color: var(--pine);
-      letter-spacing: .01em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .brand .leaf {
-      width: 19px;
-      height: 19px;
-      color: var(--accent)
-    }
-
-    .topbar .navlink {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--pine);
-      text-decoration: none;
-      letter-spacing: .02em
-    }
-
-    .topbar .navlink:hover {
-      color: var(--accent)
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.08fr .92fr;
-      gap: 48px;
-      align-items: center
-    }
-
-    .hero h1 {
-      font-size: clamp(44px, 6vw, 78px);
-      font-weight: 300;
-      margin: 22px 0 0
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--moss)
-    }
-
-    .hero .lead {
-      font-size: 19px;
-      color: var(--ink);
-      max-width: 33ch;
-      margin: 26px 0 34px;
-      line-height: 1.6
-    }
-
-    .hero .cta-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center
-    }
-
-    .hero .micro {
-      margin-top: 20px;
-      font-size: 13.5px;
-      color: var(--muted-ink);
-      letter-spacing: .02em;
-      display: flex;
-      align-items: center;
-      gap: 9px
-    }
-
-    .hero .micro .dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--moss)
-    }
-
-    .hero-art {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 420px
-    }
-
-    .hero-art .disc {
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 35%, var(--on-dark) 0%, #DAD5C2 62%, #CFC9B4 100%);
-      box-shadow: inset 0 0 60px rgba(30, 47, 39, .06);
-      z-index: 0;
-    }
-
-    .hero-art .ring {
-      position: absolute;
-      width: 392px;
-      height: 392px;
-      border-radius: 50%;
-      border: 1px solid var(--accent-line);
-      z-index: 1
-    }
-
-    .hero-art img {
-      position: relative;
-      width: 300px;
-      height: auto;
-      max-width: 100%;
-      z-index: 2
-    }
-
-    .trust {
-      background: var(--pine);
-      color: var(--paper)
-    }
-
-    .trust .wrap {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 30px;
-      padding: 26px 28px
-    }
-
-    .trust .item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px
-    }
-
-    .trust .item b {
-      font-family: var(--body);
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--on-dark);
-      letter-spacing: .01em
-    }
-
-    .trust .item span {
-      font-size: 13px;
-      color: var(--on-dark-muted)
-    }
-
-    .trust .item {
-      position: relative;
-      padding-left: 20px
-    }
-
-    .trust .item::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 4px;
-      width: 8px;
-      height: 8px;
-      border-left: 1.5px solid var(--accent);
-      border-bottom: 1.5px solid var(--accent);
-      transform: rotate(-45deg)
-    }
-
-    section.blk {
-      padding: 96px 0
-    }
-
-    .kicker-wrap {
-      max-width: 640px
+        section.blk {
+      padding: 38px 0
     }
 
     .sec-title {
@@ -370,577 +125,11 @@
       color: var(--moss)
     }
 
-    .sec-sub {
-      color: var(--muted);
-      font-size: 18px;
-      margin-top: 18px;
-      max-width: 56ch;
-      line-height: 1.6
-    }
-
-    .fear {
-      background: var(--pine);
-      color: var(--paper);
-      position: relative;
-      overflow: hidden
-    }
-
-    .fear .eyebrow {
-      color: var(--sunshine)
-    }
-
-    .fear .eyebrow::before {
-      background: var(--sunshine)
-    }
-
-    .fear h2 {
-      color: var(--on-dark);
-      font-size: clamp(34px, 5vw, 60px);
-      font-weight: 300
-    }
-
-    .fear h2 em {
-      color: var(--sage);
-      font-style: italic
-    }
-
-    .fear .fear-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center
-    }
-
-    .fear p {
-      color: var(--on-dark-soft);
-      font-size: 18px;
-      line-height: 1.72;
-      margin-top: 22px;
-      max-width: 44ch
-    }
-
-    .fear p strong {
-      color: var(--on-dark);
-      font-weight: 600
-    }
-
-    .fear .wire {
-      position: relative;
-      padding: 34px 0 34px 34px;
-      border-left: 1px solid var(--accent-line);
-    }
-
-    .fear .wire .q {
-      font-family: var(--display);
-      font-style: italic;
-      font-size: 27px;
-      color: var(--on-dark);
-      line-height: 1.4;
-      font-weight: 400
-    }
-
-    .fear .wire .q::before {
-      content: "“";
-      color: var(--accent);
-      font-size: 34px;
-      margin-right: 2px
-    }
-
-    .fear .wire .a {
-      margin-top: 20px;
-      font-size: 16.5px;
-      color: var(--on-dark-soft);
-      line-height: 1.7
-    }
-
-    .includes {
-      background: var(--paper-deep)
-    }
-
-    .stack {
-      margin-top: 52px;
-      border-top: 1px solid var(--accent-line)
-    }
-
-    .stack .row {
-      display: grid;
-      grid-template-columns: 44px 1fr auto;
-      gap: 26px;
-      align-items: baseline;
-      padding: 26px 6px;
-      border-bottom: 1px solid rgba(30, 47, 39, .1);
-    }
-
-    .stack .row .n {
-      font-family: var(--display);
-      font-size: 19px;
-      color: var(--accent-ink);
-      font-weight: 500
-    }
-
-    .stack .row h3 {
-      font-size: 24px;
-      font-weight: 500
-    }
-
-    .stack .row .d {
-      color: var(--muted-ink);
-      font-size: 15.5px;
-      margin-top: 4px;
-      line-height: 1.55;
-      max-width: 52ch
-    }
-
-    .stack .row .tag {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--moss);
-      white-space: nowrap;
-      align-self: center
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: 54px;
-      background: var(--accent-line)
-    }
-
-    .step {
-      background: var(--paper);
-      padding: 38px 30px
-    }
-
-    .step .sn {
-      font-family: var(--display);
-      font-size: 15px;
-      letter-spacing: .2em;
-      color: var(--accent-ink);
-      font-weight: 600
-    }
-
-    .step h3 {
-      font-size: 26px;
-      font-weight: 400;
-      margin: 16px 0 12px
-    }
-
-    .step p {
-      color: var(--muted-ink);
-      font-size: 15.5px;
-      line-height: 1.6
-    }
-
-    .step a,
-    .faq-list a {
-      color: var(--accent-ink);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent-line);
-      padding-bottom: 1px;
-      transition: border-color .3s
-    }
-
-    .step a:hover,
-    .faq-list a:hover {
-      border-color: var(--accent)
-    }
-
-    .catalog {
-      background: var(--pine)
-    }
-
-    .catalog .eyebrow {
-      color: var(--sunshine)
-    }
-
-    .catalog .eyebrow::before {
-      background: var(--sunshine)
-    }
-
-    .catalog .sec-title {
-      color: var(--on-dark)
-    }
-
-    /* Sobre el verde oscuro del catálogo la itálica no puede ser verde */
-    .catalog .sec-title em {
-      color: var(--sage)
-    }
-
-    .catalog .sec-sub {
-      color: var(--on-dark-soft)
-    }
-
-    .catalog-stat {
-      margin-top: 18px;
-      font-size: 14px;
-      color: var(--on-dark-soft);
-      letter-spacing: .01em
-    }
-
-    /* Las reglas de envío van antes de los precios: quien las lee entiende
-       por qué le conviene llevar dos en vez de uno. */
-    .envio-regla {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      margin-top: 36px;
-      background: rgba(243, 240, 230, .16);
-      border: 1px solid rgba(243, 240, 230, .16);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .envio-regla > div {
-      background: var(--pine);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .envio-regla b {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--on-dark);
-      letter-spacing: .01em;
-    }
-
-    .envio-regla .free b {
-      color: var(--sunshine);
-    }
-
-    .envio-regla span {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--on-dark-soft);
-    }
-
-    @media (max-width:760px) {
-      .envio-regla {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .filters {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 36px
-    }
-
-    .filter-tab {
-      font-family: var(--body);
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: .03em;
-      color: var(--on-dark-soft);
-      background: transparent;
-      border: 1px solid rgba(147, 160, 140, .34);
-      padding: 10px 22px;
-      border-radius: 100px;
-      cursor: pointer;
-      transition: background .3s, color .3s, border-color .3s;
-    }
-
-    .filter-tab:hover {
-      border-color: var(--accent);
-      color: var(--on-dark)
-    }
-
-    /* La sección del catálogo es verde oscuro, así que el estado activo
-       se marca en claro para que destaque sobre el fondo. */
-    .filter-tab.active {
-      background: var(--paper);
-      border-color: var(--paper);
-      color: var(--pine)
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 40px
-    }
-
-    .bonsai-card {
-      background: var(--paper);
-      border: 1px solid rgba(147, 160, 140, .2);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s;
-    }
-
-    .bonsai-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 22px 48px -22px rgba(0, 0, 0, .55)
-    }
-
-    .skeleton-card {
-      min-height: 420px;
-    }
-
-    .skeleton-card .shot {
-      height: 100%;
-      background: linear-gradient(100deg, var(--paper-deep) 30%, #ECE9DD 50%, var(--paper-deep) 70%);
-      background-size: 300% 100%;
-      animation: skeleton-shimmer 1.4s ease-in-out infinite;
-    }
-
-    @keyframes skeleton-shimmer {
-      0% { background-position: 100% 0 }
-      100% { background-position: -100% 0 }
-    }
-
-    .shot {
-      position: relative;
-      display: block;
-      aspect-ratio: 1/1;
-      overflow: hidden;
-      background: linear-gradient(150deg, #DFE1D4, #CFD3C2)
-    }
-
-    .shot img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 2;
-      display: block;
-      opacity: 0;
-      transition: opacity 0.5s ease-in-out;
-    }
-
-    .shot img.loaded {
-      opacity: 1;
-    }
-
-    .badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 3;
-      font-family: var(--body);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 2px;
-    }
-
-    .badge.ok {
-      background: rgba(36, 105, 58, .94);
-      color: var(--on-dark)
-    }
-
-    /* "Última pieza" es urgencia: el amarillo es el único cálido de la paleta */
-    .badge.last {
-      background: rgba(255, 202, 38, .96);
-      color: var(--pine)
-    }
-
-    .badge.sold {
-      background: rgba(18, 59, 33, .88);
-      color: var(--on-dark-soft)
-    }
-
-    .bonsai-card .info {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1
-    }
-
-    .bonsai-card .card-tags {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .bonsai-card .chip {
-      font-family: var(--body);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--accent-ink)
-    }
-
-    .bonsai-card .offer-tag {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .02em;
-      color: #FFFFFF;
-      background: var(--accent-deep);
-      padding: 4px 10px;
-      border-radius: 100px;
-      width: fit-content;
-    }
-
-    .bonsai-card .ship-tag {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .02em;
-      color: #FFFFFF;
-      background: rgba(85, 112, 92, .94);
-      padding: 4px 10px;
-      border-radius: 100px;
-      width: fit-content;
-    }
-
-    .bonsai-card h3 {
-      font-size: 26px;
-      font-weight: 500;
-      margin: 9px 0 4px;
-      color: var(--pine)
-    }
-
-    .bonsai-card h3 a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .bonsai-card h3 a:hover {
-      color: var(--accent-ink);
-    }
-
-    .bonsai-card .meta {
-      font-size: 13.5px;
-      color: var(--muted-ink);
-      letter-spacing: .01em
-    }
-
-    .bonsai-card .desc {
-      font-size: 14.5px;
-      color: var(--ink);
-      opacity: .85;
-      line-height: 1.55;
-      margin: 12px 0 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .bonsai-card .price {
-      font-family: var(--display);
-      font-size: 27px;
-      color: var(--pine);
-      margin: 14px 0 14px;
-      line-height: 1
-    }
-
-    .bonsai-card .price small {
-      font-family: var(--body);
-      font-size: 12.5px;
-      color: var(--muted-ink);
-      letter-spacing: .02em
-    }
-
-    .bonsai-card .price-original {
-      font-family: var(--body);
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--muted-ink);
-      text-decoration: line-through;
-      margin-right: 6px;
-    }
-
-    .bonsai-card .buy {
-      margin-top: auto
-    }
-
-    .bonsai-card .buy .btn {
-      width: 100%;
-      justify-content: center;
-      padding: 15px 22px;
-      font-size: 15px
-    }
-
-    .bonsai-card .buy .btn-primary {
-      background: var(--accent-deep);
-      color: #FFFFFF;
-      box-shadow: none;
-    }
-
-    .bonsai-card .buy .btn-primary:hover {
-      background: var(--pine-soft);
-    }
-
-    .bonsai-card.reserved {
-      opacity: .82
-    }
-
-    .catalog-note {
-      margin-top: 38px;
-      text-align: center;
-      color: var(--on-dark-muted);
-      font-size: 15px
-    }
-
-    .catalog-note a {
-      color: var(--sunshine);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent-line);
-      padding-bottom: 2px;
-      transition: color .3s
-    }
-
-    .catalog-note a:hover {
-      color: var(--on-dark)
-    }
-
-    .more-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 40px
-    }
-
-    .btn-more {
-      font-family: var(--body);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: .02em;
-      color: var(--on-dark);
-      background: transparent;
-      border: 1px solid rgba(147, 160, 140, .4);
-      padding: 15px 34px;
-      border-radius: 2px;
-      cursor: pointer;
-      /* También se usa en enlaces ("Ver todos los artículos") */
-      text-decoration: none;
-      transition: border-color .3s, color .3s, transform .35s;
-    }
-
-    .btn-more:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px)
-    }
-
-    .proof-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 52px
-    }
-
     .card {
       background: var(--paper-deep);
       padding: 30px 28px;
-      border-top: 2px solid var(--accent)
+      border-radius: var(--radio);
+      overflow: hidden
     }
 
     .card .stars {
@@ -950,7 +139,7 @@
     }
 
     .card .quote {
-      font-family: var(--display);
+      font-family: var(--body);
       font-size: 20px;
       font-style: italic;
       color: var(--pine);
@@ -965,12 +154,8 @@
       letter-spacing: .02em
     }
 
-    /* Reseñas de la home: cada tarjeta lleva sus fotos arriba y el texto
-       debajo. Sin JavaScript se ven todas en una rejilla de tres. Con él,
-       app.js decide:
-         - escritorio (3 a la vista) y tableta (2): si hay más de las que caben,
-           carrusel infinito que avanza una tarjeta cada 3 segundos;
-         - móvil: las tres primeras y un botón "Ver más reseñas". */
+    /* Las reseñas en rejilla (fichas y anuncios; la home las acomoda en
+       portada.css) */
     .resenas {
       --visibles: 3;
       --hueco: 22px;
@@ -981,232 +166,8 @@
       margin-top: 52px
     }
 
-    /* Modo carrusel: la rejilla pasa a ser la ventana y una pista se desliza
-       dentro. Las tarjetas no se estiran: cada una mide lo que su contenido. */
-    .resenas.es-carrusel {
-      display: block;
-      overflow: hidden;
-    }
-
-    .resenas-pista {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--hueco);
-      transition: transform .9s cubic-bezier(.45, 0, .2, 1);
-    }
-
-    /* Aire arriba y abajo para que la tarjeta del centro pueda crecer sin
-       que la recorte la ventana del carrusel */
-    .resenas.es-carrusel:has(.con-centro) {
-      padding: 26px 0 52px;
-      margin-top: 26px
-    }
-
-    .resenas.es-carrusel:has(.con-centro)+.resenas-controles {
-      margin-top: 0
-    }
-
-    /* Escritorio: la del centro sobresale y las de los lados quedan en penumbra.
-       Mismo tiempo que el deslizamiento, para que el relevo se vea como uno solo. */
-    .resenas-pista.con-centro>.resena {
-      opacity: .45;
-      transform: scale(.93);
-      filter: saturate(.6);
-      transition: opacity .9s ease, transform .9s cubic-bezier(.45, 0, .2, 1), filter .9s ease, box-shadow .9s ease;
-    }
-
-    .resenas-pista.con-centro>.resena.es-centro {
-      opacity: 1;
-      transform: scale(1.04);
-      filter: none;
-      box-shadow: 0 18px 40px -18px rgba(25, 83, 43, .35)
-    }
-
-    /* Las de los lados se pueden pulsar para traerlas al centro (app.js).
-       Mano y no lupa: su foto no se amplía hasta que esté en el centro. */
-    .resenas-pista.con-centro>.resena:not(.es-centro),
-    .resenas-pista.con-centro>.resena:not(.es-centro) img {
-      cursor: pointer
-    }
-
-    /* El carrusel está quieto mientras el ratón está encima, así que acortar
-       la transición aquí solo afecta a esta respuesta */
-    .resenas-pista.con-centro>.resena:not(.es-centro):hover {
-      opacity: .7;
-      transition-duration: .25s
-    }
-
-    /* El salto invisible del final al principio no debe animar nada: ni la
-       pista ni el paso de tarjeta destacada de la copia a la original */
-    .resenas-pista.sin-transicion,
-    .resenas-pista.sin-transicion>.resena {
-      transition: none
-    }
-
-    .resenas-pista>.resena {
-      flex: 0 0 calc((100% - (var(--visibles) - 1) * var(--hueco)) / var(--visibles));
-      min-width: 0;
-    }
-
-    .resenas-controles {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 28px
-    }
-
-    .resenas-controles button {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--sage);
-      background: transparent;
-      color: var(--pine);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-
-    .resenas-controles button:hover,
-    .resenas-controles button:focus-visible {
-      background: var(--pine);
-      border-color: var(--pine);
-      color: var(--paper)
-    }
-
-    .resenas-controles svg {
-      width: 18px;
-      height: 18px
-    }
-
-    /* Móvil: a partir de la cuarta, escondidas hasta pulsar "Ver más" */
-    .resena.resena-oculta {
-      display: none
-    }
-
-    /* El botón de "ver más" nació para el catálogo, que va sobre fondo oscuro */
-    .btn-more.claro {
-      color: var(--pine);
-      border-color: var(--sage)
-    }
-
-    /* La foto va a sangre hasta los bordes de la tarjeta, bajo el filete */
-    /* Cuadrada y no vertical: con ocho reseñas la sección ya se hacía eterna.
-       La foto entera se ve al ampliarla. */
-    .resena-fotos {
-      margin: -30px -28px 24px;
-      aspect-ratio: 1/1;
-      overflow: hidden;
-      background: linear-gradient(150deg, #DFE1D4, #CFD3C2);
-    }
-
-    /* Si no cargó ninguna foto, app.js le pone hidden y la tarjeta queda
-       solo con el texto */
-    .resena-fotos[hidden] {
-      display: none
-    }
-
-    .resena-fotos img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Reseña con varias fotos: app.js mete las <img> en una pista con
-       scroll-snap y le añade flechas y puntos. */
-    .resena-fotos.carrusel {
-      position: relative;
-    }
-
-    .carrusel-pista {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-    }
-
-    .carrusel-pista::-webkit-scrollbar {
-      display: none
-    }
-
-    .carrusel-pista img {
-      flex: 0 0 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-    }
-
-    .carrusel-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(15, 26, 20, .55);
-      color: var(--paper);
-      border: 0;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background .15s ease;
-    }
-
-    .carrusel-nav:hover,
-    .carrusel-nav:focus-visible {
-      background: var(--pine)
-    }
-
-    .carrusel-nav.prev {
-      left: 10px
-    }
-
-    .carrusel-nav.next {
-      right: 10px
-    }
-
-    .carrusel-nav svg {
-      width: 18px;
-      height: 18px
-    }
-
-    .carrusel-puntos {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      padding: 6px 9px;
-      border-radius: 999px;
-      background: rgba(15, 26, 20, .45);
-    }
-
-    .carrusel-puntos button {
-      width: 7px;
-      height: 7px;
-      border-radius: 4px;
-      border: 0;
-      padding: 0;
-      background: rgba(255, 255, 255, .55);
-      cursor: pointer;
-      transition: width .2s ease, background .2s ease;
-    }
-
-    .carrusel-puntos button.activo {
-      width: 18px;
-      background: #fff
-    }
-
     .faq {
-      background: var(--paper-deep)
+      background: var(--paper)
     }
 
     .faq-list {
@@ -1226,10 +187,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 20px;
-      font-family: var(--display);
+      font-family: var(--body);
       font-size: 23px;
       color: var(--pine);
-      font-weight: 500;
+      font-weight: 700;
     }
 
     summary::-webkit-details-marker {
@@ -1282,129 +243,6 @@
       max-width: 64ch
     }
 
-    .final {
-      background: var(--pine);
-      text-align: center;
-      position: relative;
-      overflow: hidden
-    }
-
-    .final .wrap {
-      position: relative;
-      z-index: 2
-    }
-
-    .final .eyebrow {
-      color: var(--sunshine);
-      justify-content: center
-    }
-
-    .final .eyebrow::before {
-      background: var(--sunshine)
-    }
-
-    .final h2 {
-      color: var(--on-dark);
-      font-size: clamp(36px, 5.5vw, 64px);
-      font-weight: 300;
-      margin: 20px auto 0;
-      max-width: 16ch
-    }
-
-    .final h2 em {
-      font-style: italic;
-      color: var(--sage)
-    }
-
-    .final p {
-      color: var(--on-dark-soft);
-      font-size: 18px;
-      margin: 24px auto 38px;
-      max-width: 48ch
-    }
-
-    .final .btn-primary {
-      background: var(--accent-deep);
-      color: #FFFFFF;
-      box-shadow: none;
-      font-size: 16.5px;
-      padding: 19px 40px
-    }
-
-    .final .btn-primary:hover {
-      background: var(--pine-soft);
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .5)
-    }
-
-    .final .micro {
-      margin-top: 20px;
-      color: var(--on-dark-muted);
-      font-size: 13.5px;
-      letter-spacing: .02em
-    }
-
-    .final .glow {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(169, 108, 59, .16), transparent 68%);
-      top: -160px;
-      left: 50%;
-      transform: translateX(-50%)
-    }
-
-    footer {
-      background: var(--pine-deep);
-      color: var(--on-dark-muted);
-      padding: 52px 0 40px
-    }
-
-    footer .wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap
-    }
-
-    footer .brand {
-      color: var(--on-dark);
-      font-size: 22px
-    }
-
-    footer .brand .leaf {
-      color: var(--accent)
-    }
-
-    footer a {
-      color: var(--on-dark-muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500
-    }
-
-    footer a:hover {
-      color: var(--accent)
-    }
-
-    footer .fnav {
-      display: flex;
-      gap: 26px;
-      align-items: center;
-      flex-wrap: wrap
-    }
-
-    footer .loc {
-      font-size: 13.5px;
-      color: var(--sage);
-      width: 100%;
-      padding-top: 24px;
-      margin-top: 12px;
-      border-top: 1px solid rgba(147, 160, 140, .14)
-    }
-
     .float {
       position: fixed;
       bottom: 24px;
@@ -1435,63 +273,7 @@
       height: 20px
     }
 
-    .rv {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1)
-    }
-
-    .rv.in {
-      opacity: 1;
-      transform: none
-    }
-
     @media(max-width:900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 20px
-      }
-
-      .hero-art {
-        min-height: 320px;
-        order: -1
-      }
-
-      .hero-art img {
-        width: 230px
-      }
-
-      .hero-art .disc {
-        width: 270px;
-        height: 270px
-      }
-
-      .hero-art .ring {
-        width: 312px;
-        height: 312px
-      }
-
-      .trust .wrap {
-        grid-template-columns: 1fr 1fr;
-        gap: 22px
-      }
-
-      .fear .fear-inner {
-        grid-template-columns: 1fr;
-        gap: 32px
-      }
-
-      .steps {
-        grid-template-columns: 1fr
-      }
-
-      .catalog-grid {
-        grid-template-columns: 1fr 1fr
-      }
-
-      .proof-grid {
-        grid-template-columns: 1fr
-      }
 
       .resenas {
         --visibles: 2
@@ -1513,87 +295,8 @@
         padding: 26px 24px
       }
 
-      .resenas .resena-fotos {
-        margin: -26px -24px 22px
-      }
-
-      .wrap {
-        padding: 0 20px
-      }
-
       section.blk {
-        padding: 70px 0
-      }
-
-      .topbar {
-        width: calc(100% - 24px);
-        padding: 12px 16px;
-      }
-
-      .hero {
-        padding-top: 96px;
-      }
-
-      .nav-toggle {
-        display: flex
-      }
-
-      .mainnav {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 20;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 2px;
-        background: var(--paper);
-        border: 1px solid rgba(147, 160, 140, .25);
-        border-radius: 12px;
-        padding: 8px;
-        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .35);
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        pointer-events: none;
-        transition: max-height .3s ease, opacity .25s ease;
-      }
-
-      .mainnav.open {
-        max-height: 320px;
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .mainnav .navlink {
-        padding: 12px 10px;
-      }
-
-      .hero .cta-row {
-        flex-direction: column;
-        align-items: stretch
-      }
-
-      .hero .btn {
-        justify-content: center
-      }
-
-      .trust .wrap {
-        grid-template-columns: 1fr
-      }
-
-      .stack .row {
-        grid-template-columns: 30px 1fr;
-        gap: 16px
-      }
-
-      .stack .row .tag {
-        grid-column: 2;
-        justify-self: start
-      }
-
-      .catalog-grid {
-        grid-template-columns: 1fr
+        padding: 26px 0
       }
 
       .float span {
@@ -1607,22 +310,9 @@
     }
 
     @media(prefers-reduced-motion:reduce) {
+      html,
       * {
         scroll-behavior: auto
-      }
-
-      .skeleton-card .shot {
-        animation: none
-      }
-
-      .mainnav, .nav-toggle span, .topbar {
-        transition: none
-      }
-
-      .rv {
-        opacity: 1;
-        transform: none;
-        transition: none
       }
 
       .dg-lightbox.open,
@@ -1633,7 +323,6 @@
       }
 
       .btn:hover,
-      .bonsai-card:hover,
       .float:hover {
         transform: none
       }
@@ -1749,27 +438,20 @@
       }
     }
 
-    /* Solo las fotos que NO son enlace se pueden ampliar */
-    .shot:not(a) img,
-    .resena-fotos img {
-      cursor: zoom-in
-    }
-
     /* --- Aviso de cookies (lo inyecta pixel.js) ---------------------------
-       Escritorio: tarjeta abajo a la izquierda, lejos del botón flotante de
-       WhatsApp, que vive abajo a la derecha. Móvil: franja delgada pegada al
-       borde de abajo, y el botón de WhatsApp sube encima mientras esté. */
+       Escritorio: tarjeta abajo a la derecha, para no tapar los enlaces del pie.
+       Móvil: franja delgada pegada al borde de abajo. El botón de WhatsApp, que
+       vive abajo a la derecha, sube encima mientras esté. */
     .dg-cookies {
       position: fixed;
       bottom: 24px;
-      left: 24px;
+      right: 24px;
       z-index: 70;
       max-width: 420px;
       background: var(--pine);
       color: var(--on-dark);
-      border-radius: 14px;
+      border-radius: var(--radio);
       padding: 20px 22px;
-      box-shadow: 0 18px 40px rgba(18, 59, 33, .28);
       animation: dg-cookies-entra .32s ease-out both;
     }
 
@@ -1804,7 +486,7 @@
       font-size: 14px;
       font-weight: 600;
       padding: 10px 20px;
-      border-radius: 100px;
+      border-radius: var(--radio);
       border: 1px solid transparent;
       cursor: pointer;
       transition: opacity .2s, background .2s;
@@ -1821,12 +503,23 @@
     }
 
     .dg-cookies-si {
-      background: var(--sunshine);
+      background: var(--paper);
       color: var(--ink);
     }
 
     .dg-cookies-corto {
       display: none
+    }
+
+    /* El botón de WhatsApp del blog, encima de la tarjeta */
+    @media (min-width: 621px) {
+      .float {
+        bottom: calc(24px + var(--alto-cookies, 0px) + var(--alto-cookies-hueco, 0px) + var(--cookies-sube, 0px));
+      }
+
+      :root:has(.dg-cookies) {
+        --alto-cookies-hueco: 24px;
+      }
     }
 
     @media (max-width: 620px) {
@@ -1838,9 +531,8 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        border-radius: 16px 16px 0 0;
+        border-radius: var(--radio) var(--radio) 0 0;
         padding: 12px 14px 12px 18px;
-        box-shadow: 0 -10px 30px rgba(18, 59, 33, .22);
       }
 
       .dg-cookies p {
@@ -1882,8 +574,7 @@
     }
 
 /* ==========================================================================
-   Tarjetas de artículo del blog. Las usan el índice /blog y la sección
-   "Del blog" de la home (la rellena scripts/generar_blog.py).
+   Tarjetas de artículo del blog. Las usan el índice /blog y cada artículo.
    ========================================================================== */
 
 /* --- Tarjeta de artículo ----------------------------------------------- */
@@ -1893,7 +584,7 @@
   flex-direction: column;
   background: var(--paper-deep);
   border: 1px solid var(--accent-line);
-  border-radius: 18px;
+  border-radius: var(--radio);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -1982,377 +673,227 @@
   text-transform: lowercase;
 }
 
-/* En la home: hasta tres por fila, alineadas a la izquierda como el título
-   de la sección. auto-fill y no auto-fit: con un solo artículo la tarjeta
-   mide un tercio, igual que cuando haya tres, en vez de estirarse entera. */
-.blog-home .post-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 28px;
-  margin-top: 44px;
+/* "Envío incluido": la misma etiqueta en la portada, las tarjetas, las fichas
+   y las páginas de los anuncios */
+.etiqueta-envio {
+  display: inline-block;
+  width: fit-content;
+  color: var(--verde);
+  font: 700 14px/1.4 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
 }
 
-.blog-home .post-card h3 {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.5rem;
-  line-height: 1.22;
-  margin: 0;
-  color: var(--ink);
-}
-
-/* ==========================================================================
-   Set Consultorio — tres bonsáis en un solo pedido
-   ========================================================================== */
-
-.set-blk {
-  background: var(--paper-deep);
-}
-
-.set-oferta {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 0;
-  margin-top: 40px;
-  background: #FFFFFF;
-  border: 1px solid var(--accent-line);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.set-detalle {
-  padding: 34px 36px;
-}
-
-.set-detalle h3 {
-  font-family: var(--display);
-  font-size: 27px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--ink);
-  margin: 0 0 18px;
-}
-
-.set-detalle ul {
-  margin: 0;
-  padding-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.set-detalle li {
-  font-size: 15px;
-  line-height: 1.6;
+/* Lo que se ve en la foto y no va con el árbol: pegado a ella */
+.pie-foto {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.3;
   color: var(--muted-ink);
+  text-align: center;
 }
 
-.set-detalle b {
-  color: var(--ink);
-  font-weight: 700;
+/* --- Acordeón: el mismo en todo el sitio ------------------------------------
+   <details> del navegador: se abre sin JavaScript. El título dice lo
+   importante, para entender sin abrirlo. */
+.dg-acordeon {
+  border-bottom: 1px solid var(--accent-line);
+  scroll-margin-top: calc(var(--cabecera) + 8px);
+  text-align: left;
 }
 
-.set-precio {
-  background: var(--pine);
-  padding: 34px 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 8px;
+.dg-acordeon > summary {
+  min-height: 48px;
+  padding: 12px 2px;
+  gap: 14px;
+  font-size: 19px;
+  line-height: 1.25;
 }
 
-.set-num {
-  font-family: var(--display);
-  font-size: 60px;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--sunshine);
-}
-
-.set-sub {
-  font-size: 14px;
-  color: var(--on-dark-soft);
-  margin-bottom: 12px;
-}
-
-.set-precio .btn {
-  width: 100%;
-  justify-content: center;
-}
-
-.set-nota {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--on-dark-muted);
-}
-
-@media (max-width:760px) {
-  .set-oferta {
-    grid-template-columns: 1fr;
-  }
-
-  .set-detalle {
-    padding: 26px 24px;
-  }
-
-  .set-precio {
-    padding: 26px 24px;
-  }
-
-  .set-num {
-    font-size: 46px;
-  }
-}
-
-/* ==========================================================================
-   Acceso al test «Encuentra tu bonsái ideal» (home, antes del catálogo)
-   Una tarjeta oscura sobre el fondo claro, con el botón en el amarillo que la
-   paleta reserva para lo que tiene que saltar a la vista, y tres fotos reales
-   en abanico: se entiende sin leer que el test recomienda tres.
-   ========================================================================== */
-
-.test-cta {
-  padding-bottom: 72px;
-}
-
-.test-cta-caja {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
-  gap: 48px;
-  background: var(--pine-deep);
-  color: var(--on-dark);
-  border-radius: 24px;
-  padding: 56px 56px 56px 60px;
-  overflow: hidden;
-  position: relative;
-}
-
-.test-cta-caja::before {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  right: -140px;
-  top: -160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(169, 199, 154, .18), transparent 68%);
-  pointer-events: none;
-}
-
-.test-cta .eyebrow {
-  color: var(--sunshine);
-}
-
-.test-cta .eyebrow::before {
-  background: var(--sunshine);
-}
-
-.test-cta h2 {
-  color: var(--on-dark);
-  font-size: clamp(32px, 4.2vw, 50px);
-  font-weight: 300;
-  line-height: 1.08;
-  margin: 18px 0 18px;
-  max-width: 15ch;
-}
-
-.test-cta h2 em {
-  font-style: italic;
-  color: var(--sage);
-}
-
-.test-cta-texto > p {
-  color: var(--on-dark-soft);
-  font-size: 17px;
-  line-height: 1.65;
-  max-width: 46ch;
-  margin: 0 0 22px;
-}
-
-.test-cta-puntos {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 32px;
-  display: grid;
-  gap: 10px;
-  font-size: 15px;
-  color: var(--on-dark-soft);
-}
-
-.test-cta-puntos li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.test-cta-puntos li::before {
-  content: "";
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: rgba(255, 202, 38, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFCA26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 11px no-repeat;
-}
-
-.test-cta-btn {
-  background: var(--sunshine);
-  color: var(--ink);
-  font-size: 16.5px;
-  padding: 18px 34px;
-  border-radius: 999px;
-  box-shadow: 0 14px 30px -14px rgba(255, 202, 38, .6);
-}
-
-.test-cta-btn:hover {
-  background: #FFD84F;
-  transform: translateY(-2px);
-  box-shadow: 0 18px 36px -14px rgba(255, 202, 38, .75);
-}
-
-.test-cta-btn svg {
-  transition: transform .3s;
-}
-
-.test-cta-btn:hover svg {
-  transform: translateX(4px);
-}
-
-/* Las tres fotos, en abanico */
-.test-cta-fotos {
-  position: relative;
-  height: 340px;
-}
-
-.test-cta-foto {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 52%;
+.dg-acordeon > summary h2,
+.dg-acordeon > summary h3 {
   margin: 0;
-  aspect-ratio: 1;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 5px solid var(--paper);
-  box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .55);
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  font: inherit;
+  color: inherit;
 }
 
-.test-cta-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+/* Se abre y se cierra con su altura, donde el navegador sabe hacerlo; en los
+   demás, de golpe como siempre */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--d-barra) var(--curva),
+        content-visibility var(--d-barra) allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
 }
 
-.test-cta-foto span {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--sunshine);
-  color: var(--ink);
+/* La flecha */
+.dg-acordeon > summary .plus {
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.dg-acordeon > summary .plus::before,
+.dg-acordeon > summary .plus::after {
+  content: none;
+}
+
+.dg-acordeon[open] > summary .plus {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.dg-acordeon > summary:focus-visible {
+  outline: 3px solid var(--pine);
+  outline-offset: 2px;
+}
+
+.dg-cont {
+  padding: 0 2px 18px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.dg-cont p,
+.dg-acordeon .dg-cont p {
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.dg-cont > :first-child {
+  margin-top: 0;
+}
+
+.dg-cont ul,
+.dg-cont ol {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.dg-cont li {
+  margin-bottom: 6px;
+}
+
+/* Las reseñas: la nota de Google y el texto completo, plegado */
+.resenas-google {
+  margin-top: 10px;
+  font-size: 15px;
   font-weight: 700;
+}
+
+.resenas-google a {
+  color: var(--pine);
+}
+
+/* Los saltos de línea del original se respetan */
+.resena .quote {
+  white-space: pre-line;
+}
+
+/* La reseña completa usa el acordeón del sitio */
+.resena-completa {
+  margin-bottom: 8px;
+}
+
+.resena-completa > summary {
   font-size: 14px;
-  font-family: var(--body);
 }
 
-.test-cta-foto:nth-child(1) {
-  transform: translate(-100%, -46%) rotate(-9deg);
+/* --- Botones: una sola forma ------------------------------------------------
+   Sol solo para avanzar la compra; lo demás va con borde fino o subrayado. */
+.btn.btn-primary,
+.dg-btn.dg-btn-principal {
+  justify-content: center;
+  min-height: 52px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--sol);
+  color: var(--noche);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: none;
 }
 
-.test-cta-foto:nth-child(2) {
-  transform: translate(-50%, -54%);
-  z-index: 2;
+.btn.btn-primary:hover,
+.dg-btn.dg-btn-principal:hover {
+  background: var(--sol);
+  color: var(--noche);
+  border-color: var(--noche);
+  box-shadow: none;
 }
 
-.test-cta-foto:nth-child(3) {
-  transform: translate(0%, -46%) rotate(9deg);
-}
-
-/* La del medio tapa la esquina izquierda de la tercera: su número va a la derecha */
-.test-cta-foto:nth-child(3) span {
-  left: auto;
-  right: 10px;
-}
-
-.test-cta-caja:hover .test-cta-foto:nth-child(1) {
-  transform: translate(-106%, -46%) rotate(-12deg);
-}
-
-.test-cta-caja:hover .test-cta-foto:nth-child(3) {
-  transform: translate(6%, -46%) rotate(12deg);
-}
-
-/* Si hay dos avisos al pie del catálogo, el segundo va pegado al primero */
-.catalog-note + .catalog-note {
-  margin-top: 12px;
-}
-
-@media (max-width: 900px) {
-  .test-cta-caja {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 44px 32px 40px;
-  }
-
-  .test-cta-fotos {
-    order: -1;
-    height: 230px;
-  }
-
-  .test-cta-foto {
-    width: 38%;
-    max-width: 200px;
-  }
+.btn.btn-ghost,
+.btn.btn-sec {
+  border: 1px solid var(--noche);
+  border-radius: 10px;
+  color: var(--noche);
 }
 
 @media (max-width: 560px) {
-  .test-cta {
-    padding-bottom: 56px;
-  }
-
-  .test-cta-caja {
-    padding: 32px 22px 30px;
-    border-radius: 20px;
-  }
-
-  .test-cta-fotos {
-    height: 170px;
-  }
-
-  .test-cta-foto {
-    width: 42%;
-    border-width: 4px;
-  }
-
-  .test-cta-foto span {
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
-    top: 7px;
-    left: 7px;
-  }
-
-  .test-cta-foto:nth-child(3) span {
-    left: auto;
-    right: 7px;
-  }
-
-  .test-cta-btn {
+  .btn.btn-primary {
     width: 100%;
-    justify-content: center;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .test-cta-foto,
-  .test-cta-btn svg {
-    transition: none;
-  }
+/* Enlaces en verde */
+.dg-cont a:not(.btn),
+.faq a:not(.btn),
+.resenas-google a,
+figcaption a,
+.ficha-duda a {
+  color: var(--verde);
+}
+
+/* --- Las letras de Instagram ------------------------------------------------
+   Big Shoulders en mayúsculas para H1, H2 y los precios grandes; Archivo en
+   todo lo demás. Con :root delante para ganar a los pesos de cada sección. */
+:root:root h1,
+:root:root h2 {
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+}
+
+:root:root h1 em,
+:root:root h2 em {
+  font-style: normal;
+  color: inherit;
+}
+
+/* Lo que es pregunta o título de acordeón va en Archivo */
+:root:root summary h2,
+:root:root .dg-pedido h2 {
+  font-family: var(--body);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+h3 {
+  font-weight: 700;
+}
+
+.an-precio strong {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: .01em;
 }

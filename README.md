@@ -84,8 +84,10 @@ Cloudflare reconstruye solo en cuanto llega el push.
 | `public/data/catalog.json` | Los bonsáis: nombre, precio, foto, categoría, si está publicado |
 | `datos/productos.json` | El texto largo de las fichas que tienen página propia |
 | `datos/blog.json` | Los artículos, con el cuerpo en Markdown |
+| `datos/resenas.json` | Las reseñas reales y la nota de Google (con la fecha en que se revisó) |
 | `datos/envios.json` | Transportista, ciudades y oficinas |
 | `public/data/paginas.json` | Generado. Mapa id → URL que usa la home para enlazar las tarjetas |
+| `public/data/tienda.json` | Generado. Lo que se puede pedir, con su precio, y las oficinas: lo lee el pedido |
 | `public/data/test-bonsai.json` | El test «Encuentra tu bonsái ideal»: preguntas, pesos y perfil de cada bonsái |
 
 Y los tres generadores:
@@ -93,7 +95,7 @@ Y los tres generadores:
 | Script | Qué hace |
 | --- | --- |
 | `scripts/generar_blog.py` | `blog.json` → `blog.html` (/blog) y un `blog/<slug>.html` por artículo |
-| `scripts/generar_productos.py` | `productos.json` + `catalog.json` → las fichas en `bonsais/`, el sitemap, las redirecciones y el sellado de assets |
+| `scripts/generar_productos.py` | `productos.json` + `catalog.json` → las fichas en `bonsais/`, `tienda.json`, el sitemap, las redirecciones y el sellado de assets |
 | `scripts/generar_guia.py` | La guía de cuidado cifrada |
 | `scripts/generar_qr.py` | Los QR de la guía de cuidado |
 | `scripts/mensajes.py` | Los mensajes de voz de las tarjetas de regalo (lo usa el panel) |
@@ -130,8 +132,8 @@ tiene ningún dato de envío escrito a mano: todo sale de ahí.
 
 ```
 entrega    a domicilio en Quito; al resto, retiro en oficina de Urbano Express
-ciudades   las 28 en las que Urbano tiene oficina
-oficinas   74 mostradores con dirección, horario y coordenadas
+ciudades   las 28 a las que se envía
+oficinas   una oficina propia de Urbano por ciudad, con dirección, horario y coordenadas
 ```
 
 **Quito es el único sitio con entrega a domicilio.** Desde Ibarra el paquete
@@ -140,16 +142,20 @@ reparto a domicilio añade varios días, y un bonsái encajonado no aguanta esa
 espera: por eso va a oficina, donde el cliente elige el punto que le queda cerca
 y lo recoge cuando quiere. En Quito caben las dos cosas.
 
-La pasarela **pregunta primero la ciudad**. Quien compra sabe dónde vive; lo que
+La regla de despacho se escribe una sola vez, en `entrega.reglaDespacho` (la home y
+los términos la copian a mano y una prueba lo vigila). No hay hora de corte.
+
+El pedido **pregunta primero la ciudad**. Quien compra sabe dónde vive; lo que
 no tiene por qué saber es si en su ciudad hay entrega a domicilio. Con la ciudad
 puesta, cada quien ve solo lo que existe para él: en Quito, las dos opciones; en
 el resto, el retiro directamente, sin presentarlo como una elección que no es
-tal. La dirección y el horario del punto elegido salen en pantalla, y viajan
-también en el mensaje de WhatsApp del pedido.
+tal. La oficina no se elige: la dirección y el horario salen en pantalla, y la
+dirección viaja en el mensaje de WhatsApp del pedido. Donde Urbano no tiene
+oficina propia, se confirma por WhatsApp.
 
 Para añadir una ciudad con entrega a domicilio, métela en `entrega.domicilio`
-dentro de `datos/envios.json`: la pasarela, la home, las fichas y los términos se
-adaptan solos.
+dentro de `datos/envios.json`: el pedido y las fichas se adaptan solos. La home y los
+términos se escriben a mano: repásalos.
 
 ### Cuando Urbano abre o cierra una oficina
 
@@ -165,19 +171,10 @@ Revisa siempre lo que sale antes de publicar. Es la dirección a la que va a ir
 un cliente a recoger un árbol, y si Urbano la tiene mal en su web, la tendrás
 mal tú también.
 
-**`tipo` es una deducción, no un dato oficial.** Urbano mezcla en el mismo mapa
-sus oficinas y los negocios que operan como punto autorizado —una papelería, una
-heladería, un local de informática— sin marcar cuál es cuál. El script lo deduce
-de cómo está escrita la dirección: acierta en la mayoría y falla en los
-ambiguos, como una oficina dentro de un centro comercial. Solo se usa para
-ordenar la lista (las propias y la matriz arriba) y **no se le enseña al
-cliente**, porque una etiqueta equivocada es peor que ninguna. Lo que sí se le
-enseña es el horario, que es la diferencia que de verdad le afecta. Confírmalo
-con tu contacto de Urbano cuando puedas.
-
-Hay dos entradas en Quito cuya "dirección" es solo `AGENTE AUTORIZADO ...`. Si
-alguien las elige para retirar, no sabrá a dónde ir: pídele a Urbano la
-dirección real o quítalas.
+Solo entra el mapa 1 (el de la página de agencias) y solo oficinas de Urbano:
+quedan fuera los agentes autorizados, los locales ajenos, las bodegas y los
+centros logísticos. Va **una por ciudad**: la matriz donde existe. Si una ciudad
+sin matriz aparece con dos oficinas propias, el script se detiene sin escribir.
 
 ### Cambiar a dónde envías
 
@@ -189,15 +186,31 @@ o por Instagram desde otra ciudad también puede comprar. Después:
 python scripts/generar_productos.py
 ```
 
+## El pedido
+
+Una sola ventana para la home, las fichas y el test. La web no cobra: arma el
+mensaje de WhatsApp para que la persona pague en el chat.
+
+| Archivo | Qué hace |
+| --- | --- |
+| `public/assets/js/pedido-motor.js` | Las reglas sin pantalla: carrito, totales, el Set, el mensaje |
+| `public/assets/js/pedido.js` | La pantalla. Botones `data-agregar="id"` y `data-pedir="id"` |
+| `public/assets/css/pedido.css` | El diseño |
+| `plantillas/parciales/pedido.html` | La ventana |
+
+En el teléfono solo se guardan ids y cantidades (`localStorage`, `dg_pedido`).
+
+Un conjunto como el Set de 3 es un producto más de `catalog.json` con
+`"piezas": [...]`. Si una pieza se apaga, el Set desaparece; si se vende, no se
+puede pedir. Su `"pagina"` se enlaza solo cuando el archivo existe en `public/`.
+
 ## Escribir un artículo
 
 En la pestaña Blog del panel, "+ Artículo nuevo". Nace como borrador, así que
 puedes dejarlo a medias sin que se publique.
 
-Al publicarlo aparece en `/blog` y también en la sección "Del blog" de la home,
-que enseña los tres más recientes. Esa sección la escribe `generar_blog.py`
-entre las marcas `BLOG-HOME` de `public/index.html`; si no hay ningún artículo
-publicado, la oculta.
+Al publicarlo aparece en `/blog`. La home ya no tiene sección del blog: se llega
+por el menú y el pie.
 
 El cuerpo es Markdown, con lo justo:
 
@@ -292,6 +305,9 @@ están en [docs/fotos-productos.md](docs/fotos-productos.md).
 python -m pytest -q
 ```
 
+Las reglas del pedido se prueban con Node (`tests/js/`). Sin Node, esa prueba se
+salta en tu máquina; en GitHub falla.
+
 `tests/` prueba los generadores (el Markdown del blog, los precios, el sellado,
 el cambio de dominio) y revisa `public/` tal como está: que no queden marcas
 `{{...}}` sin rellenar, que cada `?v=` sea la huella del archivo actual, y que
@@ -317,9 +333,18 @@ un valor que pone el generador, y sale escapado solo (un `<` en un texto no romp
 la página). Si la plantilla pide un valor que el generador no le pasa, la
 publicación se para con un error que dice cuál falta.
 
-- `producto.html` — la ficha. El JS de la galería y de la pasarela vive en
-  `public/assets/js/ficha.js`; lo propio de cada ficha (la pieza, los plazos,
-  las oficinas) va en la página, en `<script type="application/json" id="ficha-datos">`.
+- `producto.html` — la ficha: las fotos a la vista (en el teléfono se pasan con
+  el dedo) y la compra al lado. El contador y el teclado van en
+  `public/assets/js/ficha.js`. La primera foto es el recorte en su rincón
+  blanco (pared, mesa y sombras, en `public/assets/css/rincon.css`, que
+  comparten fichas, Set, Regalo y test); el generador mide cada recorte para
+  apoyarlo. También escribe `public/data/rincones.json` (id → foto y medidas
+  del recorte, solo productos publicados), que `public/assets/js/test.js` lee
+  para las fotos del test (opciones y resultado); no se edita a mano. Un
+  producto sin recorte no aparece ahí y sale con su foto normal.
+- `parciales/pedido.html` — la ventana del pedido. Las fichas la traen con
+  `{% include %}`; en `index.html` y `encuentra-tu-bonsai.html` la pegan los
+  generadores entre las marcas `pedido:inicio` y `pedido:fin`.
 - `post.html` y `blog.html` — el blog. Comparten cabecera y pie, en
   `plantillas/parciales/`: se cambian una vez para las dos.
 - `parciales/pie.html` — el pie de la home, el blog y las legales. En
@@ -331,7 +356,7 @@ publicación se para con un error que dice cuál falta.
   `{{ASI}}`.
 
 En los textos de `datos/productos.json` siguen valiendo `{{DIAS_DESPACHO}}`,
-`{{HORA_CORTE}}`, `{{PLAZO_DOMICILIO}}` y `{{PLAZO_OFICINA}}`: se rellenan con
+`{{REGLA_DESPACHO}}`, `{{PLAZO_DOMICILIO}}` y `{{PLAZO_OFICINA}}`: se rellenan con
 lo que diga `datos/envios.json`.
 
 ## Sobre el panel

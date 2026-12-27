@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1E2F27">
+  <meta name="theme-color" content="#F6EEDC">
   <title>Bonsái de interior: lo que nadie te dice | DecoGarden</title>
   <link rel="icon" href="/Media/Decogarden 3.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/Icons/apple-touch-icon.png">
@@ -25,7 +25,7 @@
   <meta property="og:description" content="Ningún bonsái es 100% de interior. Te explico cuánta luz necesita, el test de la mano para saber si tu sitio sirve y cómo tenerlo adentro sin que se enferme.">
   <meta property="og:image" content="https://decogarden.pages.dev/Images/og/blog-bonsai-de-interior.jpg">
   <meta property="article:published_time" content="2026-09-29">
-  <meta property="article:modified_time" content="2026-10-01">
+  <meta property="article:modified_time" content="2026-12-24">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:title" content="Bonsái de interior: lo que nadie te dice | DecoGarden">
@@ -35,17 +35,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
       rel="stylesheet">
   </noscript>
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=024e730f">
-  <link rel="stylesheet" href="/assets/css/style.css?v=c9a7a9be">
-  <link rel="stylesheet" href="/assets/css/blog.css?v=f9f88450">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=7835d066">
+  <link rel="stylesheet" href="/assets/css/style.css?v=aa4bc20a">
+  <link rel="stylesheet" href="/assets/css/marco.css?v=bca7e9c5">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=26f02d30">
+  <link rel="stylesheet" href="/assets/css/pedido.css?v=656116e6">
+
+  <!-- Meta Pixel: solo se carga con las cookies aceptadas -->
+  <script src="/assets/js/pixel.js?v=852f2631"></script>
+  <script src="/assets/js/origen.js?v=162506d1"></script>
 
   <script type="application/ld+json">
 {
@@ -54,7 +60,7 @@
   "headline": "Bonsái de interior: lo que nadie te dice antes de ponerlo en tu sala",
   "description": "Ningún bonsái es 100% de interior. Te explico cuánta luz necesita, el test de la mano para saber si tu sitio sirve y cómo tenerlo adentro sin que se enferme.",
   "datePublished": "2026-09-29",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-24",
   "author": {
     "@type": "Organization",
     "name": "DecoGarden",
@@ -77,25 +83,31 @@
 
 <body>
 
-  <header>
+  <header class="cab">
     <div class="wrap">
-      <div class="topbar">
-        <a class="brand" href="/" aria-label="Ir al inicio">
-          <img src="/Media/Decogarden 2.svg" style="width: 9rem;" width="144" height="24" alt="DecoGarden logo">
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
-          aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="mainnav" id="mainNav">
-          <a class="navlink" href="/#catalogo">Catálogo</a>
-          <a class="navlink" href="/blog">Blog</a>
-          <a class="navlink" href="/#faq">Preguntas</a>
-          <a class="navlink" href="/#catalogo" style="color:var(--accent)">Ver bonsáis →</a>
-        </nav>
-      </div>
+      <a class="cab-logo" href="/" aria-label="Ir al inicio">
+        <img src="/Media/Decogarden 2.svg" width="144" height="24" alt="DecoGarden logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="mainNav">
+        <span></span><span></span>
+      </button>
+      <nav class="mainnav" id="mainNav" aria-label="Principal">
+        <a class="navlink" href="/#catalogo">Catálogo</a>
+        <a class="navlink" href="/#incluye">Qué incluye</a>
+        <a class="navlink" href="/#faq">Preguntas</a>
+        <a class="navlink" href="/blog">Blog</a>
+      </nav>
+      <button type="button" class="dg-carrito" data-abrir-pedido aria-label="Ver mi pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M5 8h14l-1.2 12.5H6.2Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+        </svg>
+        <span class="dg-carrito-texto">Mi pedido</span>
+        <span class="dg-carrito-num" hidden></span>
+      </button>
     </div>
   </header>
+  <script src="/assets/js/menu.js?v=bae9caf1" defer></script>
 
   <main>
     <article class="post">
@@ -139,7 +151,7 @@
         <li><strong>Sácalo al sol dos veces por semana.</strong> Unas horas de sol de mañana en el patio, el balcón o la terraza. Esto es lo que evita que se debilite y que le entren hongos.</li>
       </ol>
 
-      <blockquote class="post-cita">Si no tienes una ventana buena, una lámpara LED de cultivo encendida de 10 a 12 horas al día es una solución real, no un parche.</blockquote>
+      <blockquote class="post-cita">Si no tienes una ventana con sol directo ni un espacio afuera, es mejor no tener un bonsái ahí.</blockquote>
 
       <h2>El test de la mano: sabe en 10 segundos si tu sitio sirve</h2>
 
@@ -147,7 +159,7 @@
 
       <ul class="post-lista">
         <li><strong>Sombra nítida, con bordes definidos:</strong> hay luz directa. Excelente sitio.</li>
-        <li><strong>Sombra difusa, apenas se adivina el contorno:</strong> luz media. El árbol sobrevive, pero no prospera. Necesita sus salidas al sol sin falta.</li>
+        <li><strong>Sombra difusa, apenas se adivina el contorno:</strong> no le llega sol directo. Ese sitio no alcanza. Busca una ventana con más sol o llévalo afuera.</li>
         <li><strong>Casi no hay sombra:</strong> ese lugar no sirve, por más lindo que se vea el árbol ahí.</li>
       </ul>
 
@@ -195,7 +207,7 @@
 
       <h3>¿La luz del foco de mi casa le sirve?</h3>
 
-      <p>No. Un foco común no da la intensidad que necesita un árbol. La única luz artificial que funciona es una lámpara LED de cultivo, encendida muchas horas al día.</p>
+      <p>No. Un foco común no da la intensidad que necesita un árbol. Tu bonsái necesita sol directo.</p>
 
       <h3>¿Cuántas veces por semana lo saco al sol?</h3>
 
@@ -207,7 +219,7 @@
 
       <h2>Te ayudamos a elegir según tu espacio</h2>
 
-      <p>Cuando nos escribes, lo primero que te preguntamos es dónde va a estar el árbol. No es por protocolo: es porque de eso depende qué especie te conviene. Cada pieza sale con su ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante los primeros 30 días.</p>
+      <p>Cuando nos escribes, lo primero que te preguntamos es dónde va a estar el árbol. No es por protocolo: es porque de eso depende qué especie te conviene. Cada pieza sale con su ficha de cuidado, garantía de llegada sana y ayuda por WhatsApp durante los primeros 30 días.</p>
 
       <p>Como guía rápida: si tienes balcón, patio o terraza con sol, el <a href="/bonsais/junipero-shakan">Juniperus Shakan</a> y el <a href="/bonsais/junipero-cascada-mini">Junípero Cascada Mini</a> están en su elemento. Si lo tuyo es una ventana con sol directo varias horas al día, mira la <a href="/bonsais/gardenia">Gardenia</a>: pide mucha luz y sus salidas al sol de la mañana, y a cambio florece y llena el espacio de aroma. Y si tu sitio no pasó el test de la mano, cuéntanos antes de comprar: ningún bonsái vive bien ahí, y preferimos decírtelo a venderte un árbol que se va a apagar.</p>
 
@@ -216,8 +228,8 @@
 
         <aside class="post-cierre">
           <h2>Los árboles de los que escribo están a la venta</h2>
-          <p>Todo lo que cuento aquí sale de cuidar estos bonsáis en el vivero de Los Galeanos, Ibarra. Si quieres uno,
-            va con su ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.</p>
+          <p>Todo lo que cuento aquí sale de cuidar estos bonsáis en el vivero de Los Galeanos, Ibarra. Cada uno
+            incluye maceta, abono, ficha de cuidados, garantía de llegada sana y ayuda por WhatsApp.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="/#catalogo">Ver bonsáis disponibles</a>
             <a class="btn btn-ghost"
@@ -244,25 +256,23 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="pie">
     <div class="wrap">
-      <div class="brand">
-        <img src="/Media/Decogarden 2.svg" style="width: 9rem;" alt="DecoGarden logo">
-      </div>
-      <div class="fnav">
+      <svg class="pie-marca" viewBox="7 -162 941 164" role="img" aria-label="DecoGarden">
+        <text textLength="956" lengthAdjust="spacingAndGlyphs">DECOGARDEN</text>
+      </svg>
+      <nav class="pie-enlaces" aria-label="Más enlaces">
+        <a href="https://wa.me/593963136655" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.instagram.com/decogarden_ibarra" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.facebook.com/decogarden.ec" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.tiktok.com/@decogarden_ibarra" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://wa.me/593963136655" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://whatsapp.com/channel/0029Vb8QEhIAYlUGzhu3G60J" target="_blank" rel="noopener">Canal</a>
         <a href="/blog">Blog</a>
-        <a href="/#catalogo">Catálogo</a>
         <a href="/privacidad">Privacidad</a>
         <a href="/terminos">Términos</a>
         <a href="#" data-abrir-cookies>Cookies</a>
-      </div>
-      <div class="loc">Vivero de bonsáis y plantas · Los Galeanos, Ibarra, Imbabura — Ecuador · Envío incluido a todo el país
-      </div>
+      </nav>
+      <p class="pie-loc">Vivero de bonsáis en Los Galeanos, Ibarra, Ecuador</p>
     </div>
   </footer>
 
@@ -275,7 +285,197 @@
     <span>Escríbeme</span>
   </a>
 
-  <script src="/assets/js/app.js?v=ae059574" defer></script>
+  <script src="/assets/js/app.js?v=e09796e2" defer></script>
+  <!-- La ventana del pedido, la misma en todas las páginas. La pinta
+       assets/js/pedido.js con lo que dice data/tienda.json. -->
+  <div class="dg-pedido" id="dgPedido" hidden>
+    <div class="dg-fondo" data-cerrar-pedido></div>
+    <div class="dg-panel" role="dialog" aria-modal="true" aria-labelledby="dgTitulo" tabindex="-1">
+      <div class="dg-cab">
+        <div>
+          <p class="dg-paso" id="dgPasoNum"><span>1. Tu pedido</span> · <span>2. Entrega y pago</span></p>
+          <h2 id="dgTitulo" tabindex="-1">Tu pedido</h2>
+          <button type="button" class="dg-enlace dg-volver" id="dgVolver" hidden>Volver a mi pedido</button>
+        </div>
+        <button type="button" class="dg-cerrar" data-cerrar-pedido aria-label="Cerrar el pedido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+
+      <form class="dg-form" id="dgForm" novalidate>
+        <div class="dg-cuerpo" id="dgCuerpo">
+          <p class="dg-cargando" id="dgCargando">Cargando tu pedido…</p>
+
+          <div class="dg-fallo" id="dgFallo" hidden>
+            <p>No pudimos cargar los precios. Revisa tu internet y vuelve a intentar.</p>
+            <button type="button" class="dg-btn dg-btn-principal" id="dgReintentar">Intentar otra vez</button>
+            <a href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20no%20me%20carga%20el%20pedido%20en%20la%20web.%20%C2%BFMe%20ayudan%3F"
+              target="_blank" rel="noopener">Si sigue fallando, escríbeme por WhatsApp</a>
+          </div>
+
+          <div data-paso="1" hidden>
+            <p class="dg-estado" id="dgEstado" role="status" hidden></p>
+            <div class="dg-sugerencia" id="dgSugerencia" hidden>
+              <p id="dgSugerenciaTexto"></p>
+              <button type="button" class="dg-btn dg-btn-sec" id="dgSugerenciaBoton">Cambiar al Set de 3</button>
+            </div>
+
+            <ul class="dg-lineas" id="dgLineas" aria-label="Bonsáis de tu pedido" tabindex="-1"></ul>
+            <p class="dg-error" id="dgError-carrito" role="alert" hidden></p>
+            <div class="dg-deshacer" id="dgDeshacer" role="status" hidden>
+              <span id="dgDeshacerTexto"></span>
+              <button type="button" class="dg-enlace" id="dgDeshacerBoton">Deshacer</button>
+            </div>
+            <div class="dg-vacio" id="dgVacio" hidden>
+              <h3>Tu pedido está vacío</h3>
+              <p>Agrega un bonsái y aquí verás el total, con el envío ya incluido.</p>
+              <a class="dg-btn dg-btn-principal" href="/#catalogo" data-ir>Ver bonsáis</a>
+              <a class="dg-btn dg-btn-sec" id="dgVerSet" href="/" data-ir hidden>Ver el Set de 3</a>
+            </div>
+            <div id="dgExtras">
+              <fieldset class="dg-grupo">
+                <legend>¿Para quién es?</legend>
+                <div class="dg-dos">
+                  <label class="dg-opcion"><input type="radio" name="para" value="mi" checked><span>Para mí</span></label>
+                  <label class="dg-opcion"><input type="radio" name="para" value="regalo"
+                      aria-describedby="dgAyudaRegalo"><span>Para regalo</span></label>
+                </div>
+                <p class="dg-ayuda" id="dgAyudaRegalo">Si es regalo, lleva una tarjeta con tu dedicatoria.</p>
+              </fieldset>
+              <details class="dg-sumar" id="dgSumar">
+                <summary>Sumar otro bonsái</summary>
+                <ul class="dg-lineas" id="dgSumables"></ul>
+              </details>
+              <button type="button" class="dg-enlace" data-vaciar>Vaciar mi pedido</button>
+            </div>
+          </div>
+
+          <div data-paso="2" hidden>
+            <div class="dg-campo" data-campo="ciudad">
+              <label for="dgCiudad">Ciudad de entrega</label>
+              <select id="dgCiudad" name="ciudad" autocomplete="address-level2"
+                aria-describedby="dgAyudaCiudad dgError-ciudad dgNotaEntrega"></select>
+              <p class="dg-ayuda" id="dgAyudaCiudad" hidden>Si es regalo, la ciudad de quien lo recibe.</p>
+              <p class="dg-error" id="dgError-ciudad" hidden></p>
+              <p class="dg-ayuda">¿No ves tu ciudad?
+                <a href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20no%20veo%20mi%20ciudad%20en%20la%20lista."
+                  target="_blank" rel="noopener">Escríbenos y vemos qué oficina queda más cerca.</a></p>
+            </div>
+
+            <fieldset class="dg-grupo" data-campo="entrega" id="dgModo" hidden aria-describedby="dgError-entrega">
+              <legend>¿Cómo lo quieres recibir?</legend>
+              <label class="dg-opcion"><input type="radio" name="entrega" value="domicilio">
+                <span><span id="dgModoCasa">A domicilio en Quito</span><em id="dgModoDomicilio"></em></span></label>
+              <label class="dg-opcion"><input type="radio" name="entrega" value="oficina">
+                <span><span id="dgModoRetiro">Retiro en la oficina de Urbano Express</span><em>Al mismo precio.</em></span></label>
+              <p class="dg-error" id="dgError-entrega" hidden></p>
+            </fieldset>
+
+            <p class="dg-nota" id="dgNotaEntrega" aria-live="polite"></p>
+
+            <div class="dg-campo" data-campo="direccion" id="dgCampoDireccion" hidden>
+              <label for="dgDireccion" id="dgDireccionEtiqueta">Dirección en Quito</label>
+              <input type="text" id="dgDireccion" name="direccion" maxlength="160" autocomplete="street-address"
+                aria-describedby="dgAyudaDireccion dgError-direccion">
+              <p class="dg-ayuda" id="dgAyudaDireccion">Calle principal, número, calle secundaria y una referencia.</p>
+              <p class="dg-error" id="dgError-direccion" hidden></p>
+            </div>
+
+            <div class="dg-campo" id="dgCampoOficina" aria-live="polite" hidden>
+              <p class="dg-unica" id="dgOficinaUnica">Se retira aquí:</p>
+              <p class="dg-oficina" id="dgDatosOficina"></p>
+              <p class="dg-unica" id="dgSinOficina" hidden></p>
+              <p class="dg-ayuda">Para retirar, lleva una copia de tu cédula.</p>
+            </div>
+
+            <div class="dg-campo" data-campo="nombre">
+              <label for="dgNombre">¿Quién lo recibe?</label>
+              <input type="text" id="dgNombre" name="nombre" maxlength="80" autocomplete="name"
+                aria-describedby="dgAyudaNombre dgError-nombre">
+              <p class="dg-ayuda" id="dgAyudaNombre">Nombre y apellido.</p>
+              <p class="dg-error" id="dgError-nombre" hidden></p>
+            </div>
+
+            <div id="dgRegalo" hidden>
+              <div class="dg-campo" data-campo="dedicatoria">
+                <label for="dgDedicatoria">Dedicatoria (opcional)</label>
+                <textarea id="dgDedicatoria" name="dedicatoria" rows="2"
+                  aria-describedby="dgAyudaDedicatoria dgError-dedicatoria"></textarea>
+                <p class="dg-ayuda" id="dgAyudaDedicatoria">Corta, para que entre bien en la tarjeta.</p>
+                <p class="dg-error" id="dgError-dedicatoria" hidden></p>
+              </div>
+              <div class="dg-campo" data-campo="fecha">
+                <label for="dgFecha">¿Para qué fecha lo necesitas? (opcional)</label>
+                <input type="date" id="dgFecha" name="fecha" aria-describedby="dgAyudaFecha dgError-fecha">
+                <p class="dg-ayuda" id="dgAyudaFecha">Te decimos por WhatsApp si alcanza, antes de que pagues.</p>
+                <p class="dg-error" id="dgError-fecha" hidden></p>
+              </div>
+            </div>
+
+            <fieldset class="dg-grupo" data-campo="pago" aria-describedby="dgError-pago">
+              <legend>¿Cómo quieres pagar?</legend>
+              <label class="dg-opcion"><input type="radio" name="pago" value="transferencia">
+                <span>Transferencia bancaria<em>Pichincha, Guayaquil o Internacional.</em></span></label>
+              <label class="dg-opcion"><input type="radio" name="pago" value="tarjeta">
+                <span>Tarjeta<em>Te mandamos un link de pago por WhatsApp.</em></span></label>
+              <p class="dg-error" id="dgError-pago" hidden></p>
+            </fieldset>
+
+            <div class="dg-despues">
+              <h3>Qué pasa después</h3>
+              <ol>
+                <li>Se abre WhatsApp con tu pedido escrito. Presionas Enviar.</li>
+                <li>Te mandamos los datos para pagar.</li>
+                <li id="dgReglaDespacho"></li>
+                <li>Te mandamos la foto de tu bonsái y el número de guía.</li>
+              </ol>
+              <p>Aquí no se cobra nada.</p>
+            </div>
+          </div>
+
+          <div data-paso="3" hidden>
+            <p class="dg-falta">En WhatsApp, presiona Enviar. Cuando lo recibamos, te mandamos los datos para pagar.</p>
+            <p class="dg-ayuda">¿No se abrió? Escríbenos al <b id="dgTelefono"></b> y pega tu pedido.</p>
+            <a class="dg-btn dg-btn-principal" id="dgOtraVez" href="#" target="_blank" rel="noopener"
+              data-sin-contacto>Abrir WhatsApp otra vez</a>
+            <button type="button" class="dg-btn dg-btn-sec" id="dgCopiar">Copiar mi pedido</button>
+            <p class="dg-ayuda" id="dgCopiado" role="status"></p>
+            <textarea class="dg-copia" id="dgCopia" rows="9" readonly hidden aria-label="Tu pedido escrito"></textarea>
+            <button type="button" class="dg-enlace" data-vaciar>Ya lo envié, vaciar mi pedido</button>
+          </div>
+        </div>
+
+        <div class="dg-pie" id="dgPie" hidden>
+          <p class="dg-total"><span>Total</span><b id="dgTotal" aria-live="polite"></b></p>
+          <p class="dg-total-nota">Envío incluido a Ecuador continental</p>
+          <p class="dg-sin-pago" id="dgSinPago" hidden>Aquí no pagas. Te mandamos los datos por WhatsApp.</p>
+          <div class="dg-acciones">
+            <button type="submit" class="dg-btn dg-btn-principal" id="dgSeguir">Continuar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- El aviso de "lo agregaste": no se va solo -->
+  <div class="dg-aviso" id="dgAviso" hidden>
+    <img id="dgAvisoImagen" src="data:," alt="">
+    <div class="dg-aviso-texto">
+      <p id="dgAvisoTitulo">Agregado a tu pedido</p>
+      <strong id="dgAvisoNombre"></strong>
+      <span id="dgAvisoPrecio"></span>
+    </div>
+    <div class="dg-aviso-acciones">
+      <button type="button" class="dg-btn dg-btn-principal" data-abrir-pedido>Ver mi pedido</button>
+      <button type="button" class="dg-btn dg-btn-sec" id="dgSeguirViendo">Seguir viendo</button>
+    </div>
+  </div>
+  <p class="dg-sr" id="dgAnuncio" aria-live="polite"></p>
+
+  <script src="/assets/js/pedido-motor.js?v=62937c9e" defer></script>
+  <script src="/assets/js/pedido.js?v=0bc1576e" defer></script>
 </body>
 
 </html>

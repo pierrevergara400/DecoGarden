@@ -10,7 +10,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1E2F27">
+  <meta name="theme-color" content="#F6EEDC">
   <title>{{ titulo }} — DecoGarden</title>
   <link rel="icon" href="Media/Decogarden 3.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="Icons/apple-touch-icon.png">
@@ -38,19 +38,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap">
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
       rel="stylesheet">
   </noscript>
 
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/marco.css">
+  <link rel="stylesheet" href="assets/css/tarjetas.css">
+  <link rel="stylesheet" href="assets/css/rincon.css">
   <link rel="stylesheet" href="assets/css/producto.css">
+  <link rel="stylesheet" href="assets/css/pedido.css">
 
   <script type="application/ld+json">
   {
@@ -64,7 +68,6 @@
       "@type": "Offer",
       "priceCurrency": "USD",
       "price": "{{ precio_num }}",
-      "availability": "https://schema.org/InStock",
       "url": "{{ sitio }}{{ ruta }}",
       "shippingDetails": {
         "@type": "OfferShippingDetails",
@@ -92,473 +95,138 @@
 
 <body>
 
-  <header>
-    <div class="wrap">
-      <div class="topbar">
-        <a class="brand" href="/" aria-label="Ir al inicio">
-          <img src="Media/Decogarden 2.svg" style="width: 9rem;" width="144" height="24" alt="DecoGarden logo">
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
-          aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="mainnav" id="mainNav">
-          <a class="navlink" href="/#catalogo">Catálogo</a>
-          <a class="navlink" href="/blog">Blog</a>
-          <a class="navlink" href="/#incluye">Qué incluye</a>
-          <a class="navlink" href="/#faq">Preguntas</a>
-          <a class="navlink" href="#comprar" style="color:var(--accent)">WhatsApp →</a>
-        </nav>
-      </div>
-    </div>
-  </header>
-
-  <div class="marquee-bar" aria-hidden="true">
-    <div class="track">
-      <span>{{ envio_tag }}</span><span>·</span><span>A domicilio en {{ domicilio_txt }} o a tu oficina de {{ transportista }}</span><span>·</span><span>Despachos {{ dias_despacho }}</span><span>·</span><span>Garantía de llegada sana</span><span>·</span><span>30 días de acompañamiento por WhatsApp</span><span>·</span><span>Guía de cuidado incluida</span><span>·</span>
-      <span>{{ envio_tag }}</span><span>·</span><span>A domicilio en {{ domicilio_txt }} o a tu oficina de {{ transportista }}</span><span>·</span><span>Despachos {{ dias_despacho }}</span><span>·</span><span>Garantía de llegada sana</span><span>·</span><span>30 días de acompañamiento por WhatsApp</span><span>·</span><span>Guía de cuidado incluida</span><span>·</span>
-    </div>
-  </div>
+{% include "parciales/cabecera.html" %}
 
   <section class="product-hero">
-    <div class="grid">
-      <div class="pic" id="galeria">
+    <div class="ficha">
+      <div class="ficha-col ficha-fotos">
 {{ galeria }}
       </div>
-      <div class="info">
-        <span class="eyebrow">{{ eyebrow }}</span>
+      <div class="ficha-col ficha-info">
+        <a class="ficha-volver" href="/#catalogo">Catálogo</a>
         <h1>{{ h1 }}</h1>
-        <ul class="benefit-list">
-{{ beneficios }}
-        </ul>
-        <div class="price-row">
+        <p class="ficha-dato">{{ dato }}</p>
+        <div class="ficha-precio">
           <span class="price-now">{{ precio }}</span>
 {{ badge_precio }}
         </div>
-        <p class="envio-nota">{{ envio_nota }}</p>
-        <button type="button" class="btn btn-primary checkout-cta" id="comprar" data-open-checkout>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.48-.01a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28" />
-          </svg>
-          <span class="checkout-cta-text">
-            <strong>Quiero mi bonsái</strong>
-            <em>{{ precio }}</em>
-          </span>
-        </button>
-        <div class="trust-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3Z" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
-          <span>
-            <strong>Compra acompañada por WhatsApp</strong>
-            Confirmamos tu bonsái · Coordinamos el envío · Te acompañamos después de recibirlo
-          </span>
+        <div class="ficha-comprar">
+          {% if disponible and coordinada %}
+          <a class="btn btn-primary" id="comprar" href="{{ enlace_coordinar }}" target="_blank" rel="noopener"
+            data-principal>{{ boton_coordinar }}</a>
+          {% elif disponible %}
+          <button type="button" class="btn btn-primary" id="comprar" data-pedir="{{ pid }}" data-principal>Agregar al pedido</button>
+          {% else %}
+          <p id="comprar"><strong>Este árbol ya no está disponible.</strong></p>
+          {% endif %}
         </div>
-        <div class="rating-row">
-          <span class="stars">★★★★★</span>
-          <span>5.0 · 3 reseñas de clientes reales</span>
-        </div>
-        <dl class="spec-grid">
+        <p class="ficha-resumen">{{ resumen }}</p>
+        <p class="envio-nota">{% if coordinada %}{{ texto_coordinada }}{% else %}{{ plazos }}{% endif %}</p>
+        <dl class="ficha-datos">
 {{ specs }}
         </dl>
-        <div class="highlight-quote">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 22c6-3 9-7 9-13a6 6 0 0 0-9-5 6 6 0 0 0-9 5c0 6 3 10 9 13Z" />
-          </svg>
-          <p>{{ resumen }}</p>
-        </div>
-        <div class="reassure-row">
-          <div>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="3" y="8" width="14" height="11" rx="1.5" /><path d="M8 8V6a3 3 0 0 1 6 0M17 12h4v4h-4" />
-            </svg>
-            <strong>Envío seguro</strong>
-            <span>Embalamos cada árbol a mano para que viaje protegido.</span>
-          </div>
-          <div>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3Z" />
-            </svg>
-            <strong>Garantía de llegada sana</strong>
-            <span>Si tu bonsái llega con daños durante el envío, escríbenos y revisamos tu caso.</span>
-          </div>
-          <div>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
-            </svg>
-            <strong>Después de recibirlo</strong>
-            <span>Te escribimos con recomendaciones para sus primeros días.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <p class="ficha-garantia"><strong>Garantía de llegada sana.</strong> {{ garantia_corta }}</p>
 
-  <div class="trust">
-    <div class="wrap">
-      <div class="item"><b>Garantía de llegada sana</b><span>o lo reponemos</span></div>
-      <div class="item"><b>Acompañamiento 30 días</b><span>te guío por WhatsApp</span></div>
-      <div class="item"><b>Ficha de cuidado</b><span>según tu especie</span></div>
-      <div class="item"><b>Hecho en Imbabura</b><span>cultivado, no importado</span></div>
-    </div>
-  </div>
-
-  <section class="blk">
-    <div class="wrap">
-      <h2 class="sec-title" style="text-align:center">Tu bonsái, <em>de nuestro vivero a tus manos</em></h2>
-      <div class="process-list">
-        <div class="process-step">
-          <div class="process-n">01</div>
-          <div>
-            <h3>Eliges tu bonsái</h3>
-            <p>Ves la foto, el precio y la ficha técnica. Decides si es para ti.</p>
-          </div>
-        </div>
-        <div class="process-step">
-          <div class="process-n">02</div>
-          <div>
-            <h3>Confirmamos por WhatsApp</h3>
-            <p>Nos escribes con tus datos y elegimos juntos el método de pago.</p>
-          </div>
-        </div>
-        <div class="process-step">
-          <div class="process-n">03</div>
-          <div>
-            <h3>Lo preparamos y embalamos</h3>
-            <p>Empacamos el árbol a mano para que viaje sin sufrir.</p>
-          </div>
-        </div>
-        <div class="process-step">
-          <div class="process-n">04</div>
-          <div>
-            <h3>Lo recibes</h3>
-            <p>A domicilio si vives en {{ domicilio_txt }}: llega {{ plazo_domicilio }} después del despacho. En el resto del
-              país lo retiras en la oficina de {{ transportista }} de tu ciudad, y tarda {{ plazo_oficina }}. Despachamos
-              {{ dias_despacho }}: si confirmas antes de las {{ hora_corte }}, sale ese mismo día.</p>
-          </div>
-        </div>
-        <div class="process-step">
-          <div class="process-n">05</div>
-          <div>
-            <h3>Te acompañamos 30 días</h3>
-            <p>Cualquier duda sobre tu árbol, me escribes por WhatsApp.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blk" style="background:var(--paper-deep)">
-    <div class="wrap">
-      <h2 class="sec-title" style="text-align:center">¿Qué <em>incluye?</em></h2>
-      <div class="includes-grid">
-        <div class="includes-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 22c6-3 9-7 9-13a6 6 0 0 0-9-5 6 6 0 0 0-9 5c0 6 3 10 9 13Z" />
-          </svg>
-          <span>{{ nombre_corto }}</span>
-        </div>
-        <div class="includes-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 8h16l-1.5 12a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8Z" /><path d="M8 8V6a4 4 0 0 1 8 0v2" />
-          </svg>
-          <span>Maceta incluida</span>
-        </div>
-        <div class="includes-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M8 3h8l4 4v14H4V7l4-4Z" /><path d="M9 12h6M9 16h6" />
-          </svg>
-          <span>Guía de cuidado</span>
-        </div>
-        <div class="includes-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
-          </svg>
-          <span>Acompañamiento 30 días</span>
-        </div>
-        <div class="includes-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="3" y="8" width="14" height="11" rx="1.5" /><path d="M8 8V6a3 3 0 0 1 6 0M17 12h4v4h-4" />
-          </svg>
-          <span>Embalaje seguro</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blk">
-    <div class="wrap">
-      <h2 class="sec-title" style="text-align:center">Por qué este árbol <em>y no otro</em></h2>
-      <div class="why-grid">
+        <div class="ficha-mas">
+          <details class="dg-acordeon">
+            <summary><h2>Cómo cuidarlo y para quién es</h2><span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
 {{ por_que }}
-      </div>
-    </div>
-  </section>
-
-  <section class="blk" style="background:var(--paper-deep)">
-    <div class="wrap">
 {{ cuidado }}
-    </div>
-  </section>
+            </div>
+          </details>
+          <details class="dg-acordeon">
+            <summary><h2>Qué incluye: maceta, abono, ficha y garantía</h2><span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <ul>
+                <li>{{ nombre_corto }} en su maceta</li>
+                <li>Abono</li>
+                <li>Ficha de cuidados de su especie</li>
+                <li>Garantía de llegada sana</li>
+                <li>Ayuda por WhatsApp durante tus primeros 30 días</li>
+                <li>Envío a Ecuador continental</li>
+              </ul>
+            </div>
+          </details>
+          <details class="dg-acordeon" id="envio">
+            <summary><h2>{% if coordinada %}Cómo se pide: coordinamos la entrega{% else %}Envío, pago y qué pasa después{% endif %}</h2><span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <ol>
+                {% if coordinada %}
+                <li><strong>Nos escribes.</strong> El botón abre WhatsApp con el mensaje ya escrito.</li>
+                <li><strong>Coordinamos la entrega.</strong> {{ texto_coordinada }}</li>
+                <li><strong>Pagas.</strong> Por transferencia o con link de tarjeta.</li>
+                <li><strong>Lo recibes.</strong> Antes te mandamos la foto de tu bonsái.</li>
+                {% else %}
+                <li><strong>Lo agregas a tu pedido.</strong> Nos dices ciudad, entrega y forma de pago.</li>
+                <li><strong>Pagas por WhatsApp.</strong> Envías el pedido ya escrito y te mandamos los datos para la transferencia o el link de tarjeta. La web no cobra.</li>
+                <li><strong>Sale tu pedido.</strong> {{ regla_despacho }}</li>
+                <li><strong>Lo recibes.</strong> Te mandamos la foto y el número de guía. En {{ domicilio_txt }} llega a domicilio, {{ plazo_domicilio }} después del despacho. En otras ciudades lo retiras en la oficina de {{ transportista }} de tu ciudad, en {{ plazo_oficina }}.</li>
+                {% endif %}
+              </ol>
+              <p>El envío ya está incluido en el precio, a Ecuador continental.</p>
+            </div>
+          </details>
+          <details class="dg-acordeon">
+            <summary><h2>Garantía de llegada sana: 48 horas</h2><span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <p>{{ garantia }}</p>
+              <p>Después, durante tus primeros 30 días, si algo te preocupa nos mandas una foto por WhatsApp y te decimos qué hacer.</p>
+            </div>
+          </details>
+          <div id="faq">
+{{ faq }}
+          </div>
+        </div>
 
-  <section class="scarcity-cta">
-    <span class="stock-tag">Más de 30 bonsáis entregados a todo el Ecuador</span>
-    <h2>{{ cierre_titulo }}</h2>
-    <p>{{ cierre_texto }}</p>
-    <button type="button" class="btn btn-primary" data-open-checkout>
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path
-          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.48-.01a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28" />
-      </svg>
-      Comprar ahora — {{ precio }}
-    </button>
-    <div class="micro">{{ envio_tag }} · Domicilio en {{ domicilio_txt }} u oficina de {{ transportista }} · Despachos {{ dias_despacho }}</div>
-  </section>
-
-  <section class="blk">
-    <div class="wrap">
-      <h2 class="sec-title" style="text-align:center;margin-bottom:12px">Quienes ya lo tienen en casa</h2>
-      <div class="proof-grid" style="margin-top:44px">
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <div class="quote">El bonsái llegó muy bien. Muchas gracias, ahí está, llegó muy bien.</div>
-          <div class="who">— Christopher, Ambato</div>
-        </div>
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <div class="quote">Excelente experiencia de compra. El bonsái que adquirí es hermoso, saludable y se nota
-            el cuidado y dedicación en cada detalle.</div>
-          <div class="who">— Jorge Mera, Ibarra</div>
-        </div>
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <div class="quote">Primera vez que tengo un bonsái y no sabía nada. Con la ficha que me dieron fue fácil,
-            ya lleva semanas sano.</div>
-          <div class="who">— Andrés, Cuenca</div>
-        </div>
+        <p class="ficha-duda">
+          <a href="https://wa.me/593963136655?text={{ mensaje_duda }}" target="_blank" rel="noopener">¿Tienes una duda?
+            Escríbeme</a>
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="blk" style="background:var(--paper-deep)">
+  <section class="blk ficha-resenas">
     <div class="wrap">
-      <h2 class="sec-title">Otros árboles <em>del vivero</em></h2>
-      <div class="related-grid">
+      <h2>Quienes ya lo tienen</h2>
+      <div>
+{{ resenas }}
+      </div>
+    </div>
+  </section>
+
+  <section class="blk ficha-otros">
+    <div class="wrap">
+      <h2>Otros árboles del vivero</h2>
+      <div class="otros">
 {{ relacionados }}
       </div>
     </div>
   </section>
 
-  <section class="faq blk" id="faq">
-    <div class="wrap">
-      <div class="kicker-wrap">
-        <span class="eyebrow">Antes de escribirme</span>
-        <h2 class="sec-title">Lo que preguntan de este árbol.</h2>
-      </div>
-      <div class="faq-list">
-{{ faq }}
-      </div>
+{% include "parciales/pie.html" %}
+
+  {% if disponible %}
+  <div class="dg-barra" hidden>
+    <div class="dg-barra-texto">
+      <strong>{{ h1 }}</strong>
+      <span>{{ precio }}</span>
     </div>
-  </section>
-
-  <footer class="rich-footer">
-    <div class="cols">
-      <div class="brand-col">
-        <strong>Deco<span class="leaf" style="color:var(--sunshine)">Garden</span></strong>
-        <p>Vivero de bonsáis en Los Galeanos, Ibarra. Cada árbol incluye ficha de cuidado, garantía de llegada
-          sana y acompañamiento por WhatsApp.</p>
-        <div class="social">
-          <a href="https://www.instagram.com/decogarden_ibarra" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@decogarden_ibarra" target="_blank" rel="noopener">TikTok</a>
-        </div>
-      </div>
-      <div>
-        <h4>Tienda</h4>
-        <div class="links">
-          <a href="/#catalogo">Catálogo</a>
-          <a href="/#incluye">Qué incluye</a>
-          <a href="/blog">Blog</a>
-        </div>
-      </div>
-      <div>
-        <h4>Ayuda</h4>
-        <div class="links">
-          <a href="#faq">Preguntas</a>
-          <a href="https://wa.me/593963136655" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="/privacidad">Privacidad</a>
-          <a href="/terminos">Términos</a>
-          <a href="#" data-abrir-cookies>Cookies</a>
-        </div>
-      </div>
-{{ canal }}    </div>
-    <div class="bottom">
-      <span>© 2026 DecoGarden</span>
-      <span>Los Galeanos, Ibarra, Imbabura — Ecuador · Envíos a todo el país</span>
-    </div>
-  </footer>
-
-  <a class="float" href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20quiero%20info%20de%20sus%20bonsais"
-    target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path
-        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.48-.01a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28" />
-    </svg>
-    <span>Escríbeme</span>
-  </a>
-
-  <!-- Pasarela de pedido. Tres pasos: qué llevas, a dónde va y cómo pagas. El
-       precio de cada bonsái ya incluye el envío, así que el total es la suma
-       de los árboles. -->
-  <div class="checkout-overlay" id="checkoutOverlay" hidden>
-    <div class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" tabindex="-1">
-      <button type="button" class="checkout-close" id="checkoutClose" aria-label="Cerrar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="5" y1="5" x2="19" y2="19" /><line x1="19" y1="5" x2="5" y2="19" />
-        </svg>
-      </button>
-
-      <div class="checkout-head">
-        <p class="checkout-eyebrow">Pedido a DecoGarden</p>
-        <h3 id="checkoutTitle">Tu pedido</h3>
-        <ol class="checkout-stepper" id="checkoutStepper">
-          <li class="is-active"><span>1</span>Pedido</li>
-          <li><span>2</span>Envío</li>
-          <li><span>3</span>Pago</li>
-        </ol>
-      </div>
-
-      <!-- novalidate a propósito: los pasos ocultos llevan campos required y el
-           navegador no puede enfocarlos para avisar. La validación la hacemos
-           paso a paso con reportValidity(). -->
-      <form id="checkoutForm" class="checkout-form" novalidate>
-        <div class="checkout-body" id="checkoutBody">
-          <section class="checkout-step" data-step="1">
-            <ul class="order-list" id="orderList" aria-label="Bonsáis de tu pedido"></ul>
-            <p class="addons-title">Suma otro bonsái</p>
-            <p class="addons-sub" id="addonsSub"></p>
-            <ul class="addon-list" id="addonList"></ul>
-            <p class="addons-empty" id="addonsEmpty" hidden>Ya tienes en el pedido todo lo que hay disponible ahora
-              mismo.</p>
-            <button type="button" class="addons-more" id="addonsMore" hidden></button>
-          </section>
-
-          <section class="checkout-step" data-step="2" hidden>
-            <p class="checkout-step-label">A dónde va</p>
-            <!-- Primero la ciudad y después cómo se entrega, y no al revés.
-                 Quien compra sabe dónde vive; lo que no tiene por qué saber es
-                 si en su ciudad hay entrega a domicilio. Preguntando la ciudad
-                 primero, cada quien ve solo las opciones que existen para él, y
-                 nadie elige un domicilio al que no llegamos. -->
-            <label id="campoCiudad">Tu ciudad
-              <select name="ciudad" id="selCiudad" autocomplete="address-level2" required>
-{{ ciudades_opciones }}
-              </select>
-            </label>
-
-            <!-- Solo aparece donde hay más de una forma de recibirlo. Donde solo
-                 cabe el retiro, una pregunta de una sola respuesta sobra. -->
-            <div id="bloqueModo" hidden>
-              <p class="checkout-sublabel">Cómo prefieres recibirlo</p>
-              <label class="payment-option">
-                <input type="radio" name="entrega" value="domicilio">
-                <span>En mi domicilio
-                  <em>Hasta tu puerta, {{ plazo_domicilio }} después del despacho.</em>
-                </span>
-              </label>
-              <label class="payment-option">
-                <input type="radio" name="entrega" value="oficina">
-                <span>Paso a retirarlo
-                  <em>En la oficina de {{ transportista }} que te quede cerca. Mismo precio.</em>
-                </span>
-              </label>
-            </div>
-
-            <div class="checkout-row">
-              <label>Nombre completo
-                <input type="text" name="nombre" required autocomplete="name">
-              </label>
-              <label>WhatsApp
-                <input type="tel" name="telefono" required autocomplete="tel" inputmode="tel" placeholder="09...">
-              </label>
-            </div>
-            <label id="campoDireccion" hidden>Dirección y referencia
-              <input type="text" name="direccion" autocomplete="street-address">
-            </label>
-            <label id="campoOficina" hidden>Dónde lo retiras
-              <select name="oficina" id="selOficina"></select>
-            </label>
-            <!-- La dirección y el horario del mostrador elegido. Enseñarlos aquí
-                 y no solo en el WhatsApp del final evita la pregunta que más se
-                 repite después de comprar: "¿y dónde lo recojo?". -->
-            <p class="checkout-oficina" id="datosOficina" hidden></p>
-            <p class="checkout-note" id="notaEntrega">Elige tu ciudad y te digo cómo llega.</p>
-          </section>
-
-          <section class="checkout-step" data-step="3" hidden>
-            <p class="checkout-step-label">Cómo prefieres pagar</p>
-            <ul class="checkout-recap" id="checkoutRecap" aria-label="Resumen del pedido"></ul>
-            <label class="payment-option">
-              <input type="radio" name="pago" value="Tarjeta (link de pago)" required>
-              <span>Tarjeta — link de pago
-                <em>Te llega un enlace seguro por WhatsApp. Débito o crédito.</em>
-              </span>
-            </label>
-            <label class="payment-option">
-              <input type="radio" name="pago" value="Transferencia bancaria" required>
-              <span>Transferencia bancaria
-                <em>Cuentas en Pichincha, Guayaquil e Internacional.</em>
-              </span>
-            </label>
-            <label class="checkout-bank" id="checkoutBankField" hidden>Banco al que vas a transferir
-              <select name="banco">
-                <option value="">Selecciona...</option>
-                <option>Banco Pichincha</option>
-                <option>Banco Guayaquil</option>
-                <option>Banco Internacional</option>
-              </select>
-            </label>
-            <p class="checkout-note">Nada se cobra en esta página: al confirmar se abre WhatsApp con tu pedido escrito
-              y ahí cerramos el pago.</p>
-          </section>
-        </div>
-
-        <div class="checkout-foot">
-          <ul class="checkout-desglose">
-            <li><span id="dgSubtotalLabel">Subtotal</span><b id="dgSubtotal">{{ precio }}</b></li>
-            <li><span id="dgEnvioLabel">Envío a todo el Ecuador</span><b id="dgEnvio"><span class="free">Incluido</span></b></li>
-            <li class="total"><span>Total</span><b id="dgTotal">{{ envio_total }}</b></li>
-          </ul>
-          <div class="checkout-actions">
-            <button type="button" class="checkout-back" id="checkoutBack" hidden>← Volver</button>
-            <button type="submit" class="btn btn-primary" id="checkoutPrimary">Continuar</button>
-          </div>
-          <p class="checkout-foot-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3Z" />
-            </svg>
-            Cierras por WhatsApp con una persona real · Garantía de llegada sana
-          </p>
-        </div>
-      </form>
-
-      <!-- Si el navegador bloquea la ventana emergente, mostramos el enlace aquí
-           en vez de dejar al cliente sin saber qué pasó. -->
-      <div class="checkout-fallback" id="checkoutFallback" hidden>
-        <p class="checkout-step-label">Casi listo</p>
-        <p>Tu navegador bloqueó la apertura de WhatsApp. Toca el botón para abrirlo
-          con tu pedido ya escrito:</p>
-        <a class="btn btn-primary" id="checkoutFallbackLink" href="#" target="_blank" rel="noopener">
-          Abrir WhatsApp con mi pedido
-        </a>
-      </div>
-    </div>
+    {% if coordinada %}
+    <a class="dg-btn dg-btn-principal" href="{{ enlace_coordinar }}" target="_blank" rel="noopener">{{ boton_coordinar }}</a>
+    {% else %}
+    <button type="button" class="dg-btn dg-btn-principal" data-pedir="{{ pid }}">Agregar al pedido</button>
+    {% endif %}
   </div>
+  {% endif %}
+
+{% include "parciales/pedido.html" %}
 
   <script src="assets/js/app.js" defer></script>
-  <script type="application/json" id="ficha-datos">{{ ficha_datos }}</script>
   <script src="assets/js/ficha.js"></script>
+  <script src="assets/js/pedido-motor.js" defer></script>
+  <script src="assets/js/pedido.js" defer></script>
 </body>
 
 </html>

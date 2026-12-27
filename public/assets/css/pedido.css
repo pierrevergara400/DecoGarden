@@ -1,0 +1,806 @@
+/* ==========================================================================
+   El pedido: el botón del carrito, el aviso de "agregado", la ventana con sus
+   pasos y la barra fija de las fichas.
+
+   Se vale solo de tokens.css y no de style.css: el test no lo carga.
+   ========================================================================== */
+
+/* --- Botón del carrito ---------------------------------------------------- */
+
+.dg-carrito {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radio);
+  font: 700 14px/1 var(--body);
+  white-space: nowrap;
+  background: transparent;
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.dg-carrito svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dg-carrito-num {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 100px;
+  background: var(--noche);
+  color: var(--crema);
+  font: 700 14px/19px var(--body);
+  text-align: center;
+}
+
+.dg-carrito-num[hidden] {
+  display: none;
+}
+
+/* A 320 px no cabe entero: queda el ícono, con el mismo nombre para el
+   lector de pantalla (aria-label) */
+@media (max-width: 359px) {
+  .dg-carrito-texto {
+    display: none;
+  }
+}
+
+/* --- Base de la ventana y el aviso ---------------------------------------- */
+
+.dg-pedido,
+.dg-pedido *,
+.dg-aviso,
+.dg-aviso *,
+.dg-barra,
+.dg-barra * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.dg-pedido [hidden],
+.dg-pedido[hidden],
+.dg-aviso[hidden],
+.dg-barra[hidden] {
+  display: none !important;
+}
+
+.dg-sr {
+  /* fixed: suelto al final de la página, con absolute asomaba 1 px bajo el pie */
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: 700 15px/1.25 var(--body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dg-pedido .dg-btn,
+.dg-aviso .dg-btn,
+.dg-barra .dg-btn {
+  padding: 10px 18px;
+}
+
+.dg-btn-principal {
+  min-height: 52px;
+  background: var(--sol);
+  color: var(--noche);
+}
+
+.dg-btn-sec {
+  background: transparent;
+  color: var(--noche);
+  border-color: var(--noche);
+}
+
+.dg-enlace {
+  min-height: 48px;
+  border: 0;
+  background: none;
+  color: var(--pine);
+  font: 700 14.5px var(--body);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- La ventana ----------------------------------------------------------- */
+
+.dg-pedido {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font: 400 16px/1.5 var(--body);
+  color: var(--ink);
+  text-align: left;
+}
+
+.dg-fondo {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 26, 20, .62);
+}
+
+.dg-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  /* En el teléfono mide lo que mida el pedido, pegada abajo */
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow: hidden;
+  background: var(--papel);
+  border-radius: 18px 18px 0 0;
+  animation: dg-entra .24s ease-out both;
+}
+
+@media (min-width: 600px) {
+  .dg-pedido {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .dg-panel {
+    max-height: 100%;
+    border-radius: 18px;
+  }
+}
+
+@keyframes dg-entra {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* En el teléfono la ventana sube desde abajo y baja al cerrarse. "saliendo" lo
+   pone pedido.js: ya está cerrada (hidden), solo se sigue pintando al irse */
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+  .dg-panel {
+    animation: dg-hoja-sube var(--d-hoja) var(--curva) both;
+  }
+
+  .dg-fondo {
+    animation: dg-fondo-entra var(--d-hoja) var(--curva) both;
+  }
+
+  .dg-pedido.saliendo[hidden] {
+    display: flex !important;
+    pointer-events: none;
+  }
+
+  .saliendo .dg-panel {
+    animation: dg-hoja-baja var(--d-hoja) var(--curva) both;
+  }
+
+  .saliendo .dg-fondo {
+    animation: dg-fondo-sale var(--d-hoja) var(--curva) both;
+  }
+}
+
+@keyframes dg-hoja-sube {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes dg-hoja-baja {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes dg-fondo-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dg-fondo-sale {
+  to {
+    opacity: 0;
+  }
+}
+
+.dg-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dg-pedido .dg-cab {
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--accent-line);
+}
+
+.dg-pedido .dg-paso {
+  font-size: 12.5px;
+  color: var(--muted-ink);
+}
+
+.dg-paso [aria-current] {
+  font-weight: 700;
+  color: var(--pine);
+}
+
+.dg-pedido h2 {
+  font: 600 20px/1.2 var(--body);
+  color: var(--pine);
+  outline: 0;
+}
+
+.dg-cerrar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper-deep);
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.dg-cerrar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dg-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.dg-pedido .dg-cuerpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 20px;
+}
+
+.dg-pedido [data-paso="3"],
+.dg-pedido .dg-fallo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dg-fallo a {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+/* --- Las líneas del pedido ------------------------------------------------ */
+
+.dg-lineas {
+  list-style: none;
+}
+
+.dg-pedido .dg-linea {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--accent-line);
+}
+
+.dg-linea img {
+  grid-row: span 2;
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--paper-deep);
+}
+
+.dg-linea img.es-set,
+.dg-aviso img.es-set {
+  object-fit: contain;
+}
+
+.dg-linea strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.dg-linea small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted-ink);
+}
+
+.dg-precio {
+  font-weight: 700;
+  color: var(--pine);
+  white-space: nowrap;
+}
+
+.dg-cantidad {
+  grid-column: 2 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dg-cantidad button[data-menos],
+.dg-cantidad button[data-mas] {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--pine);
+  font: 700 20px var(--body);
+  cursor: pointer;
+}
+
+.dg-cantidad .dg-enlace {
+  min-width: 48px;
+  margin-left: auto;
+  padding: 0 4px;
+  font-size: 13.5px;
+}
+
+.dg-cantidad button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.dg-cantidad output {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.dg-linea .dg-btn {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.dg-pedido .dg-deshacer,
+.dg-pedido .dg-sugerencia {
+  line-height: 1.4;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper-deep);
+  font-size: 14px;
+}
+
+.dg-deshacer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dg-sugerencia {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dg-pedido .dg-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+/* --- Campos ---------------------------------------------------------------
+   16 px: con menos, iOS hace zoom al tocar el campo. */
+
+.dg-grupo {
+  border: 0;
+  min-width: 0;
+}
+
+.dg-pedido .dg-grupo,
+.dg-pedido .dg-campo {
+  margin-top: 16px;
+}
+
+.dg-pedido legend,
+.dg-campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dg-dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dg-pedido .dg-opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+.dg-opcion:has(input:checked) {
+  border-color: var(--pine);
+  box-shadow: inset 0 0 0 1px var(--pine);
+}
+
+.dg-opcion input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--pine);
+}
+
+.dg-opcion em {
+  display: block;
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--muted-ink);
+}
+
+.dg-pedido input[type="text"],
+.dg-pedido input[type="date"],
+.dg-pedido select,
+.dg-pedido textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font: 400 16px/1.4 var(--body);
+}
+
+.dg-pedido [aria-invalid="true"] {
+  border-color: #A3261B;
+}
+
+.dg-pedido .dg-error {
+  margin-top: 6px;
+  color: #A3261B;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.dg-pedido .dg-nota,
+.dg-pedido .dg-ayuda {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted-ink);
+}
+
+/* Dónde se retira se lee bien */
+.dg-pedido .dg-oficina {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--noche);
+}
+
+.dg-oficina strong,
+.dg-oficina span {
+  display: block;
+}
+
+/* Con .dg-pedido delante para ganarle a los details y summary del FAQ */
+.dg-pedido .dg-sumar {
+  margin-top: 16px;
+  border: 0;
+}
+
+.dg-pedido .dg-sumar summary {
+  display: list-item;
+  min-height: 44px;
+  padding: 0;
+  font: 700 16px/44px var(--body);
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.dg-pedido .dg-despues {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--paper-deep);
+  font-size: 13.5px;
+}
+
+.dg-despues h3 {
+  font: 700 14px var(--body);
+  color: var(--pine);
+}
+
+.dg-despues ol {
+  list-style-position: inside;
+}
+
+.dg-pedido .dg-sugerencia {
+  margin: 0 0 8px;
+}
+
+.dg-falta {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.dg-copia {
+  resize: vertical;
+}
+
+/* --- El pie: total y botón siempre a la vista ----------------------------- */
+
+.dg-pedido .dg-pie {
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--accent-line);
+  background: var(--papel);
+}
+
+.dg-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.dg-pedido .dg-total {
+  margin-bottom: 4px;
+}
+
+.dg-total b {
+  font-size: 22px;
+  color: var(--pine);
+}
+
+.dg-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.dg-pedido .dg-total-nota {
+  margin: -6px 0 8px;
+  font-size: 12.5px;
+  color: var(--muted-ink);
+  text-align: right;
+}
+
+.dg-acciones .dg-btn-principal {
+  flex: 1;
+}
+
+.dg-pedido .dg-volver {
+  display: block;
+  min-height: 44px;
+  margin-bottom: -8px;
+}
+
+.dg-pedido .dg-sin-pago {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--pine);
+}
+
+.dg-pedido .dg-estado {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper-deep);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dg-vacio h3 {
+  font: 700 18px var(--body);
+  color: var(--pine);
+}
+
+.dg-ayuda a {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.dg-unica {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* --- El aviso de "agregado" ----------------------------------------------
+   Sube por encima del aviso de cookies y de la barra de la ficha. */
+
+.dg-aviso {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + var(--alto-cookies, 0px) + var(--alto-barra, 0px));
+  z-index: 75;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px 12px;
+  max-width: 380px;
+  margin-left: auto !important;
+  border: 1px solid var(--accent-line);
+  border-radius: 14px;
+  background: var(--papel);
+  color: var(--ink);
+  font: 400 14px/1.35 var(--body);
+  text-align: left;
+  box-shadow: 0 16px 40px -12px rgba(18, 59, 33, .4);
+  animation: dg-entra .24s ease-out both;
+}
+
+div.dg-aviso {
+  padding: 12px;
+}
+
+.dg-aviso img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.dg-aviso strong,
+.dg-aviso span {
+  display: block;
+}
+
+.dg-aviso-acciones {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* --- La barra fija de la ficha --------------------------------------------
+   Entra y sale deslizándose (pedido.js pone y quita "fuera"). */
+
+.dg-barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 65;
+  transition: transform var(--d-barra) var(--curva), opacity var(--d-barra) var(--curva);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--accent-line);
+  background: var(--papel);
+  font: 400 14px/1.3 var(--body);
+  color: var(--ink);
+}
+
+div.dg-barra {
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+}
+
+.dg-barra-texto {
+  min-width: 0;
+}
+
+.dg-barra strong,
+.dg-barra span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* A 320 px un nombre largo baja de renglón en vez de cortarse */
+.dg-barra strong {
+  white-space: normal;
+}
+
+.dg-barra span {
+  font-weight: 700;
+  color: var(--pine);
+}
+
+.dg-barra.fuera {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform var(--d-barra) var(--curva), opacity var(--d-barra) var(--curva),
+    visibility 0s linear var(--d-barra);
+}
+
+/* Con el aviso de cookies de lado a lado, la barra va encima de él; con el aviso
+   en la esquina, la barra va abajo del todo y el aviso sube */
+@media (max-width: 620px) {
+  .dg-barra {
+    bottom: var(--alto-cookies, 0px);
+  }
+}
+
+@media (min-width: 621px) {
+  /* "Agregado a tu pedido" sale por encima de la tarjeta de cookies */
+  :root:has(.dg-cookies) .dg-aviso {
+    right: 24px;
+    bottom: calc(36px + var(--alto-cookies, 0px) + var(--alto-barra, 0px) + var(--cookies-sube, 0px));
+  }
+
+  .dg-cookies {
+    /* --cookies-sube lo pone pixel.js para no tapar los enlaces del pie */
+    transform: translateY(calc((var(--alto-barra, 0px) + var(--cookies-sube, 0px)) * -1));
+    transition: transform var(--d-barra) var(--curva);
+  }
+}
+
+/* En computadora la ficha ya tiene el botón a la vista: no hay barra. Las
+   páginas de los anuncios (body.an) sí la conservan */
+@media (min-width: 901px) {
+  body:not(.an) .dg-barra {
+    display: none;
+  }
+}
+
+/* Respuesta corta al tocar */
+@media (prefers-reduced-motion: no-preference) {
+  .btn.btn-primary[data-agregar]:active,
+  .btn.btn-primary[data-pedir]:active,
+  .dg-btn.dg-btn-principal:active {
+    transform: scale(.97);
+    transition-duration: .08s;
+  }
+
+  .dg-btn {
+    transition: transform var(--d-corta) var(--curva);
+  }
+}
+
+body.dg-abierto {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dg-panel,
+  .dg-aviso {
+    animation: none;
+  }
+}

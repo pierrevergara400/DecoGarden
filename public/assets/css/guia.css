@@ -16,6 +16,9 @@
    entero, así que ningún color tiene su única definición dentro de un
    bloque de media query. */
 :root {
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Karla', -apple-system, system-ui, sans-serif;
+
   --g-fondo: #F4F0E2;
   --g-panel: #FFFDF6;
   --g-panel-2: #F8F4E7;

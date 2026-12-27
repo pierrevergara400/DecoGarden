@@ -14,6 +14,9 @@
    ========================================================================== */
 
 :root {
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Karla', -apple-system, system-ui, sans-serif;
+
   /* Derivados de tokens.css: la misma paleta, con la opacidad que pide cada
      uso. Si cambias un color de marca, cámbialo allí. */
   --m-fondo: var(--paper);

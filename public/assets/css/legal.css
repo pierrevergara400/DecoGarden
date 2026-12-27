@@ -6,40 +6,24 @@
    ========================================================================== */
 
 .legal-head {
-  background: var(--pine);
-  color: var(--on-dark);
-  padding: 28px 0 64px;
-}
-
-.legal-head .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 56px;
-}
-
-.legal-head .topbar a {
-  color: var(--on-dark);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 32px 0 0;
+  text-align: left;
 }
 
 .legal-head h1 {
-  color: var(--on-dark);
+  color: var(--noche);
   font-size: clamp(38px, 6vw, 58px);
   max-width: 16ch;
 }
 
 .legal-head .eyebrow {
-  color: var(--on-dark-muted);
+  color: var(--muted);
   display: block;
   margin-bottom: 14px;
 }
 
 .legal-head .updated {
-  color: var(--on-dark-soft);
+  color: var(--muted);
   font-size: 14.5px;
   margin-top: 18px;
 }
@@ -157,7 +141,7 @@
 
 /* Lo que el titular del negocio debe completar antes de publicar */
 .legal-pendiente {
-  background: var(--sunshine);
+  background: var(--paper-deep);
   color: var(--ink);
   padding: 1px 7px;
   border-radius: 4px;

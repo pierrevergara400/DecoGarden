@@ -1,0 +1,34 @@
+{
+  "_comentario": "Reseñas reales, copiadas tal cual, con sus faltas; un corte se marca con (…). No juntar ni corregir frases. Una de WhatsApp va sin estrellas y solo con permiso (\"permiso\": true); sin permiso no se guarda aquí. \"paginas\": home, ficha, anuncio. Al revisar la ficha de Google, cambia aquí la nota, el total y la fecha.",
+  "google": {
+    "nota": "5,0",
+    "total": 9,
+    "revisado": "2026-12-24",
+    "url": "https://www.google.com/maps?cid=17303690880627929792"
+  },
+  "resenas": [
+    {
+      "nombre": "Harry Vinces",
+      "fuente": "Reseña en Google",
+      "estrellas": 5,
+      "cita": "Excelente servicio. No solo la atención sino que el bonsai además de estar hermoso llegó muy bien cuidado.",
+      "paginas": ["home", "ficha", "anuncio"]
+    },
+    {
+      "nombre": "Jorge Mera",
+      "fuente": "Reseña en Google",
+      "estrellas": 5,
+      "cita": "(…) La atención fue amable, paciente y con recomendaciones claras sobre su mantenimiento. (…)",
+      "completa": "Excelente experiencia de compra. El bonsái que adquirí es hermoso, saludable y se nota el cuidado y dedicación en cada detalle. La atención fue amable, paciente y con recomendaciones claras sobre su mantenimiento. Sin duda, se percibe el amor por las plantas y el respeto por el arte del bonsái. Totalmente recomendado.",
+      "foto": { "src": "Images/testimonio-2.webp", "alt": "Bonsái de dos juníperos en maceta de barro, en casa del cliente" },
+      "paginas": ["home", "ficha"]
+    },
+    {
+      "nombre": "Monica Leon",
+      "fuente": "Reseña en Google",
+      "estrellas": 5,
+      "cita": "Quiero agradecer la atención oportuna responsable y cuidadosa que me ha dejado una grata impresión en DecoGarden.\nLos bónsais que compre son hermosos 💜\nMuchas gracias.",
+      "paginas": ["home"]
+    }
+  ]
+}

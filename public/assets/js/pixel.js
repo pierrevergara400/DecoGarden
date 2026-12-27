@@ -13,11 +13,12 @@
   Los eventos que dispara el sitio:
     PageView          — todas las páginas, automático
     ViewContent       — páginas de producto (precio y nombre incluidos)
-    InitiateCheckout  — al abrir el formulario de compra
-    AddToCart         — al pasar al paso 2 del formulario
-    AddPaymentInfo    — al elegir método de pago
-    Lead              — al enviar el pedido a WhatsApp  ← la conversión a optimizar
+    AddToCart         — al agregar un bonsái al pedido
+    InitiateCheckout  — al abrir el pedido
+    Lead              — una vez por pedido, al enviarlo a WhatsApp  ← la conversión a optimizar
     Contact           — clic en cualquier enlace suelto de WhatsApp
+
+  Nunca se envía una compra: la venta se paga después, en el chat.
 */
 (function () {
   const PIXEL_ID = '3992195687741135';
@@ -83,7 +84,8 @@
   // sin píxel activo, y el día que alguien acepta ya está todo enganchado.
   document.addEventListener('click', function (e) {
     const link = e.target.closest('a[href*="wa.me"]');
-    if (!link) return;
+    // "Abrir WhatsApp otra vez" es el mismo pedido, ya contado como Lead
+    if (!link || link.hasAttribute('data-sin-contacto')) return;
     window.dgTrack('Contact', {
       content_name: (prod && prod.nombre) || document.title
     });
@@ -116,8 +118,23 @@
     const medir = () => raiz.style.setProperty('--alto-cookies', aviso.offsetHeight + 'px');
     const vigia = 'ResizeObserver' in window ? new ResizeObserver(medir) : null;
 
+    // En computadora la caja va a la derecha. En ventanas angostas los enlaces
+    // del pie llegan hasta ahí: mientras se ven, la caja sube por encima de ellos
+    const enlaces = document.querySelector('.pie-enlaces');
+    const apartar = () => {
+      const tapa = enlaces && window.matchMedia('(min-width: 621px)').matches
+        && [...enlaces.children].some((a) => a.getBoundingClientRect().right > aviso.offsetLeft);
+      const sube = tapa ? Math.max(0, window.innerHeight - enlaces.getBoundingClientRect().top - 12) : 0;
+      raiz.style.setProperty('--cookies-sube', sube + 'px');
+    };
+    window.addEventListener('scroll', apartar, { passive: true });
+    window.addEventListener('resize', apartar);
+
     const cerrar = () => {
       vigia?.disconnect();
+      window.removeEventListener('scroll', apartar);
+      window.removeEventListener('resize', apartar);
+      raiz.style.removeProperty('--cookies-sube');
       raiz.style.removeProperty('--alto-cookies');
       aviso.remove();
     };
@@ -135,6 +152,7 @@
 
     document.body.appendChild(aviso);
     medir();
+    apartar();
     vigia?.observe(aviso);
   }
 

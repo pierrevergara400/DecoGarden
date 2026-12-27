@@ -31,7 +31,7 @@ def rutas_absolutas(html):
     relativa buscaría /bonsais/Images/x.webp, que no existe. Las rutas del
     catálogo y de las plantillas se escriben relativas (así sirven en la home),
     y esto las fija al generar, estén donde estén: en un src, en el JSON de la
-    pasarela o en el Markdown de un artículo. Una URL completa no se toca: ahí
+    página o en el Markdown de un artículo. Una URL completa no se toca: ahí
     la carpeta va después de una barra, no de una comilla.
     """
     return _RELATIVA.sub(r"\1/", html)
@@ -112,25 +112,54 @@ def cambiar_dominio():
 
 INICIO_PIE = "<!-- pie:inicio"
 FIN_PIE = "<!-- pie:fin -->"
-PAGINAS_CON_PIE = ("index.html", "privacidad.html", "terminos.html")
+PAGINAS_CON_PIE = ("index.html", "encuentra-tu-bonsai.html", "privacidad.html", "terminos.html")
 
 
 def pegar_pie():
     """Pone el pie común en las páginas a mano que lo llevan. Devuelve cuáles cambió."""
+    return _pegar_parcial("parciales/pie.html", INICIO_PIE, FIN_PIE, PAGINAS_CON_PIE)
+
+
+# --- La ventana del pedido ---
+#
+# Las plantillas la traen con {% include %}. La home, el test y las legales se
+# escriben a mano, así que se les pega igual que el pie.
+
+INICIO_CABECERA = "<!-- cabecera:inicio"
+FIN_CABECERA = "<!-- cabecera:fin -->"
+
+
+def pegar_cabecera():
+    """Pone la cabecera común en las páginas a mano. Devuelve cuáles cambió."""
+    return _pegar_parcial("parciales/cabecera.html", INICIO_CABECERA, FIN_CABECERA, PAGINAS_CON_PIE)
+
+
+INICIO_PEDIDO = "<!-- pedido:inicio"
+FIN_PEDIDO = "<!-- pedido:fin -->"
+PAGINAS_CON_PEDIDO = ("index.html", "encuentra-tu-bonsai.html", "privacidad.html", "terminos.html")
+
+
+def pegar_pedido():
+    """Pone la ventana del pedido en las páginas a mano. Devuelve cuáles cambió."""
+    return _pegar_parcial("parciales/pedido.html", INICIO_PEDIDO, FIN_PEDIDO, PAGINAS_CON_PEDIDO)
+
+
+def _pegar_parcial(parcial, marca_inicio, marca_fin, paginas):
     from comun import renderizar  # aquí, para que sellado.py no exija Jinja a quien solo sella
 
-    pie = renderizar("parciales/pie.html")
+    # Ya sellado: si no, cada publicación vería la página "cambiada" y la reescribiría
+    fragmento = sellar_assets(renderizar(parcial))
     tocadas = []
-    for nombre in PAGINAS_CON_PIE:
+    for nombre in paginas:
         ruta = PUBLICO / nombre
         antes = ruta.read_text(encoding="utf-8")
-        inicio, fin = antes.find(INICIO_PIE), antes.find(FIN_PIE)
+        inicio, fin = antes.find(marca_inicio), antes.find(marca_fin)
         if inicio < 0 or fin < inicio:
-            print(f"  ! {nombre} no tiene las marcas {INICIO_PIE} … {FIN_PIE}: pie sin actualizar")
+            print(f"  ! {nombre} no tiene las marcas {marca_inicio} … {marca_fin}: sin actualizar")
             continue
         # La marca de inicio es un comentario: se conserva entero
         cierre = antes.index("-->", inicio) + len("-->")
-        despues = antes[:cierre] + "\n" + pie + "  " + antes[fin:]
+        despues = antes[:cierre] + "\n" + fragmento + "  " + antes[fin:]
         if despues != antes:
             ruta.write_text(despues, encoding="utf-8")
             tocadas.append(nombre)

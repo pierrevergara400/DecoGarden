@@ -39,32 +39,32 @@ CABECERAS = {
     "Accept": "application/json",
 }
 
+# Urbano publica varios mapas con el mismo endpoint. El de la página de agencias
+# es el 1; los otros son viejos o internos y repiten oficinas con otras
+# direcciones.
+MAPA = "1"
+
 # Puntos que no son mostrador de atención al público: bodegas y centros de
-# clasificación. Un cliente que vaya ahí a recoger su bonsái se encuentra una
-# nave industrial, así que no entran en el listado.
-#
-# "matriz" estuvo aquí por error y se llevó por delante las oficinas
-# principales de Quito y Guayaquil, que son justo las que más conviene ofrecer.
+# clasificación. Se mira solo el título: la matriz de Guayaquil nombra una bodega
+# en su dirección.
 NO_PUBLICAS = re.compile(r"log[ií]stica|bodega\s|postal|stodom", re.I)
 
-# Urbano mezcla en el mismo mapa sus propias oficinas y los negocios que operan
-# como punto autorizado: una papelería, una heladería, un local de informática.
-# Los dos sirven para retirar, pero no son lo mismo —el horario de una tienda
-# depende de la tienda—, y para un bonsái frágil importa a cuál va.
-#
-# Urbano NO marca la diferencia en sus datos, así que esto es una deducción a
-# partir de cómo escribe la dirección, no un dato oficial. Acierta en la
-# mayoría y falla en los casos ambiguos, como una oficina dentro de un centro
-# comercial. Por eso "tipo" solo se usa para ordenar la lista, y no se le
-# enseña al cliente como si fuera un hecho: lo que sí es cierto y sí se
-# enseña es el horario, que es la diferencia que de verdad le afecta.
-ES_PUNTO = re.compile(
-    r"agente\s+autorizado"
-    r"|\blocal[\s:]+[A-ZÁÉÍÓÚÑ]"       # "Local King Solutions"
+# Urbano mezcla en el mismo mapa sus oficinas y los negocios que operan como
+# punto autorizado (una papelería, una heladería, un local de informática). A un
+# cliente no le aceptaron el retiro en uno, así que no se ofrecen. La ficha de
+# los agentes lo dice; los que no, se reconocen porque la dirección es un local
+# ajeno.
+ES_AGENTE = re.compile(r"agente\s+autorizado", re.I)
+LOCAL_AJENO = re.compile(
+    r"\blocal[\s:]+(?-i:[A-ZÁÉÍÓÚÑ])"  # "Local King Solutions", no "local comercial"
     r"|helader|librer|papeler|farmacia|bazar|minimarket|cyber|internet"
     r"|import(?:adora)?\b|inform[áa]tica|pesolimpio|mundo\s+express",
     re.I,
 )
+
+
+# Urbano lo escribe así en su web; en la nuestra va como se escribe el nombre
+MAYUSCULAS = {"Lago agrio": "Lago Agrio"}
 
 
 def sin_tildes(texto):
@@ -125,52 +125,58 @@ def ciudad_de(titulo, ciudades):
     return max(coincidencias, key=len) if coincidencias else None
 
 
-def recoger():
-    ciudades = ciudades_oficiales()
-    marcadores = json.loads(bajar(FUENTE))
+def elegir(marcadores, ciudades):
+    """Una oficina de Urbano por ciudad: la matriz o, si no hay, la propia.
 
-    por_ciudad = {}
+    Una ciudad donde solo hay agentes queda con la lista vacía: se sigue
+    enviando y la oficina se confirma por WhatsApp. Si una ciudad sin matriz
+    tiene más de una oficina propia, se detiene: hay que decidir a mano.
+    """
+    propias = {}
     descartadas = 0
     for m in marcadores:
+        if str(m.get("map_id")) != MAPA:
+            continue
         titulo = limpiar(m.get("title"))
         ciudad = ciudad_de(titulo, ciudades)
         if not ciudad:
             continue
-        if NO_PUBLICAS.search(titulo):
+        lista = propias.setdefault(ciudad, [])
+        ficha = m.get("description") or ""
+        direccion, horario = trocear(ficha)
+        if (not direccion or NO_PUBLICAS.search(titulo) or ES_AGENTE.search(limpiar(ficha))
+                or LOCAL_AJENO.search(titulo) or LOCAL_AJENO.search(direccion)):
             descartadas += 1
             continue
-        direccion, horario = trocear(m.get("description") or "")
-        if not direccion:
-            descartadas += 1
-            continue
-        # Deducido, no oficial. Ver el comentario de ES_PUNTO.
-        propia = not ES_PUNTO.search(direccion) and not ES_PUNTO.search(titulo)
-        por_ciudad.setdefault(ciudad, {})
-        # El mismo mostrador aparece repetido con el nombre en mayúsculas y en
-        # minúsculas. La dirección es lo que de verdad lo identifica.
-        clave = sin_tildes(direccion).lower()
-        if clave not in por_ciudad[ciudad]:
-            por_ciudad[ciudad][clave] = {
-                "nombre": titulo,
-                "tipo": "oficina" if propia else "punto",
-                "direccion": direccion,
-                "horario": horario,
-                "lat": round(float(m["lat"]), 6),
-                "lng": round(float(m["lng"]), 6),
-            }
+        lista.append({
+            "nombre": MAYUSCULAS.get(titulo, titulo),
+            "direccion": direccion,
+            "horario": horario,
+            "lat": round(float(m["lat"]), 6),
+            "lng": round(float(m["lng"]), 6),
+        })
 
-    def orden(o):
-        return (
-            o["tipo"] != "oficina",                       # propias arriba
-            "matriz" not in o["nombre"].lower(),          # y la matriz la primera
-            o["nombre"],
-        )
-
-    limpio = {
-        ciudad: sorted(oficinas.values(), key=orden)
-        for ciudad, oficinas in sorted(por_ciudad.items())
-    }
+    limpio = {}
+    for ciudad, lista in sorted(propias.items()):
+        matriz = [o for o in lista if "matriz" in o["nombre"].lower()]
+        lista = matriz or lista
+        if len(lista) > 1:
+            nombres = "; ".join(f"{o['nombre']} ({o['direccion']})" for o in lista)
+            sys.exit(f"{ciudad} tiene más de una oficina propia: {nombres}. "
+                     "No escribí nada: decide cuál es la principal.")
+        limpio[MAYUSCULAS.get(ciudad, ciudad)] = lista
     return limpio, descartadas
+
+
+def completar(oficinas, ciudades):
+    """Una ciudad a la que envías y que Urbano ya no lista no desaparece: queda
+    sin oficina (por confirmar) y se devuelve para avisar."""
+    faltan = [c for c in ciudades if c not in oficinas]
+    return dict(sorted({**oficinas, **{c: [] for c in faltan}}.items())), faltan
+
+
+def recoger():
+    return elegir(json.loads(bajar(FUENTE)), ciudades_oficiales())
 
 
 def main():
@@ -183,18 +189,20 @@ def main():
     if DESTINO.exists():
         previo = json.loads(DESTINO.read_text(encoding="utf-8"))
 
+    oficinas, faltan = completar(oficinas, previo.get("ciudades", []))
     antes = previo.get("oficinas", {})
     nuevas = [c for c in oficinas if c not in antes]
     idas = [c for c in antes if c not in oficinas]
+    for ciudad in faltan:
+        print(f"  POR CONFIRMAR  {ciudad}: no aparece en Urbano, revisa si sigues enviando ahí")
 
     datos = dict(previo)
     datos["_comentario"] = (
         "Oficinas de Urbano Express, bajadas de su web con scripts/actualizar_oficinas.py. "
         "No las edites a mano: se sobrescriben. Lo que sí es tuyo es 'ciudades', "
         "que decide a dónde envías, y 'entrega', que es lo que promete el sitio. "
-        "OJO: 'tipo' (oficina / punto) es una deducción a partir de la dirección, "
-        "no un dato que publique Urbano. Solo se usa para ordenar la lista; no se "
-        "le muestra al cliente. Confírmalo con tu contacto de Urbano."
+        "Va una oficina propia de Urbano por ciudad; lista vacía = la oficina se "
+        "confirma por WhatsApp."
     )
     datos["fuente"] = AGENCIAS
     datos["oficinas"] = oficinas
@@ -204,12 +212,13 @@ def main():
         json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    total = sum(len(v) for v in oficinas.values())
-    propias = sum(1 for v in oficinas.values() for o in v if o["tipo"] == "oficina")
-    print(f"{len(oficinas)} ciudades, {total} puntos de retiro: "
-          f"{propias} oficinas de Urbano y {total - propias} puntos autorizados.")
+    con = sum(1 for v in oficinas.values() if v)
+    print(f"{len(oficinas)} ciudades, {con} con oficina de Urbano.")
+    for ciudad, lista in oficinas.items():
+        if not lista:
+            print(f"  SIN OFICINA PROPIA  {ciudad}: se confirma por WhatsApp")
     if descartadas:
-        print(f"  ({descartadas} puntos descartados: bodegas y centros logísticos)")
+        print(f"  ({descartadas} puntos descartados: agentes, locales ajenos, bodegas)")
     for ciudad in nuevas:
         print(f"  NUEVA   {ciudad}")
     for ciudad in idas:

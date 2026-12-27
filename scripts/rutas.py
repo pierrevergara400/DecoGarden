@@ -27,11 +27,18 @@ SCRIPTS = RAIZ / "scripts"
 # viven dentro de public/. El resto de los datos no sale nunca de esta máquina.
 CATALOGO = PUBLICO / "data" / "catalog.json"
 PAGINAS = PUBLICO / "data" / "paginas.json"
+# Lo que lee el pedido (assets/js/pedido.js): productos, precios y oficinas.
+TIENDA = PUBLICO / "data" / "tienda.json"
+# Cada recorte con sus variables del rincón blanco; lo lee el test.
+RINCONES = PUBLICO / "data" / "rincones.json"
 # El test «Encuentra tu bonsái ideal» también lo lee el navegador.
 TEST_BONSAI = PUBLICO / "data" / "test-bonsai.json"
 PRODUCTOS = DATOS / "productos.json"
 BLOG = DATOS / "blog.json"
 ENVIOS = DATOS / "envios.json"
+# Las páginas de los anuncios (/set-de-3, /regalo) y los textos que salen en varias.
+ANUNCIOS = DATOS / "anuncios.json"
+TEXTOS = DATOS / "textos.json"
 
 # Los mensajes de voz de las tarjetas de regalo: un audio de un cliente, su
 # texto y la llave que lo abre. Datos personales: viven fuera de git, siempre.

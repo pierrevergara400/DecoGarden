@@ -11,7 +11,7 @@
 .blog-intro {
   background: var(--pine);
   color: var(--on-dark);
-  padding: 72px 0 88px;
+  padding: 48px 0 64px;
 }
 
 .blog-intro .eyebrow {
@@ -183,7 +183,7 @@
   margin: 32px 0;
   padding: 4px 0 4px 22px;
   border-left: 3px solid var(--accent);
-  font-family: var(--display);
+  font-family: var(--body);
   font-size: 1.3rem;
   font-style: italic;
   line-height: 1.5;
@@ -263,4 +263,10 @@
   .post-cierre {
     padding: 26px 22px;
   }
+}
+
+.post-cuerpo h3,
+.post-cuerpo h4 {
+  font-family: var(--body);
+  font-weight: 700;
 }

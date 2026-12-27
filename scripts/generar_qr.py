@@ -95,7 +95,7 @@ def hacer_etiqueta(url, codigo, ancho=760):
 
     y = centrar(d, y, "Escanea con la cámara de tu teléfono", f_texto, GRIS, ancho) + 22
     y = centrar(d, y, codigo, f_codigo, VERDE, ancho) + 18
-    centrar(d, y, "DecoGarden · San Antonio de Ibarra", f_texto, GRIS, ancho)
+    centrar(d, y, "DecoGarden · Los Galeanos, Ibarra", f_texto, GRIS, ancho)
 
     d.rectangle([(0, 0), (ancho - 1, alto - 1)], outline=VERDE, width=3)
     return lienzo

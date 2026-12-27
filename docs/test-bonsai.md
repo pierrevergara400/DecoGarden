@@ -24,9 +24,10 @@ indirecta** (interior sin sol directo). Está en `lucesProhibidas` de
 - el **servidor** no deja guardar un perfil con ellas;
 - el **panel** las muestra apagadas, con «(nunca)».
 
-A quien contesta una de esas luces el test le dice que ninguno vivirá bien así y
-le ofrece los que funcionan con sol directo, con la condición escrita en cada
-tarjeta. Si algún día traes especies de interior, esa regla es lo que habría
+A quien contesta una de esas luces el test le dice que ahí no va a vivir ningún
+bonsái, **no le recomienda ninguna planta** y deja un enlace discreto para pedir
+ayuda (`textos.sinSol`). Las plantas de exterior solo aceptan la luz «exterior»:
+no se le ofrecen a quien solo tiene una ventana. Si algún día traes especies de interior, esa regla es lo que habría
 que revisar primero.
 
 ## Cómo está hecho
@@ -96,11 +97,11 @@ perfil se conservan. Para volver a preguntarla, borra esa línea (y sube
    estar publicado en el catálogo, no estar vendido ni reservado (lo lee de la
    etiqueta) y tener el perfil validado. En modo revisión entran también los no
    validados.
-2. **La luz filtra, no puntúa.** Si la persona dice «poca luz» y un bonsái no la
-   tolera, no aparece aunque encaje en todo lo demás. Si con esa luz no queda
-   ninguno, el test lo dice y ofrece los que vivirían con otra luz
-   (`luzAlternativa`: con poca luz → sol directo), con la condición escrita en
-   cada tarjeta: «Solo si puedes darle sol directo varias horas». Si tampoco
+2. **La luz filtra, no puntúa.** Si un bonsái no tolera la luz contestada, no
+   aparece aunque encaje en todo lo demás. Sin sol directo (poca luz o luz
+   indirecta) no aparece ninguno. Si con otra luz no queda ninguno, el test lo
+   dice y ofrece los que vivirían con otra (`luzAlternativa`), con la condición
+   escrita en cada tarjeta: «Solo si puedes darle…». Si tampoco
    hay de esos, no recomienda nada y ofrece hablar por WhatsApp.
    Con «No estoy seguro» no filtra, pero cada tarjeta dice qué luz necesita.
 3. **Puntos** por cada coincidencia, con los pesos de `pesos`: presupuesto 4,
@@ -127,7 +128,7 @@ La primera tarjeta lleva «Tu mejor coincidencia» solo si cumple de verdad.
 ## Colecciones
 
 Varios árboles en un solo pedido, para subir el ticket de quien compra más de
-uno: el Set Consultorio, una colección de cítricos… Viven en `colecciones` de
+uno: por ejemplo una colección de cítricos. Viven en `colecciones` de
 `test-bonsai.json` y se editan en el panel, al final de la pestaña **Test de
 bonsái**.
 
@@ -152,7 +153,6 @@ Hoy hay dos, **apagadas**:
 
 | Colección | Estado |
 | --- | --- |
-| Set Consultorio | Precio ($99) y contenido del bloque oculto de la home. Falta foto, confirmar stock y validar el perfil. |
 | Colección Cítricos | DEMO: Calamondín + Mandarina. Falta precio, foto, descripción y validar el perfil. |
 
 ## Productos DEMO
@@ -341,3 +341,26 @@ Revisado a mano en móvil (375 px) y escritorio: el recorrido completo, atrás y
 adelante con el botón del navegador, recargar a mitad del test, omitir,
 detalles, la marca de campaña en WhatsApp y los eventos con y sin
 consentimiento.
+
+## De dónde salen los datos de cada perfil
+
+Estas notas estaban en el campo `fuente` de `test-bonsai.json`, que se publica
+con la web y cualquiera puede leer. Viven aquí; ese campo se deja vacío (el
+panel lo sigue ofreciendo, pero lo que se escriba ahí queda público).
+
+- `juniperus-shakan`: Luz, nivel y ubicación tomados de su ficha publicada (FAQ). Riego: texto de la ficha del Junípero Cascada. Validado por DecoGarden el 2026-09-29.
+- `guayacan`: Nivel principiante según su ficha. Luz y ubicación: propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `arbol-del-te`: Nivel principiante y uso en escritorio según su ficha. Luz: propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `bonsai-mini-juniperus-horizontalis`: Luz, ubicación y riego tomados de su ficha publicada (FAQ y bloque de cuidados). Validado por DecoGarden el 2026-09-29.
+- `azalea`: Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `pino-estrella`: Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `bequia-imperial`: Tamaño, ocasiones y nivel según su ficha publicada. Luz: propuesta conservadora pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `bosque-guayacanes`: Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `bequia-pequena`: Tamaño y uso como regalo según su ficha publicada. Luz: propuesta conservadora pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `junipero-dorado`: Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `junipero-shakan-mayor`: Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `flor-arana`: Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.
+- `gardenia`: Datos de DecoGarden (2026-09-29): precio, especie, tamaño, edad, nivel, luz, ubicación y riego. El filtro de luz es sol y exterior por la regla de nunca interior sin sol.
+- `calamondin`: DEMO: perfil propuesto sin validar. Completa la ficha en el catálogo, revisa este perfil y márcalo como validado.
+- `mandarina`: DEMO: perfil propuesto sin validar. Completa la ficha en el catálogo, revisa este perfil y márcalo como validado.
+- `coleccion-citricos`: DEMO: perfil propuesto sin validar. Completa la ficha en el catálogo, revisa este perfil y márcalo como validado.

@@ -9,41 +9,72 @@
    ========================================================================== */
 
 :root {
-  /* --- Superficies claras --- */
-  --paper: #F8F4E7;
-  --paper-deep: #F0EAD6;
+  /* --- La paleta: estos colores y nada más --- */
+  --crema: #F6EEDC;   /* fondo */
+  --papel: #FBF7EC;   /* tarjetas */
+  --noche: #13271D;   /* texto y bloques oscuros */
+  --sol: #FFD23F;     /* SOLO botones de compra */
+  --verde: #2F6B3E;   /* vistos, enlaces y «Envío incluido» */
 
-  /* --- Verdes de marca --- */
-  --pine: #19532B;
-  --pine-soft: #24693A;
-  --pine-light: #2D6B3E;
-  --pine-deep: #123B21;
-  --moss: #2F6B3E;
-  --sage: #A9C79A;
+  /* --- Nombres que usan las hojas de estilo, sobre esos cinco --- */
+  --paper: var(--crema);
+  --paper-deep: var(--papel);
 
-  /* --- Acento.
-     Antes se llamaba "copper" (cobre) porque era naranja. Ahora la marca
-     es verde, así que el nombre cambió para no mentir. --- */
-  --accent: #2F6B3E;
-  --accent-ink: #19532B;
-  --accent-deep: #19532B;
-  --accent-line: rgba(25, 83, 43, .3);
-
-  /* Único color cálido que queda: para lo que debe saltar a la vista
-     (envío gratis, ofertas, estrellas). Usar con moderación. */
-  --sunshine: #FFCA26;
+  --pine: var(--noche);
+  --pine-soft: var(--noche);
+  --pine-light: var(--noche);
+  --pine-deep: var(--noche);
+  --moss: var(--verde);
+  --sage: #DCD6C4;
+  --accent: var(--verde);
+  --accent-ink: var(--verde);
+  --accent-deep: var(--verde);
+  --accent-line: rgba(19, 39, 29, .22);
+  /* La guía y el mensaje privados usan este nombre para su acento */
+  --sunshine: var(--sol);
 
   /* --- Texto sobre fondo claro --- */
-  --ink: #1C2620;
-  --muted: #6B6A5C;
-  --muted-ink: #52513F;
+  --ink: var(--noche);
+  --muted: #55605A;
+  --muted-ink: #3F4D45;
 
-  /* --- Texto sobre fondo verde oscuro --- */
-  --on-dark: #F3F0E6;
-  --on-dark-soft: #D7E8C4;
-  --on-dark-muted: #A9C79A;
+  /* --- Texto sobre fondo oscuro --- */
+  --on-dark: var(--crema);
+  --on-dark-soft: #E4DDCB;
+  --on-dark-muted: #C9C4B4;
 
   /* --- Tipografía --- */
-  --display: 'Cormorant Garamond', Georgia, serif;
-  --body: 'Karla', -apple-system, system-ui, sans-serif;
+  --display: 'Big Shoulders Display', 'Archivo Narrow', Impact, sans-serif;
+  --body: 'Archivo', -apple-system, system-ui, sans-serif;
+
+  /* --- Los tamaños: teléfono; la computadora, abajo --- */
+  --t-texto: 16px;
+  --t-dato: 14px;    /* dato secundario */
+
+  /* --- Forma y eje: un radio y un contenedor --- */
+  --radio: 10px;
+  --ancho: 1180px;
+  --margen: 20px;
+  --cabecera: 56px;
+
+  /* --- Movimiento: una sola curva y las duraciones --- */
+  --curva: cubic-bezier(.22, 1, .36, 1);
+  --d-corta: .25s;    /* menú y cambio de página */
+  --d-barra: .35s;    /* barra de compra y acordeones */
+  --d-hoja: .4s;      /* la ventana del pedido en el teléfono */
+  --d-cab: .45s;      /* la cabecera */
+  --d-aparece: .8s;   /* los bloques al bajar */
+}
+
+@media (min-width: 900px) {
+  :root {
+    --t-texto: 18px;
+    --t-dato: 15px;
+  }
+}
+
+@media (max-width: 349px) {
+  :root {
+    --margen: 16px;
+  }
 }

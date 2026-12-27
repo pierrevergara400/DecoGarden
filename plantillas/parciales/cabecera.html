@@ -1,0 +1,27 @@
+{# La cabecera de todo el sitio. Las plantillas la incluyen; en la home y las
+   legales la pegan los generadores entre las marcas cabecera:inicio y
+   cabecera:fin. #}  <header class="cab">
+    <div class="wrap">
+      <a class="cab-logo" href="/" aria-label="Ir al inicio">
+        <img src="Media/Decogarden 2.svg" width="144" height="24" alt="DecoGarden logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="mainNav">
+        <span></span><span></span>
+      </button>
+      <nav class="mainnav" id="mainNav" aria-label="Principal">
+        <a class="navlink" href="/#catalogo">Catálogo</a>
+        <a class="navlink" href="/#incluye">Qué incluye</a>
+        <a class="navlink" href="/#faq">Preguntas</a>
+        <a class="navlink" href="/blog">Blog</a>
+      </nav>
+      <button type="button" class="dg-carrito" data-abrir-pedido aria-label="Ver mi pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M5 8h14l-1.2 12.5H6.2Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+        </svg>
+        <span class="dg-carrito-texto">Mi pedido</span>
+        <span class="dg-carrito-num" hidden></span>
+      </button>
+    </div>
+  </header>
+  <script src="assets/js/menu.js" defer></script>

@@ -1,36 +1,23 @@
 {
-  "_comentario": "Contenido de las páginas de producto. Los datos compartidos (nombre, especie, altura, edad, precio, imagen) se leen de public/data/catalog.json para no duplicarlos. Aquí solo va el texto propio de cada landing. Tras editar: python scripts/generar_productos.py",
+  "_comentario": "Contenido de las páginas de producto. Los datos compartidos (nombre, especie, altura, edad, precio, imagen) se leen de public/data/catalog.json para no duplicarlos. En los textos, un precio se escribe con la marca {precio:id}, nunca a mano. Aquí solo va el texto propio de cada landing. Tras editar: python scripts/generar_productos.py",
   "juniperus-shakan": {
     "slug": "junipero-shakan",
-    "nombreCorto": "Juniperus Estilo Shakan",
-    "h1": [
-      "Bonsái Juniperus",
-      "Estilo Shakan"
-    ],
-    "metaDescripcion": "Bonsái Juniperus Estilo Shakan, 30 cm, 10 años de formación. Incluye ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.",
-    "beneficios": [
-      "Juniperus resistente, ideal para empezar",
-      "Guía de cuidado incluida",
-      "Acompañamiento 30 días por WhatsApp"
-    ],
+    "nombreCorto": "Junípero Shakan",
+    "metaDescripcion": "Bonsái Juniperus Estilo Shakan, 30 cm. De exterior y bueno para empezar. Con maceta, abono, ficha de cuidados y garantía de llegada sana. {precio:juniperus-shakan} con envío incluido.",
     "specsExtra": {
       "Maceta": "Incluida",
       "Nivel": "Principiante",
-      "Ubicación": "Exterior, con luz"
+      "Ubicación": "Exterior, con sol directo"
     },
     "resumen": "Un bonsái pensado para empezar. El Juniperus es una especie resistente y, con los cuidados de tu ficha, puede acompañarte durante años. Ideal si nunca has tenido uno y quieres empezar sin miedo.",
     "porQue": [
       {
-        "titulo": "10 años de formación",
-        "texto": "Cada rama y cada curva del tronco llevan una década de poda y guía. No es un esqueje, es un árbol con historia detrás."
+        "titulo": "Una forma que se nota",
+        "texto": "Las ramas se abren hacia los lados y el tronco deja ver sus raíces. Cada árbol tiene su propia forma."
       },
       {
-        "titulo": "Difícil de matar",
-        "texto": "El Juniperus es de las especies más tolerantes para empezar: no exige un cuidado experto, solo seguir su ficha. Es con la que empiezan casi todos los que cuidan bonsáis por primera vez."
-      },
-      {
-        "titulo": "Llega listo, no en kit",
-        "texto": "Con ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante tus primeros 30 días. Lo desempacas y ya está en su sitio."
+        "titulo": "Resistente",
+        "texto": "El Juniperus es de las especies más tolerantes para empezar. No exige un cuidado experto: dale sol directo y sigue su ficha."
       }
     ],
     "cuidado": [
@@ -41,26 +28,16 @@
         "foto": "foto — bonsái en repisa de sala"
       },
       {
-        "etiqueta": "Para quien ya mató plantas antes",
-        "titulo": "Esta vez sabes exactamente qué hacer",
-        "texto": "Llega con su ficha de cuidado específica para esta especie, y me tienes por WhatsApp durante tus primeros 30 días. Respondo el mismo día si algo te preocupa.",
-        "foto": "foto — ficha de cuidado impresa"
-      },
-      {
         "etiqueta": "Para quien busca un regalo distinto",
         "titulo": "Un regalo que sigue creciendo después",
-        "texto": "Un árbol vivo, con ficha de cuidado y garantía, en vez de algo que se guarda en un cajón. Coordinamos entrega para la fecha que necesites.",
+        "texto": "Un árbol vivo, con ficha de cuidado y garantía, en vez de algo que se guarda en un cajón. Si es para una fecha, escríbela en tu pedido y te decimos si alcanza.",
         "foto": "foto — el bonsái empacado, listo para viajar"
       }
     ],
-    "cierre": {
-      "titulo": "Cada Shakan es irrepetible",
-      "texto": "Formamos pocos árboles con esta forma al año — cada uno se guía a mano, rama por rama, durante una década. No hay dos iguales."
-    },
     "faq": [
       {
         "p": "¿Qué tamaño tiene exactamente?",
-        "r": "30 cm de alto contando la maceta, con 10 años de formación. Cada árbol es una pieza cultivada a mano, así que puede variar levemente de la foto."
+        "r": "Mide 30 cm de alto contando la maceta. Cada árbol es distinto, así que el tuyo puede variar un poco de la foto."
       },
       {
         "p": "Nunca he cuidado un bonsái, ¿es muy difícil?",
@@ -68,15 +45,7 @@
       },
       {
         "p": "¿Puede vivir dentro de la casa?",
-        "r": "Vive mejor con luz natural directa varias horas al día — junto a una ventana soleada o en balcón. Es una de las cosas que te explico en la ficha de cuidado según dónde lo vayas a ubicar."
-      },
-      {
-        "p": "¿Cuándo llega y cómo pago?",
-        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío ya incluido en el precio. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
-      },
-      {
-        "p": "¿La garantía es real?",
-        "r": "Real. Si el árbol llega dañado o no supera sus primeros días siguiendo la ficha de cuidado, te lo repongo. Mi negocio depende de que el tuyo viva."
+        "r": "No. El junípero es de exterior: va en un patio, una terraza o un balcón con sol directo varias horas al día. Adentro se apaga en pocas semanas."
       }
     ],
     "relacionados": [
@@ -93,65 +62,42 @@
     ]
   },
   "bequia-pequena": {
+    "pieFoto": "Base decorada no incluida",
     "nombreCorto": "Bequia Mini, el Árbol de la Vida",
-    "h1": [
-      "Bonsái Bequia",
-      "Árbol de la Vida Mini"
-    ],
-    "metaDescripcion": "Bonsái Bequia o Árbol de la Vida Mini, 20 cm, 9 años de formación. Pieza única con ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.",
-    "beneficios": [
-      "Pieza única de 9 años de formación",
-      "Guía de cuidado incluida",
-      "Acompañamiento 30 días por WhatsApp"
-    ],
+    "metaDescripcion": "Bonsái Bequia o Árbol de la Vida Mini, 20 cm. De exterior, con sol directo. Con maceta, abono, ficha de cuidados y garantía de llegada sana. {precio:bequia-pequena} con envío incluido.",
     "specsExtra": {
       "Maceta": "Incluida",
-      "Formación": "9 años",
-      "Disponibilidad": "Pieza única"
+      "Ubicación": "Exterior, con sol directo"
     },
-    "resumen": "El Árbol de la Vida en su versión más pequeña. Nueve años de formación en un tamaño mini que cabe en cualquier espacio — para quien quiere simbolismo y presencia sin necesitar un lugar grande.",
+    "resumen": "El Árbol de la Vida en tamaño pequeño: 20 cm. Para quien tiene un balcón o una terraza con sol y poco espacio.",
     "porQue": [
       {
-        "titulo": "Nueve años en 20 centímetros",
-        "texto": "Un árbol pequeño no es un árbol joven. Detrás de este tamaño hay casi una década de formación paciente, rama por rama."
+        "titulo": "Un árbol en 20 centímetros",
+        "texto": "Es pequeño, pero tiene tronco, ramas y copa de árbol. Cada uno tiene su propia forma."
       },
       {
-        "titulo": "Cabe donde no cabe otro",
-        "texto": "Un escritorio, una repisa, la esquina de una mesa. Tiene la presencia de una pieza de colección sin pedirte un espacio que no tienes."
-      },
-      {
-        "titulo": "Llega listo, no en kit",
-        "texto": "Con ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante tus primeros 30 días. Lo desempacas y ya está en su sitio."
+        "titulo": "Cabe en un balcón",
+        "texto": "No necesitas un patio grande. Basta un lugar en el balcón o la terraza donde le dé el sol directo."
       }
     ],
     "cuidado": [
       {
-        "etiqueta": "Para quien vive en un espacio pequeño",
-        "titulo": "Presencia de colección, tamaño de escritorio",
-        "texto": "No necesitas patio ni terraza grande. Este formato está pensado para acompañarte de cerca, donde lo veas todos los días.",
-        "foto": "foto — bequia mini sobre escritorio"
-      },
-      {
-        "etiqueta": "Para quien nunca ha cuidado uno",
-        "titulo": "No lo dejamos a tu suerte",
-        "texto": "Llega con su ficha de cuidado específica, y me tienes por WhatsApp durante tus primeros 30 días. Respondo el mismo día si algo te preocupa.",
-        "foto": "foto — ficha de cuidado impresa"
+        "etiqueta": "Para quien tiene poco espacio",
+        "titulo": "Pequeño y al sol",
+        "texto": "Ponlo en un balcón, una terraza o un patio con sol directo. Es el lugar que necesita para vivir bien.",
+        "foto": "foto — bequia mini en un balcón con sol"
       },
       {
         "etiqueta": "Para quien busca un regalo con significado",
         "titulo": "El Árbol de la Vida, para regalar",
-        "texto": "Un árbol vivo con una simbología que se entiende sola, en vez de algo que se guarda en un cajón. Coordinamos entrega para la fecha que necesites.",
+        "texto": "Un árbol vivo con una simbología que se entiende sola, en vez de algo que se guarda en un cajón. Si es para una fecha, escríbela en tu pedido y te decimos si alcanza.",
         "foto": "foto — la bequia mini empacada para el envío"
       }
     ],
-    "cierre": {
-      "titulo": "Es una sola pieza",
-      "texto": "Este Árbol de la Vida Mini es una pieza única del vivero: cuando se va, no hay otro igual esperando en bodega."
-    },
     "faq": [
       {
         "p": "¿Qué tamaño tiene exactamente?",
-        "r": "20 cm de alto contando la maceta, con 9 años de formación. Es una pieza única cultivada a mano y las fotos son de referencia de la especie, así que tu ejemplar tendrá su propia forma. Si quieres ver el tuyo antes de decidir, pídemelo por WhatsApp."
+        "r": "Mide 20 cm de alto contando la maceta. Las fotos son de referencia: el tuyo tendrá su propia forma. Te mandamos foto antes del envío."
       },
       {
         "p": "¿Es difícil de cuidar?",
@@ -160,14 +106,6 @@
       {
         "p": "¿Por qué se llama Árbol de la Vida?",
         "r": "Es el nombre con el que se conoce popularmente a esta especie, asociada a la idea de crecimiento y continuidad. Por eso suele elegirse como regalo para momentos importantes."
-      },
-      {
-        "p": "¿Cuándo llega y cómo pago?",
-        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío ya incluido en el precio. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
-      },
-      {
-        "p": "¿La garantía es real?",
-        "r": "Real. Si el árbol llega dañado o no supera sus primeros días siguiendo la ficha de cuidado, te lo repongo. Mi negocio depende de que el tuyo viva."
       }
     ],
     "relacionados": [
@@ -186,66 +124,50 @@
     ]
   },
   "guayacan": {
+    "pieFoto": "Base decorada no incluida",
     "nombreCorto": "Guayacán",
-    "h1": [
-      "Bonsái",
-      "Guayacán"
-    ],
-    "metaDescripcion": "Bonsái Guayacán, 40 cm, de 6 a 8 años de formación, cultivado en Los Galeanos, Ibarra. Incluye ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.",
-    "beneficios": [
-      "Árbol nuestro, cultivado en Ibarra",
-      "Guía de cuidado incluida",
-      "Acompañamiento 30 días por WhatsApp"
-    ],
+    "metaDescripcion": "Bonsái Guayacán, 40 cm, de 6 a 8 años de formación. Fácil de cuidar y con sol directo. Con maceta, abono, ficha de cuidados y garantía de llegada sana. {precio:guayacan} con envío incluido.",
     "specsExtra": {
       "Maceta": "Incluida",
       "Nivel": "Principiante",
       "Floración": "No florece",
-      "Origen": "Cultivado en Ibarra"
+      "Luz": "Sol directo varias horas al día"
     },
-    "resumen": "Un Guayacán con la resistencia de quien ya ha vivido varias estaciones. Crece rápido, perdona los descuidos de principiante y te da la confianza de ver resultados pronto. El primer bonsái de muchos coleccionistas ecuatorianos.",
+    "resumen": "Un Guayacán de 6 a 8 años de formación. Crece rápido y perdona los descuidos de quien empieza. No florece: se disfruta por su follaje y su tronco.",
     "porQue": [
       {
-        "titulo": "Un árbol que reconoces",
-        "texto": "El guayacán es de los árboles más queridos del país. Tenerlo en versión bonsái es tener algo de aquí, no una especie importada que nadie identifica."
+        "titulo": "Un árbol de los Andes",
+        "texto": "Este guayacán es Lafoensia acuminata, un árbol nativo de los Andes que también crece en Ecuador."
       },
       {
-        "titulo": "Perdona los descuidos",
-        "texto": "Crece rápido y aguanta los errores de quien está aprendiendo. Ves cambios en semanas, y eso engancha: cuesta menos cuidar algo que responde."
-      },
-      {
-        "titulo": "Llega listo, no en kit",
-        "texto": "Con ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante tus primeros 30 días. Lo desempacas y ya está en su sitio."
+        "titulo": "Bueno para aprender",
+        "texto": "Crece rápido y aguanta los errores de quien está aprendiendo. Dale sol directo y revisa la tierra antes de regar."
       }
     ],
     "cuidado": [
       {
         "etiqueta": "Para quien empieza de cero",
-        "titulo": "El primero de muchos",
-        "texto": "Es con el que arrancaron varios de mis clientes. Responde rápido, avisa cuando algo le falta y te enseña a leer un árbol sin castigarte por aprender.",
+        "titulo": "Para quien empieza",
+        "texto": "Crece rápido y perdona los descuidos. Dale sol directo y revisa la tierra antes de regar.",
         "foto": "foto — guayacán completo de frente"
       },
       {
         "etiqueta": "Para quien quiere algo de aquí",
-        "titulo": "Cultivado en Imbabura, no importado",
-        "texto": "De 6 a 8 años de formación en el vivero de Los Galeanos, Ibarra. No viajó desde el otro lado del mundo para llegar a tus manos: creció a unos kilómetros.",
+        "titulo": "De nuestro vivero en Ibarra",
+        "texto": "Tiene de 6 a 8 años de formación y sale de nuestro vivero en Los Galeanos, Ibarra.",
         "foto": "foto — detalle del tronco"
       },
       {
         "etiqueta": "Para quien busca un regalo distinto",
         "titulo": "Un regalo que sigue creciendo después",
-        "texto": "Un árbol vivo, con ficha de cuidado y garantía, en vez de algo que se guarda en un cajón. Coordinamos entrega para la fecha que necesites.",
+        "texto": "Un árbol vivo, con ficha de cuidado y garantía, en vez de algo que se guarda en un cajón. Si es para una fecha, escríbela en tu pedido y te decimos si alcanza.",
         "foto": "foto — el guayacán empacado, listo para viajar"
       }
     ],
-    "cierre": {
-      "titulo": "De 6 a 8 años, y recién empieza",
-      "texto": "Un guayacán bien cuidado acompaña décadas. Los primeros años ya los puso el vivero; los siguientes los pones tú."
-    },
     "faq": [
       {
         "p": "¿Qué tamaño tiene exactamente?",
-        "r": "40 cm de alto contando la maceta, con 6 a 8 años de formación. Cada árbol es una pieza cultivada a mano, así que puede variar levemente de la foto."
+        "r": "40 cm de alto contando la maceta, con 6 a 8 años de formación. Cada árbol es distinto, así que puede variar levemente de la foto."
       },
       {
         "p": "Nunca he cuidado un bonsái, ¿es muy difícil?",
@@ -254,14 +176,6 @@
       {
         "p": "¿Va a florecer?",
         "r": "No. Este guayacán, en bonsái, no florece: lo que disfrutas es su follaje, su tronco y la forma que va tomando. Si buscas un bonsái con flores, mira la Gardenia."
-      },
-      {
-        "p": "¿Cuándo llega y cómo pago?",
-        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío ya incluido en el precio. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
-      },
-      {
-        "p": "¿La garantía es real?",
-        "r": "Real. Si el árbol llega dañado o no supera sus primeros días siguiendo la ficha de cuidado, te lo repongo. Mi negocio depende de que el tuyo viva."
       }
     ],
     "relacionados": [
@@ -280,65 +194,44 @@
     ]
   },
   "arbol-del-te": {
+    "pieFoto": "Base decorada no incluida",
     "nombreCorto": "Árbol del Té o Mānuka",
-    "h1": [
-      "Bonsái Árbol del Té",
-      "Mānuka"
-    ],
-    "metaDescripcion": "Bonsái del Árbol del Té o Mānuka, 20 cm, 6 años de formación. Hoja diminuta y flor blanca. Incluye ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.",
-    "beneficios": [
-      "Hoja diminuta, ideal para escritorio",
-      "Guía de cuidado incluida",
-      "Acompañamiento 30 días por WhatsApp"
-    ],
+    "metaDescripcion": "Bonsái del Árbol del Té o Mānuka, 20 cm. Hoja diminuta y flor pequeña. Con maceta, abono, ficha de cuidados y garantía de llegada sana. {precio:arbol-del-te} con envío incluido.",
     "specsExtra": {
       "Maceta": "Incluida",
       "Nivel": "Principiante",
-      "Follaje": "Hoja fina, flor blanca"
+      "Follaje": "Hoja fina, flor pequeña",
+      "Luz": "Sol directo varias horas al día: junto a una ventana o en exterior"
     },
-    "resumen": "Hojas diminutas, flores blancas casi todo el año: el Mānuka es ese detalle que transforma un escritorio o una repisa vacía en un rincón con vida propia. Pequeño en tamaño, generoso en presencia.",
+    "resumen": "Hoja diminuta y flores pequeñas en un árbol de 20 cm. Cabe en una repisa o un escritorio, siempre que esté junto a una ventana con sol directo varias horas al día.",
     "porQue": [
       {
         "titulo": "La hoja hace el bonsái",
         "texto": "El Mānuka tiene la hoja más fina del catálogo, y eso importa: a menor hoja, más creíble la ilusión de árbol grande en miniatura. Por eso es un clásico del bonsái."
       },
       {
-        "titulo": "Cabe donde no cabe nada",
-        "texto": "Veinte centímetros. Un escritorio, una repisa, la mesa de noche. Ocupa lo que un vaso y cambia por completo cómo se siente el rincón donde lo pongas."
-      },
-      {
-        "titulo": "Llega listo, no en kit",
-        "texto": "Con ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante tus primeros 30 días. Lo desempacas y ya está en su sitio."
+        "titulo": "Cabe en poco espacio",
+        "texto": "Mide 20 cm. Va bien en una repisa o un escritorio junto a una ventana con sol directo. Lejos de la ventana, no."
       }
     ],
     "cuidado": [
       {
-        "etiqueta": "Para quien trabaja en escritorio",
-        "titulo": "Algo vivo a la altura de los ojos",
-        "texto": "No es un adorno más: es lo único en tu escritorio que cambia con las semanas. Levantar la vista y ver que sacó un brote nuevo rompe el día de otra manera.",
-        "foto": "foto — mānuka sobre escritorio"
-      },
-      {
-        "etiqueta": "Para quien nunca ha cuidado uno",
-        "titulo": "No lo dejamos a tu suerte",
-        "texto": "Llega con su ficha de cuidado específica, y me tienes por WhatsApp durante tus primeros 30 días. Respondo el mismo día si algo te preocupa.",
-        "foto": "foto — ficha de cuidado impresa"
+        "etiqueta": "Para quien trabaja junto a una ventana",
+        "titulo": "Un árbol a la altura de los ojos",
+        "texto": "Si a tu escritorio le da el sol directo varias horas al día, puede vivir ahí. Si no le da, ponlo en un balcón o una terraza.",
+        "foto": "foto — mānuka junto a una ventana con sol"
       },
       {
         "etiqueta": "Para quien busca un regalo distinto",
-        "titulo": "El regalo que cabe en cualquier casa",
-        "texto": "Por tamaño y precio es de los que mejor funcionan para regalar: no obliga a nadie a hacerle espacio. Coordinamos entrega para la fecha que necesites.",
+        "titulo": "Un regalo pequeño",
+        "texto": "Mide 20 cm y cuesta {precio:arbol-del-te} con envío incluido. Antes de regalarlo, piensa si la persona tiene una ventana o un balcón con sol. Si es para una fecha, escríbela en tu pedido y te decimos si alcanza.",
         "foto": "foto — el mānuka empacado para el envío"
       }
     ],
-    "cierre": {
-      "titulo": "Pequeño en tamaño, generoso en presencia",
-      "texto": "Seis años de formación para que quepa en la palma de la mano sin dejar de verse como un árbol de verdad."
-    },
     "faq": [
       {
         "p": "¿Qué tamaño tiene exactamente?",
-        "r": "20 cm de alto contando la maceta, con 6 años de formación. Cada árbol es una pieza cultivada a mano, así que puede variar levemente de la foto."
+        "r": "Mide 20 cm de alto contando la maceta. Cada árbol es distinto, así que el tuyo puede variar un poco de la foto."
       },
       {
         "p": "Nunca he cuidado un bonsái, ¿es muy difícil?",
@@ -347,14 +240,6 @@
       {
         "p": "¿Es el mismo árbol de la miel de Mānuka?",
         "r": "Sí, es la misma especie: Leptospermum scoparium. La miel se produce a escala comercial en Nueva Zelanda con plantaciones enteras; aquí lo que tienes es el árbol en su versión bonsái, por su hoja fina y su flor."
-      },
-      {
-        "p": "¿Cuándo llega y cómo pago?",
-        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío ya incluido en el precio. Puedes pagar con tarjeta (link de pago) o por transferencia bancaria — eliges el método al completar tu pedido."
-      },
-      {
-        "p": "¿La garantía es real?",
-        "r": "Real. Si el árbol llega dañado o no supera sus primeros días siguiendo la ficha de cuidado, te lo repongo. Mi negocio depende de que el tuyo viva."
       }
     ],
     "relacionados": [
@@ -373,22 +258,15 @@
     ]
   },
   "bonsai-mini-juniperus-horizontalis": {
+    "pieFoto": "Base decorada no incluida",
     "slug": "junipero-cascada-mini",
     "nombreCorto": "Junípero Cascada Mini",
-    "h1": [
-      "Bonsái Junípero",
-      "Cascada Mini"
-    ],
-    "metaDescripcion": "Bonsái Junípero Cascada Mini (Juniperus horizontalis), 20 cm: el árbol ideal para aprender a alambrar y dar forma de cascada. $25,99 con envío incluido a todo el país, ficha de cuidado y acompañamiento por WhatsApp.",
-    "beneficios": [
-      "Envío incluido a todo el país",
-      "El árbol ideal para aprender a alambrar",
-      "Guía de cuidado y acompañamiento 30 días"
-    ],
+    "metaDescripcion": "Bonsái Junípero Cascada Mini, 20 cm: bueno para aprender a alambrar. De exterior, con sol directo. {precio:bonsai-mini-juniperus-horizontalis} con envío incluido a Ecuador continental.",
     "specsExtra": {
       "Estilo": "Cascada (kengai)",
       "Maceta": "Terracota, incluida",
-      "Envío": "Incluido, a todo el país"
+      "Envío": "Incluido, a Ecuador continental",
+      "Luz": "Exterior, con sol directo buena parte del día"
     },
     "resumen": "Un Juniperus horizontalis de 20 cm con la rama principal ya cayendo por debajo de la maceta. Flexible, resistente y de precio bajo: el árbol con el que se practica el alambrado sin miedo, y el regalo que alguien que nunca ha tenido un bonsái sí va a saber cuidar.",
     "porQue": [
@@ -399,10 +277,6 @@
       {
         "titulo": "La cascada ya empezó",
         "texto": "No arrancas de cero. La rama principal ya cae por debajo del borde de la maceta, así que ves de dónde sale el estilo cascada y decides hasta dónde llevarlo tú."
-      },
-      {
-        "titulo": "Un solo precio, con el envío dentro",
-        "texto": "El envío ya va en el precio, a domicilio en Quito o a tu oficina de Urbano Express; la ficha de cuidado viene dentro de la caja y me tienes por WhatsApp tus primeros 30 días. El precio que ves es el que pagas."
       }
     ],
     "cuidado": [
@@ -421,14 +295,10 @@
       {
         "etiqueta": "Para quien busca un regalo",
         "titulo": "Un regalo sencillo que sigue vivo en un año",
-        "texto": "Es pequeño, no pide espacio y no intimida a quien nunca ha tenido plantas. Coordinamos la entrega para la fecha que necesites.",
+        "texto": "Es pequeño, no pide espacio y no intimida a quien nunca ha tenido plantas. Si es para una fecha, escríbela en tu pedido y te decimos si alcanza.",
         "foto": "foto — el junípero listo para regalar"
       }
     ],
-    "cierre": {
-      "titulo": "Empieza por este",
-      "texto": "No hace falta gastar mucho para empezar. Este junípero cuesta $25,99 con el envío incluido, llega a domicilio en Quito o a tu oficina de Urbano Express y aguanta tus primeras equivocaciones — que son justo las que enseñan."
-    },
     "faq": [
       {
         "p": "¿Sirve de verdad para aprender a alambrar?",
@@ -436,19 +306,11 @@
       },
       {
         "p": "¿Qué tamaño tiene y qué incluye?",
-        "r": "20 cm de alto, con 3 años de formación. Llega plantado en su maceta de terracota con la gravilla, más la ficha de cuidado. La base decorativa que se ve en las fotos es del montaje, no va incluida."
+        "r": "Mide 20 cm de alto. Llega en su maceta de terracota con gravilla, abono y ficha de cuidados. La base decorada de las fotos no va incluida."
       },
       {
         "p": "¿Va dentro o fuera de la casa?",
-        "r": "Fuera. El junípero es de exterior: quiere sol directo y aire. Un balcón, un patio o el alféizar de una ventana muy iluminada le sirven. Encerrado adentro y sin luz suficiente se apaga en pocas semanas."
-      },
-      {
-        "p": "¿Cuánto cuesta el envío?",
-        "r": "Nada aparte: el envío ya está incluido en el precio, a cualquier ciudad del Ecuador continental. A domicilio solo llegamos a Quito, donde llega {{PLAZO_DOMICILIO}} después del despacho; al resto del país el árbol viaja con Urbano Express, tarda {{PLAZO_OFICINA}} y lo retiras en la oficina que elijas de tu ciudad. Despachamos {{DIAS_DESPACHO}} desde Los Galeanos, Ibarra: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. Pagas con tarjeta (link de pago) o por transferencia bancaria."
-      },
-      {
-        "p": "¿Y si llega mal?",
-        "r": "Te lo repongo. Si el árbol llega dañado o no supera sus primeros días siguiendo la ficha de cuidado, me mandas una foto por WhatsApp y lo resolvemos. Mi negocio depende de que el tuyo viva."
+        "r": "Fuera. El junípero es de exterior: quiere sol directo y aire. Un patio, una terraza o un balcón con sol le sirven. Adentro se apaga en pocas semanas."
       }
     ],
     "relacionados": [
@@ -468,66 +330,43 @@
   },
   "bequia-imperial": {
     "nombreCorto": "Bequia Imperial, el Árbol de la Vida",
-    "h1": [
-      "Bonsái Bequia Imperial",
-      "el Árbol de la Vida"
-    ],
-    "metaDescripcion": "Bonsái Bequia Imperial o Árbol de la Vida, 60 cm y 24 años de formación. Última pieza del vivero, con ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.",
-    "beneficios": [
-      "Última pieza · 24 años de formación",
-      "Guía de cuidado incluida",
-      "Acompañamiento 30 días por WhatsApp"
-    ],
+    "metaDescripcion": "Bonsái Bequia Imperial o Árbol de la Vida, 60 cm. La pieza más grande del catálogo. Con maceta, abono, ficha de cuidados y garantía de llegada sana. {precio:bequia-imperial} con envío incluido.",
     "specsExtra": {
-      "Disponibilidad": "Última pieza"
+      "Ubicación": "Exterior, con mucha luz natural"
     },
-    "resumen": "Veinticuatro años de formación en un solo árbol. La Bequia Imperial es la pieza más grande del vivero: 60 cm que no pasan desapercibidos en una sala. Es la que eliges cuando buscas algo que se herede, no algo que se decore.",
+    "resumen": "La Bequia Imperial, o Árbol de la Vida, es la pieza más grande del catálogo: 60 cm de alto. Es para un patio, una terraza o un jardín con mucha luz natural.",
     "porQue": [
       {
-        "titulo": "Veinticuatro años no se aceleran",
-        "texto": "Este árbol tiene casi la edad de una persona adulta. Cada curva del tronco es una decisión que alguien tomó hace años y esperó a que el árbol respondiera. Eso no se compra con prisa ni se fabrica en una temporada."
+        "titulo": "Un árbol con presencia",
+        "texto": "Tiene el tronco y la copa de un árbol formado con tiempo. No necesita nada alrededor para llamar la atención."
       },
       {
-        "titulo": "Ocupa el centro, no una esquina",
-        "texto": "Con 60 cm deja de ser un detalle sobre un mueble y pasa a ser lo primero que alguien mira al entrar. Pide su sitio, y lo justifica."
-      },
-      {
-        "titulo": "Llega listo y acompañado",
-        "texto": "Con su ficha de cuidado, garantía de llegada sana y treinta días de acompañamiento por WhatsApp. Un árbol de este porte no se entrega y ya está: se entrega y te enseño a mantenerlo."
+        "titulo": "Pide su propio lugar",
+        "texto": "Con 60 cm, es lo primero que se ve en un patio o una terraza. Antes de pedirlo, mide el espacio y revisa que reciba mucha luz."
       }
     ],
     "cuidado": [
       {
         "etiqueta": "Para quien ya ha tenido bonsáis",
         "titulo": "Un árbol que responde a lo que sabes",
-        "texto": "Veinticuatro años de estructura dan mucho con qué trabajar. Si ya has cuidado alguno, aquí vas a ver el resultado de lo que hagas: cómo abre, cómo compacta, cómo agradece una buena temporada.",
-        "foto": "foto — bequia imperial completo en la sala"
-      },
-      {
-        "etiqueta": "Para quien empieza por lo alto",
-        "titulo": "No necesitas experiencia, necesitas guía",
-        "texto": "Que sea la pieza grande no la vuelve delicada. Llega con su ficha específica y me tienes por WhatsApp durante tus primeros 30 días: respondo el mismo día, con foto si hace falta.",
-        "foto": "foto — ficha de cuidado impresa"
+        "texto": "Tiene mucha rama y mucho follaje con qué trabajar. Si ya has cuidado bonsáis, aquí puedes seguir practicando.",
+        "foto": "foto — bequia imperial completa en una terraza"
       },
       {
         "etiqueta": "Para quien busca un regalo que se recuerde",
-        "titulo": "Un árbol más viejo que la ocasión",
-        "texto": "El Árbol de la Vida se regala en aniversarios, jubilaciones y estrenos de casa porque su simbología se entiende sola. Con 24 años encima, el regalo ya tenía historia antes de llegar.",
+        "titulo": "Un regalo para una fecha grande",
+        "texto": "El Árbol de la Vida se regala en aniversarios, jubilaciones y estrenos de casa. Confirma antes que la persona tenga un lugar amplio y con mucha luz.",
         "foto": "foto — el empaque reforzado de una pieza grande"
       }
     ],
-    "cierre": {
-      "titulo": "Queda una",
-      "texto": "No es una forma de decir. La Bequia Imperial es la última de su tamaño en el vivero, y un árbol de 24 años no se repone: habría que empezar a formarlo hoy y esperar hasta 2050."
-    },
     "faq": [
       {
         "p": "¿Qué tamaño tiene exactamente?",
-        "r": "60 cm de alto contando la maceta, con 24 años de formación. Es la pieza más grande del catálogo. Las fotos son de referencia de la especie, así que en una pieza de este valor te recomiendo pedirme fotos y video del ejemplar real antes de decidir: te los mando por WhatsApp el mismo día."
+        "r": "Mide 60 cm de alto contando la maceta. Es la pieza más grande del catálogo. Las fotos son de referencia: la tuya tendrá su propia forma. Te mandamos foto antes del envío."
       },
       {
-        "p": "¿Por qué cuesta $199,99?",
-        "r": "Porque son 24 años de trabajo, no 24 meses. El precio de un bonsái es sobre todo el tiempo que alguien invirtió en formarlo, y este es el árbol con más horas encima de todo el vivero. Si buscas el mismo simbolismo en un formato más accesible, el Árbol de la Vida Mini está en $40,99."
+        "p": "¿Por qué cuesta {precio:bequia-imperial}?",
+        "r": "Por su tamaño y por el trabajo que lleva formar un árbol así. El precio ya incluye el envío. Si te gusta el Árbol de la Vida en pequeño, la Bequia Mini cuesta {precio:bequia-pequena}."
       },
       {
         "p": "¿Es difícil de cuidar?",
@@ -536,10 +375,6 @@
       {
         "p": "¿Por qué se llama Árbol de la Vida?",
         "r": "Es el nombre con el que se conoce a esta especie por su porte y su longevidad: un árbol que sigue creciendo décadas después de plantado. Por eso se regala en momentos que uno quiere que duren."
-      },
-      {
-        "p": "¿Cuándo llega y cómo pago?",
-        "r": "Despachamos {{DIAS_DESPACHO}}: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. A Quito llega {{PLAZO_DOMICILIO}} después del despacho y a otras ciudades tarda {{PLAZO_OFICINA}}, con el envío incluido en el precio. Si vives en Quito te lo llevamos a domicilio; si no, viaja con Urbano Express y lo retiras en la oficina que elijas de tu ciudad. Pagas por transferencia o con tarjeta mediante un link de pago seguro. Por el tamaño, esta pieza se empaca aparte y con refuerzo: te mando foto del empaque antes de que salga."
       }
     ],
     "relacionados": [
@@ -559,80 +394,56 @@
   },
   "gardenia": {
     "nombreCorto": "Gardenia",
-    "h1": [
-      "Bonsái",
-      "Gardenia"
-    ],
-    "metaDescripcion": "Bonsái Gardenia (Gardenia jasminoides), 25 cm y 5 años de formación, de flores blancas y perfume suave. Incluye ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.",
-    "beneficios": [
-      "Flores blancas de perfume suave",
-      "Guía de cuidado incluida",
-      "Acompañamiento 30 días por WhatsApp"
-    ],
+    "metaDescripcion": "Bonsái Gardenia, 25 cm, de flores blancas y perfume suave. Necesita de 3 a 4 horas de sol directo. Con maceta, abono, ficha de cuidados y garantía de llegada sana. {precio:gardenia} con envío incluido.",
     "specsExtra": {
       "Maceta": "Incluida",
       "Nivel": "Intermedio",
-      "Flor": "Blanca, perfumada"
+      "Flor": "Blanca, perfumada",
+      "Luz": "De 3 a 4 horas de sol directo al día"
     },
-    "resumen": "Hojas de un verde brillante y flores blancas de perfume suave. La Gardenia es para quien quiere un bonsái que no solo se vea bonito, sino que florezca en su espacio y lo llene de aroma.",
+    "resumen": "Hojas de un verde brillante y flores blancas de perfume suave. Para quien tiene un balcón o una ventana con sol directo de 3 a 4 horas al día.",
     "porQue": [
       {
         "titulo": "Se disfruta también con el olfato",
         "texto": "Sus flores blancas se abren entre hojas de verde brillante y dejan un perfume suave en el ambiente. Es de los pocos bonsáis que se notan antes de verlos."
       },
       {
-        "titulo": "Cinco años de formación",
-        "texto": "Detrás de sus 25 centímetros hay cinco años de trabajo en el vivero. El tronco y la copa ya tienen su forma: no empiezas de cero."
-      },
-      {
-        "titulo": "Llega listo, no en kit",
-        "texto": "Con ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante tus primeros 30 días. Lo desempacas y ya está en su sitio."
+        "titulo": "La copa ya tiene forma",
+        "texto": "En 25 centímetros ya se ven el tronco y la copa. No empiezas de cero."
       }
     ],
     "cuidado": [
       {
         "etiqueta": "Para quien quiere flores en casa",
         "titulo": "Un bonsái que perfuma",
-        "texto": "Ponla donde pases seguido: junto a la ventana más clara de la sala o del escritorio. Cuando florece, el aroma llega antes que la vista.",
+        "texto": "Ponla junto a la ventana con más sol directo o en un balcón. Cuando florece, se siente su perfume.",
         "foto": "foto — la gardenia en flor"
       },
       {
         "etiqueta": "Para quien ya cuida plantas",
         "titulo": "Pide un poco más, y lo devuelve en flores",
-        "texto": "Es de nivel intermedio: le gusta la humedad sin encharcar y, cada 20 días, un riego por inmersión con un poco de vinagre para acelerar la floración. Todo viene en su ficha, y me tienes por WhatsApp tus primeros 30 días.",
+        "texto": "Es de nivel intermedio. Le gusta la humedad, pero sin encharcar. Todo viene en su ficha, y nos tienes por WhatsApp durante tus primeros 30 días.",
         "foto": "foto — ficha de cuidado impresa"
       },
       {
         "etiqueta": "Para quien busca un regalo distinto",
         "titulo": "Un regalo que florece después",
-        "texto": "Un árbol vivo con flores perfumadas, en vez de un ramo que dura una semana. Coordinamos entrega para la fecha que necesites.",
+        "texto": "Un árbol vivo con flores perfumadas, en vez de un ramo que dura una semana. Si es para una fecha, escríbela en tu pedido y te decimos si alcanza.",
         "foto": "foto — la gardenia empacada para el envío"
       }
     ],
-    "cierre": {
-      "titulo": "Cinco años de forma, y las flores las ves tú",
-      "texto": "El vivero puso los primeros cinco años. Lo que viene —cada flor nueva y su perfume— ya pasa en tu casa."
-    },
     "faq": [
       {
         "p": "¿Qué tamaño tiene exactamente?",
-        "r": "25 cm de alto contando la maceta, con 5 años de formación. Cada árbol es una pieza cultivada a mano, así que puede variar levemente de la foto."
+        "r": "Mide 25 cm de alto contando la maceta. Cada árbol es distinto, así que el tuyo puede variar un poco de la foto."
       },
       {
         "p": "¿Dónde la pongo?",
-        "r": "Junto a la ventana más soleada, o en un balcón con sol de la mañana. Necesita mucha luz para estar bien y florecer."
+        "r": "Junto a la ventana con más sol o en un balcón. Necesita de 3 a 4 horas de sol directo al día. Si las hojas se ponen amarillas, puede ser demasiado sol: mándanos una foto."
       },
       {
         "p": "¿Cómo se riega?",
-        "r": "Cuando la superficie de la tierra se sienta seca al tacto: le gusta la humedad, pero sin encharcar. Para acelerar la floración, cada 20 días riégala por inmersión con agua con una cucharada de vinagre diluida. Todo esto viene en su ficha de cuidado."
-      },
-      {
-        "p": "¿Cuánto cuesta el envío?",
-        "r": "Nada aparte: el envío ya está incluido en el precio, a cualquier ciudad del Ecuador continental. A domicilio solo llegamos a Quito, donde llega {{PLAZO_DOMICILIO}} después del despacho; al resto del país el árbol viaja con Urbano Express, tarda {{PLAZO_OFICINA}} y lo retiras en la oficina que elijas de tu ciudad. Despachamos {{DIAS_DESPACHO}} desde Los Galeanos, Ibarra: si confirmas antes de las {{HORA_CORTE}}, sale ese mismo día. Pagas con tarjeta (link de pago) o por transferencia bancaria."
-      },
-      {
-        "p": "¿Y si llega mal?",
-        "r": "Te lo repongo. Si el árbol llega dañado o no supera sus primeros días siguiendo la ficha de cuidado, me mandas una foto por WhatsApp y lo resolvemos. Mi negocio depende de que el tuyo viva."
+        "r": "Cuando la superficie de la tierra se sienta seca al tacto. Le gusta la humedad, pero sin encharcar."
       }
     ],
     "relacionados": [
@@ -647,6 +458,73 @@
       {
         "id": "bequia-pequena",
         "nombre": "Árbol de la Vida Mini"
+      }
+    ]
+  },
+  "azalea": {
+    "slug": "azalea",
+    "nombreCorto": "Azalea",
+    "metaDescripcion": "Bonsái Azalea, 25 cm. De exterior, con luz abundante. Con maceta, abono, ficha de cuidados y garantía de llegada sana. {precio:azalea} con envío incluido a Ecuador continental.",
+    "specsExtra": {
+      "Maceta": "Incluida",
+      "Nivel": "Intermedio",
+      "Ubicación": "Exterior, con luz abundante"
+    },
+    "resumen": "Hoja pequeña, copa tupida y flores que resaltan sobre el verde. Es para un patio, una terraza o un balcón con mucha luz, donde no le dé el sol fuerte del mediodía.",
+    "porQue": [
+      {
+        "titulo": "Flores que se notan",
+        "texto": "Cuando florece, el color resalta sobre las hojas verdes. No está en flor todo el año, y puede llegarte sin flores."
+      },
+      {
+        "titulo": "Bonita también sin flor",
+        "texto": "Tiene la hoja pequeña y la copa tupida. Con 25 cm, ya se ve como un árbol."
+      }
+    ],
+    "cuidado": [
+      {
+        "etiqueta": "Para quien tiene patio o terraza",
+        "titulo": "Luz de mañana, sin sol fuerte",
+        "texto": "Ponla en un patio, una terraza o un balcón donde reciba la luz de la mañana. Protégela del sol fuerte del mediodía.",
+        "foto": "foto — la azalea en una terraza con luz de mañana"
+      },
+      {
+        "etiqueta": "Para quien busca un regalo",
+        "titulo": "Un regalo con flores que sigue vivo",
+        "texto": "Lleva una tarjeta con tu dedicatoria. Antes de regalarla, piensa si la persona tiene un lugar afuera con mucha luz. Si es para una fecha, escríbela en tu pedido y te decimos si alcanza.",
+        "foto": "foto — la azalea con su tarjeta"
+      }
+    ],
+    "faq": [
+      {
+        "p": "¿Qué tamaño tiene?",
+        "r": "Mide 25 cm de alto contando la maceta. Cada bonsái es distinto, así que el tuyo puede variar un poco de la foto."
+      },
+      {
+        "p": "¿Puede vivir dentro de la casa?",
+        "r": "No. La Azalea va en exterior: un patio, una terraza o un balcón con luz abundante, protegida del sol fuerte del mediodía. Si solo tienes una ventana con sol directo, mira la Gardenia."
+      },
+      {
+        "p": "¿Llega con flores?",
+        "r": "Puede llegar con flores o sin ellas. No florece todo el año. Te mandamos una foto antes del envío para que veas cómo va la tuya."
+      },
+      {
+        "p": "¿Cómo la riego?",
+        "r": "Toca la tierra antes de regar. Mete el dedo a unos 2 cm de hondo: si sale seco, riega hasta que el agua salga por abajo; si sale húmedo, revisa al día siguiente. No la dejes parada en un plato con agua."
+      }
+    ],
+    "relacionados": [
+      {
+        "id": "gardenia",
+        "nombre": "Gardenia"
+      },
+      {
+        "id": "juniperus-shakan",
+        "nombre": "Juniperus Shakan"
+      },
+      {
+        "id": "arbol-del-te",
+        "nombre": "Árbol del Té · Mānuka"
       }
     ]
   }

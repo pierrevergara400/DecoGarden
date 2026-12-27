@@ -1,0 +1,717 @@
+/* ==========================================================================
+   Las dos páginas de los anuncios: /set-de-3 y /regalo.
+
+   Se apoya en tokens.css y style.css (tipografías, botones, cabecera, aviso de
+   cookies y pie). La primera pantalla tiene que caber en 375 × 550 con el aviso de
+   cookies abierto: foto, titular, precio y botón.
+   ========================================================================== */
+
+/* --- Primera pantalla: como la ficha --------------------------------------- */
+
+.an-foto {
+  position: relative;
+}
+
+/* En el teléfono, de borde a borde y con el dedo; el alto deja a la vista el
+   título, el precio y el botón, aun con el aviso de cookies */
+.galeria {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.galeria::-webkit-scrollbar {
+  display: none;
+}
+
+.foto {
+  position: relative;
+  flex: 0 0 100%;
+  height: clamp(150px, calc(100svh - 430px), 125vw);
+  margin: 0;
+  overflow: hidden;
+  background: #f3eee5;
+  scroll-snap-align: start;
+}
+
+/* La foto real entra entera: ni una hoja cortada */
+.an-real img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.foto .pie-foto {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(19, 39, 29, .8);
+  color: var(--crema);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.contador {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(19, 39, 29, .8);
+  color: var(--crema);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.an-texto {
+  padding: 14px var(--margen) 36px;
+}
+
+.an h1 {
+  font-size: 40px;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.an-linea {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.an-precio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  margin-top: 10px;
+  color: var(--pine);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.an-precio strong {
+  font: 900 48px/1 var(--display);
+}
+
+.an-nota-precio {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-ink);
+}
+
+.an .an-boton {
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 10px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+/* Los mismos aires que la compra de la ficha */
+.an-texto .an-boton {
+  margin-top: 14px;
+}
+
+.an-entrega,
+.an-confianza {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.an-confianza {
+  margin-top: 10px;
+  list-style: none;
+  font-weight: 700;
+  color: var(--pine);
+}
+
+/* Teléfono bajito (375 x 550 con las cookies abiertas): todo un poco más junto */
+@media (max-width: 899px) and (max-height: 620px) {
+  .foto {
+    height: 144px;
+  }
+
+  .an-texto {
+    padding-top: 8px;
+  }
+
+  .an h1 {
+    font-size: 32px;
+  }
+
+  .an-linea {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  .an-precio {
+    margin-top: 4px;
+  }
+
+  .an-precio strong {
+    font-size: 40px;
+  }
+
+  .an-texto .an-boton {
+    min-height: 48px;
+    margin-top: 6px;
+  }
+}
+
+/* En computadora, como la ficha: las fotos a la izquierda y, a su derecha, la
+   compra y los plegables. En el HTML (y en el teléfono) los plegables siguen
+   después de la luz; la rejilla los sube. La fila de relleno (1fr) se queda con
+   lo que las fotos sobresalgan */
+@media (min-width: 900px) {
+  .an main {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: repeat(var(--filas), auto) 1fr;
+    column-gap: 64px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 48px 0;
+  }
+
+  .an-hero {
+    display: contents;
+  }
+
+  .an main > * {
+    grid-column: 1 / -1;
+  }
+
+  .an main .an-foto {
+    grid-column: 1;
+    grid-row: 1 / span calc(var(--filas) + 1);
+  }
+
+  .an main .an-texto {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 0 24px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  .an main > .an-plegado {
+    grid-column: 2;
+    grid-row: var(--fila);
+    padding: 0;
+  }
+
+  .galeria {
+    display: grid;
+    gap: 12px;
+    overflow: visible;
+  }
+
+  .foto {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  /* El trío es apaisado: con 4:5 quedaría casi todo pared */
+  .foto.trio {
+    aspect-ratio: 5 / 4;
+  }
+
+  .foto.an-real {
+    aspect-ratio: var(--w) / var(--h);
+  }
+
+  .contador {
+    display: none;
+  }
+
+  .an h1 {
+    font-size: clamp(48px, 5.6vw, 72px);
+  }
+
+  .an-linea {
+    font-size: 18px;
+  }
+
+  .an-precio strong {
+    font-size: 56px;
+  }
+}
+
+/* --- Los bloques: separados y con títulos como en la ficha ------------------ */
+
+.an-blk {
+  padding: 76px var(--margen) 0;
+}
+
+.an-ancho {
+  max-width: 1184px;
+  margin: 0 auto;
+}
+
+.an-blk h2 {
+  margin-bottom: 24px;
+  font-size: 48px;
+  line-height: 1.02;
+}
+
+.an-plegado {
+  padding: 0 var(--margen);
+}
+
+.an-blk + .an-plegado {
+  padding-top: 40px;
+}
+
+@media (min-width: 900px) {
+  .an-blk {
+    padding: 120px 0 0;
+  }
+
+  .an-blk h2 {
+    font-size: clamp(48px, 5.2vw, 72px);
+  }
+
+  /* Título a la izquierda y contenido a la derecha */
+  .an-lista .an-ancho,
+  .an-tabla .an-ancho,
+  .an-resenas .an-ancho {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: 72px;
+  }
+
+  .an-cont > :first-child {
+    margin-top: 0;
+  }
+}
+
+.an-entrada,
+.an-parrafo {
+  margin-top: 12px;
+}
+
+/* En el teléfono una por fila, la foto a un lado; en la computadora, tres */
+.an-rejilla {
+  display: grid;
+  gap: 32px;
+  margin-top: 18px;
+}
+
+.an-tarjeta {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  column-gap: 14px;
+  row-gap: 6px;
+  min-width: 0;
+}
+
+.an-ir,
+.an-marco {
+  display: block;
+}
+
+.an-tarjeta > .an-ir,
+.an-tarjeta > .an-marco {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: start;
+}
+
+.an-marco {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+/* Sin recorte, la foto de siempre */
+.an-marco:not(.rincon) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.an-tarjeta > :is(h3, p, ul) {
+  grid-column: 2;
+}
+
+.an-tarjeta h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.an-tarjeta h3 a {
+  display: block;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.an-blk .an-tarjeta h3 a {
+  color: var(--ink);
+}
+
+.an-tarjeta p,
+.an-tarjeta ul {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.an-tarjeta ul {
+  list-style: none;
+  color: var(--muted-ink);
+}
+
+.an-tarjeta .an-boton {
+  grid-column: 1 / -1;
+  align-self: end;
+  min-height: 48px;
+  text-align: center;
+}
+
+/* En el teléfono el trío no cabe a un lado: va a todo el ancho */
+@media (max-width: 699px) {
+  .an-tarjeta > .an-marco.trio {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .an-tarjeta > .an-marco.trio ~ :is(h3, p, ul) {
+    grid-column: 1 / -1;
+  }
+
+  .an-tarjeta:has(> .trio) {
+    grid-template-rows: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .an-rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .an-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* En columna, el enlace de la foto no puede encogerse: el rincón no mide nada solo */
+  .an-tarjeta > .an-ir,
+  .an-tarjeta > .an-marco {
+    align-self: stretch;
+  }
+
+  .an-tarjeta h3 {
+    font-size: 21px;
+  }
+
+  .an-tarjeta h3 a {
+    min-height: 0;
+  }
+
+  .an-tarjeta p,
+  .an-tarjeta ul {
+    font-size: 15px;
+  }
+
+  .an-tarjeta .an-boton {
+    margin-top: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .an-rejilla {
+    gap: 32px;
+  }
+}
+
+.an-casos li .an-icono {
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 24px;
+  height: 24px;
+  color: var(--pine);
+}
+
+.an-casos li {
+  position: relative;
+}
+
+.an-casos li:has(.an-icono) {
+  padding-left: 38px;
+}
+
+.an-casos,
+.an-puntos,
+.an-numeros {
+  margin-top: 20px;
+}
+
+.an-casos,
+.an-puntos {
+  list-style: none;
+}
+
+.an-casos li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--accent-line);
+}
+
+.an-casos strong {
+  display: block;
+  color: var(--pine);
+}
+
+.an-puntos li {
+  position: relative;
+  padding: 7px 0 7px 28px;
+}
+
+.an-puntos li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 14px;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.an-numeros {
+  padding-left: 22px;
+}
+
+.an-numeros li {
+  margin-bottom: 14px;
+  padding-left: 6px;
+}
+
+.an-numeros li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.an-subtitulo {
+  margin-top: 28px;
+  font-size: 24px;
+}
+
+.an blockquote {
+  margin-top: 20px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--pine);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.an blockquote.an-cita {
+  max-width: 640px;
+  margin: 32px 0 0;
+}
+
+.an-nota {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted-ink);
+}
+
+.an-blk a:not(.btn),
+.an-plegado a {
+  color: var(--pine);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.an-mas {
+  margin-top: 16px;
+}
+
+.an-mas a,
+.an-casos a,
+.an-ayuda a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.an-tabla-t table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+
+.an-tabla-t th,
+.an-tabla-t td {
+  padding: 10px 8px 10px 0;
+  border-bottom: 1px solid var(--accent-line);
+  vertical-align: top;
+  text-align: left;
+}
+
+/* En el teléfono cada fila es una tarjeta: cuatro columnas no caben */
+@media (max-width: 600px) {
+  .an-tabla-t thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .an-tabla-t table,
+  .an-tabla-t tbody,
+  .an-tabla-t tr,
+  .an-tabla-t th,
+  .an-tabla-t td {
+    display: block;
+  }
+
+  .an-tabla-t tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  .an-tabla-t th,
+  .an-tabla-t td {
+    padding: 0;
+    border: 0;
+  }
+
+  .an-tabla-t th::before {
+    content: "Si pagas: ";
+    font-weight: 400;
+  }
+
+  .an-tabla-t td::before {
+    content: attr(data-col) ": ";
+    color: var(--muted-ink);
+  }
+}
+
+.an-cierre {
+  padding-bottom: 76px;
+  text-align: center;
+}
+
+.an-cierre .an-boton {
+  max-width: 420px;
+}
+
+.an-ayuda {
+  margin-top: 24px;
+  font-size: 14.5px;
+  color: var(--muted-ink);
+}
+
+.an-garantia {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted-ink);
+  text-wrap: balance;
+}
+
+.an a:focus-visible,
+.an button:focus-visible,
+.an summary:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--pine-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .an * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Las reseñas, como en la ficha: una grande, sin caja, y las demás plegadas */
+.an-resenas .card {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.an-resenas .card .stars {
+  color: var(--noche);
+}
+
+.an-resenas .card .quote {
+  margin: 8px 0 12px;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.an-resenas .resenas-resto {
+  margin-top: 16px;
+  border-top: 1px solid var(--accent-line);
+}
+
+.an-resenas .resenas-resto > summary {
+  min-height: 56px;
+  font-weight: 700;
+}
+
+.an-resenas .resenas-mas .card .quote {
+  font-size: var(--t-texto);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.an-resenas .resenas-mas .card + .card {
+  margin-top: 32px;
+}
+
+.an-resenas .resenas-google {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.an-resenas .resenas-google a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+}
+
+@media (min-width: 900px) {
+  .an-resenas .card .quote {
+    font-size: 34px;
+  }
+}
+
+.an-blk a:not(.btn),
+.an-plegado a {
+  color: var(--verde);
+}

@@ -82,15 +82,18 @@ def test_enlaces_internos(pagina):
     assert not rotos, f"enlaces rotos: {sorted(rotos)}"
 
 
-def test_mismo_pie_en_la_home_el_blog_y_las_legales():
+def test_un_solo_pie_en_todo_el_sitio():
     """El pie sale de plantillas/parciales/pie.html: si alguien lo edita a mano
     en una página, aquí se nota."""
-    paginas = ["index.html", "privacidad.html", "terminos.html", "blog.html",
+    # Excepciones a propósito: la guía y el mensaje privados, y el 404
+    paginas = ["index.html", "privacidad.html", "terminos.html", "blog.html", "set-de-3.html", "regalo.html",
+               "encuentra-tu-bonsai.html",
+               *(p.relative_to(PUBLICO).as_posix() for p in (PUBLICO / "bonsais").glob("*.html")),
                *(p.relative_to(PUBLICO).as_posix() for p in (PUBLICO / "blog").glob("*.html"))]
     # En el blog las rutas van absolutas (/Media/...): viven un nivel más abajo
     pies = {
         nombre: rutas_absolutas(re.search(
-            r"<footer>.*?</footer>", (PUBLICO / nombre).read_text(encoding="utf-8"), re.S
+            r'<footer class="pie">.*?</footer>', (PUBLICO / nombre).read_text(encoding="utf-8"), re.S
         ).group(0))
         for nombre in paginas
     }

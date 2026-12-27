@@ -255,6 +255,14 @@ def validar_catalogo(datos):
             error = listo_para_publicar(pid, producto["precio"], producto["imagen"])
             if error:
                 return error
+    # Los conjuntos (el Set de 3) solo pueden nombrar bonsáis que existen
+    for producto in datos:
+        piezas = producto.get("piezas", [])
+        if not isinstance(piezas, list):
+            return f"En '{producto['id']}', piezas tiene que ser una lista"
+        faltan = [x for x in piezas if x not in vistos or x == producto["id"]]
+        if faltan:
+            return f"'{producto['id']}' nombra piezas que no están en el catálogo: {', '.join(map(str, faltan))}"
     return None
 
 

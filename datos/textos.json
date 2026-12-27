@@ -1,0 +1,5 @@
+{
+  "_comentario": "Textos que salen en varias páginas. Se escriben una sola vez aquí y el generador los copia (marcas {{GARANTIA}} en los datos, data-texto en index.html).",
+  "garantia": "Si llega en mal estado, te lo reponemos sin costo. Mándanos fotos de la planta y del empaque dentro de las primeras 48 horas. No cubre daños por no seguir los cuidados de su ficha.",
+  "garantiaCorta": "Si llega en mal estado, escríbenos en las primeras 48 horas y te lo reponemos."
+}

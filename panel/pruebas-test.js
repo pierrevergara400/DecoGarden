@@ -153,8 +153,9 @@ async function correr() {
     const cfg = conPerfiles(config, { a: perfil({ luz: ['poca', 'indirecta', 'sol'] }) });
     ['poca', 'indirecta'].forEach((luz) => {
       const res = M.recomendar(M.prepararProductos([item('a', 30, 30)], cfg), { luz }, cfg);
-      ok(res.resultados.every((c) => c.condicionLuz), `${luz}: recomendado sin condición`);
-      ok(res.estado === 'luz-alternativa' || res.estado === 'sin-compatibles', `${luz}: ${res.estado}`);
+      igual(res.resultados.length, 0, `${luz}: recomienda sin sol`);
+      igual(res.estado, 'sin-compatibles');
+      ok(res.sinSol && !res.coleccion, `${luz}: sin decir que falta sol`);
     });
   });
 
@@ -187,10 +188,10 @@ async function correr() {
   });
 
   prueba('Luz alternativa: cada tarjeta lleva la condición escrita', () => {
-    const cfg = conPerfiles(config, { a: perfil({ luz: ['sol'] }), b: perfil({ luz: ['sol'] }) });
-    const res = M.recomendar(M.prepararProductos([item('a', 30, 30), item('b', 25, 30)], cfg), { luz: 'poca' }, cfg);
+    const cfg = conPerfiles(config, { a: perfil({ luz: ['exterior'] }), b: perfil({ luz: ['exterior'] }) });
+    const res = M.recomendar(M.prepararProductos([item('a', 30, 30), item('b', 25, 30)], cfg), { luz: 'sol' }, cfg);
     igual(res.estado, 'luz-alternativa');
-    ok(res.resultados.every((c) => /sol directo/i.test(c.condicionLuz)), 'falta la condición');
+    ok(res.resultados.every((c) => /exterior/i.test(c.condicionLuz)), 'falta la condición');
   });
 
   prueba('«No estoy seguro» no filtra, pero cada tarjeta dice qué luz necesita', () => {

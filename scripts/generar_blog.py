@@ -27,7 +27,7 @@ from datetime import date
 
 from rutas import BLOG, CARPETA_BLOG, PLANTILLAS, PUBLICO, SITIO
 from comun import esc, escribir_si_cambia, html_seguro, leer_json, renderizar, ruta_publica
-from sellado import cambiar_dominio, pegar_pie, rutas_absolutas, sellar_assets
+from sellado import cambiar_dominio, pegar_cabecera, pegar_pie, rutas_absolutas, sellar_assets
 
 try:
     from PIL import Image
@@ -361,42 +361,6 @@ def generar_indice(publicados):
     return "blog.html", escribir_sellada(PUBLICO / "blog.html", salida)
 
 
-# Cuántos artículos enseña la home. Los demás, en /blog.
-EN_LA_HOME = 3
-HOME = PUBLICO / "index.html"
-MARCAS_HOME = re.compile(r"(<!-- BLOG-HOME:INICIO -->).*?(\n\s*<!-- BLOG-HOME:FIN -->)", re.S)
-SECCION_HOME = re.compile(r'<section class="blk blog-home"( hidden)? id="blog">')
-
-
-def generar_home(publicados):
-    """Los últimos artículos en la sección "Del blog" de la home.
-
-    index.html se escribe a mano; de él solo tocamos lo que hay entre las
-    marcas BLOG-HOME y el atributo hidden de la sección, que se pone cuando no
-    hay nada publicado para no enseñar un título sobre una sección vacía.
-    """
-    if not HOME.is_file():
-        return None
-    html_home = HOME.read_text(encoding="utf-8")
-    if not MARCAS_HOME.search(html_home):
-        print("  ! index.html no tiene las marcas BLOG-HOME: la home queda sin blog")
-        return None
-
-    ultimos = publicados[:EN_LA_HOME]
-    listado = (
-        '\n        <div class="post-grid">\n'
-        + "\n".join("  " + tarjeta(p, titulo="h3").replace("\n", "\n  ") for p in ultimos)
-        + "\n        </div>"
-        if ultimos else ""
-    )
-    salida = MARCAS_HOME.sub(lambda m: m.group(1) + listado + m.group(2), html_home)
-    salida = SECCION_HOME.sub(
-        '<section class="blk blog-home"' + ("" if ultimos else " hidden") + ' id="blog">',
-        salida,
-    )
-    return "index.html", escribir_sellada(HOME, salida)
-
-
 def main():
     for ruta in (PLANTILLA_POST, PLANTILLA_INDICE, BLOG):
         if not ruta.exists():
@@ -404,6 +368,8 @@ def main():
 
     for nombre in cambiar_dominio():
         print(f"  ACT {nombre} (dominio de rutas.py)")
+    for nombre in pegar_cabecera():
+        print(f"  ACT {nombre} (cabecera común)")
     for nombre in pegar_pie():
         print(f"  ACT {nombre} (pie común)")
 
@@ -450,11 +416,6 @@ def main():
 
     archivo, cambio = generar_indice(publicados)
     print(f"  {'ACT' if cambio else ' = '} {archivo}")
-
-    resultado = generar_home(publicados)
-    if resultado:
-        archivo, cambio = resultado
-        print(f"  {'ACT' if cambio else ' = '} {archivo} (sección del blog)")
 
     print("\nListo. Ahora corre scripts/generar_productos.py para sellar los assets "
           "y actualizar el sitemap.")

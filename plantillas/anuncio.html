@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA — no editar set-de-3.html ni regalo.html a mano, se regeneran.
+  El texto sale de datos/anuncios.json; precios y medidas, de catalog.json.
+  Después ejecuta:  python scripts/generar_productos.py
+-->
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6EEDC">
+  <title>{{ titulo }}</title>
+  <link rel="icon" href="Media/Decogarden 3.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="Icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="canonical" href="{{ sitio }}{{ ruta }}">
+
+  <meta name="description" content="{{ descripcion }}">
+
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="{{ sitio }}{{ ruta }}">
+  <meta property="og:title" content="{{ titulo }}">
+  <meta property="og:description" content="{{ descripcion }}">
+  <meta property="og:image" content="{{ sitio }}{{ og_imagen }}">
+  <meta property="og:image:secure_url" content="{{ sitio }}{{ og_imagen }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="{{ og_lado }}">
+  <meta property="og:image:height" content="{{ og_lado }}">
+  <meta property="og:image:alt" content="{{ foto.alt }}">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="{{ titulo }}">
+  <meta property="twitter:description" content="{{ descripcion }}">
+  <meta property="twitter:image" content="{{ sitio }}{{ og_imagen }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
+      rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/marco.css">
+  <link rel="stylesheet" href="assets/css/pedido.css">
+  <link rel="stylesheet" href="assets/css/rincon.css">
+  <link rel="stylesheet" href="assets/css/anuncio.css">
+
+  <script type="application/ld+json">{{ schema }}</script>
+
+  <!-- Meta Pixel — el producto se declara antes para que ViewContent lo lleve -->
+  <script>window.DG_PRODUCTO = {{ producto_js }};</script>
+  <script src="assets/js/pixel.js"></script>
+  <script src="assets/js/origen.js"></script>
+</head>
+
+{% macro pedir(pid, texto, clase="btn btn-primary an-boton", principal=false) -%}
+<button type="button" class="{{ clase }}" data-pedir="{{ pid }}"{% if regalo %} data-regalo{% endif %}{% if principal %} data-principal{% endif %}>{{ texto }}</button>
+{%- endmacro %}
+
+{# Trazos de Lucide (https://lucide.dev), licencia ISC, Copyright (c) Lucide
+   Contributors: "sun" tal cual. La ventana con sol y el sol tachado se armaron
+   para este sitio sobre ese mismo sol. #}
+{% macro icono(nombre) -%}
+<svg class="an-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if nombre == "ventana" %}<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/><circle cx="16.5" cy="7.5" r="1.8"/>
+{%- else %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+{%- if nombre == "sin-sol" %}<path d="M3 3l18 18"/>{% endif %}
+{%- endif %}</svg>
+{%- endmacro %}
+
+{% macro cuerpo(b) -%}
+{% if b.entrada %}<p class="an-entrada">{{ b.entrada }}</p>{% endif %}
+        {% if b.tipo == "tarjetas" %}
+        <div class="an-rejilla">
+          {% for i in b["items"] %}
+          <article class="an-tarjeta">
+            {% if i.ficha %}<a class="an-ir" href="{{ i.ficha }}" tabindex="-1" aria-hidden="true">{% endif %}
+            {%- if i.escena %}{{ i.escena }}
+            {%- else %}<span class="an-marco"><img src="{{ i.foto }}" alt="{{ i.alt }}" width="{{ i.ancho }}" height="{{ i.alto }}" loading="lazy" decoding="async"></span>
+            {%- endif %}{% if i.ficha %}</a>{% endif %}
+            <h3>{% if i.ficha %}<a href="{{ i.ficha }}">{{ i.titulo }}</a>{% else %}{{ i.titulo }}{% endif %}</h3>
+            <p>{{ i.texto }}</p>
+            <ul>
+              {% for k, v in i.datos %}<li><b>{{ k }}:</b> {{ v }}</li>{% endfor %}
+            </ul>
+            {% if i.boton %}{{ pedir(i.boton.pedir, i.boton.texto) }}{% endif %}
+            {% if i.enlace %}<a class="btn btn-ghost an-boton" href="{{ i.enlace.url }}">{{ i.enlace.texto }}</a>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if b.tipo == "lista" and b["items"] %}
+        {% if b.subtitulo %}<h3 class="an-subtitulo">{{ b.subtitulo }}</h3>{% endif %}
+        {% set etiqueta = "ol" if b.estilo == "numeros" else "ul" %}
+        <{{ etiqueta }} class="an-{{ b.estilo }}">
+          {% for i in b["items"] %}
+          <li>{% if i.icono %}{{ icono(i.icono) }}{% endif %}{% if i.titulo %}<strong>{{ i.titulo }}</strong> {% endif %}{{ i.texto }}{% if i.enlace %}
+            <a href="{{ i.enlace.url }}">{{ i.enlace.texto }}</a>{% endif %}</li>
+          {% endfor %}
+        </{{ etiqueta }}>
+        {% endif %}
+        {% if b.tipo == "tabla" %}
+        <table class="an-tabla-t">
+          <thead><tr>{% for c in b.columnas %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {% for fila in b.filas %}
+            <tr><th scope="row">{{ fila[0] }}</th>{% for celda in fila[1:] %}<td data-col="{{ b.columnas[loop.index] }}">{{ celda }}</td>{% endfor %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+        {% for p in b.parrafos %}<p class="an-parrafo">{{ p }}</p>{% endfor %}
+        {% if b.cita %}<blockquote>{{ b.cita }}</blockquote>{% endif %}
+        {% if b.nota %}{% if b.tipo == "tarjetas" %}<blockquote class="an-cita">{{ b.nota }}</blockquote>{% else %}<p class="an-nota">{{ b.nota }}</p>{% endif %}{% endif %}
+        {% if b.enlace %}<p class="an-mas"><a href="{{ b.enlace.url }}">{{ b.enlace.texto }}</a></p>{% endif %}
+{%- endmacro %}
+
+<body class="an">
+
+{% include "parciales/cabecera.html" %}
+
+  <main style="--filas: {{ filas }}">
+    <section class="an-hero">
+      <div class="an-foto">
+        <div class="galeria">
+          {% if escena %}{{ escena }}{% endif %}
+          <figure class="foto an-real"><img src="{{ foto.src }}" alt="{{ foto.alt }}" sizes="(max-width: 900px) 100vw, 660px" width="{{ foto.ancho }}" height="{{ foto.alto }}"
+            style="--w: {{ foto.ancho }}; --h: {{ foto.alto }}" {% if escena %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async">
+            {%- if foto.pie %}<p class="pie-foto">{{ foto.pie }}</p>{% endif %}</figure>
+        </div>
+        {% if escena %}<p class="contador" aria-hidden="true"><span>1</span>/2</p>{% endif %}
+      </div>
+      <div class="an-texto">
+        <h1>{{ h1 }}</h1>
+        <p class="an-linea">{{ linea }}</p>
+        <p class="an-precio"><strong>{{ precio }}</strong> <span class="etiqueta-envio">Envío incluido</span>
+          {%- if nota_precio %} <span class="an-nota-precio">{{ nota_precio }}</span>{% endif %}</p>
+        {{ pedir(pid, boton, principal=true) }}
+        <p class="an-entrega">{{ entrega }}</p>
+        <ul class="an-confianza">{% for c in confianza %}<li>{{ c }}</li>{% endfor %}</ul>
+        <p class="an-garantia">{{ garantia_corta }}</p>
+      </div>
+    </section>
+
+{% for b in bloques %}
+    {% if b.tipo == "preguntas" %}
+    <section class="an-plegado" aria-label="{{ b.titulo }}" style="--fila: {{ b.fila }}">
+      <div class="an-ancho">
+        {% for i in b["items"] %}
+        <details class="dg-acordeon">
+          <summary><h2>{{ i.p }}</h2><span class="plus" aria-hidden="true"></span></summary>
+          <div class="dg-cont"><p>{{ i.r }}</p></div>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+    {% elif b.tipo == "cierre" %}
+    <section class="an-blk an-resenas">
+      <div class="an-ancho">
+        <h2>Lo que dicen quienes ya lo tienen</h2>
+        <div class="an-cont">
+{{ resenas }}
+        </div>
+      </div>
+    </section>
+    <section class="an-blk an-cierre">
+      <div class="an-ancho">
+        {{ pedir(pid, boton) }}
+        <p class="an-ayuda">{{ b.ayuda.texto }}
+          <a href="{{ b.ayuda.url }}" target="_blank" rel="noopener">{{ b.ayuda.enlace }}</a></p>
+      </div>
+    </section>
+    {% elif b.tipo == "tarjetas" or b.abierto %}
+    <section class="an-blk an-{{ b.tipo }}">
+      <div class="an-ancho">
+        <h2>{{ b.titulo }}</h2>
+        <div class="an-cont">
+        {{ cuerpo(b) }}
+        </div>
+      </div>
+    </section>
+    {% else %}
+    <section class="an-plegado" style="--fila: {{ b.fila }}">
+      <div class="an-ancho">
+        <details class="dg-acordeon">
+          <summary><h2>{{ b.titulo }}</h2><span class="plus" aria-hidden="true"></span></summary>
+          <div class="dg-cont">
+            {{ cuerpo(b) }}
+          </div>
+        </details>
+      </div>
+    </section>
+    {% endif %}
+{% endfor %}
+  </main>
+
+{% include "parciales/pie.html" %}
+
+  <div class="dg-barra" hidden>
+    <div class="dg-barra-texto">
+      <strong>{{ barra }}</strong>
+      <span>{{ precio }}</span>
+    </div>
+    {{ pedir(pid, "Pedir", "dg-btn dg-btn-principal") }}
+  </div>
+
+{% include "parciales/pedido.html" %}
+
+  <script src="assets/js/ficha.js" defer></script>
+  <script src="assets/js/pedido-motor.js" defer></script>
+  <script src="assets/js/pedido.js" defer></script>
+</body>
+
+</html>

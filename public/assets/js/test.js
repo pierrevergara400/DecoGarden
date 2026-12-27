@@ -32,8 +32,12 @@
   const estado = {
     config: null,
     productos: [],
+    aLaVenta: new Set(),
+    coordinados: {},
     colecciones: [],
     paginas: {},
+    catalogo: [],
+    rincones: {},
     respuestas: {},
     resultado: null,
   };
@@ -89,6 +93,21 @@
     return String(texto == null ? '' : texto)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* --- Fotos ---------------------------------------------------------------
+     El árbol recortado en su rincón blanco (data/rincones.json, lo escribe el
+     generador). Sin recorte, o si ese archivo no llega, la foto de siempre.
+     Sin lazy en el rincón: se vería un momento la sombra sin árbol. */
+  function foto(clase, item, { sizes, alt, carga = '', lado, src }) {
+    const r = estado.rincones[item && item.id];
+    const texto = esc(alt);
+    if (r) {
+      return `<span class="${clase} rincon" style="${esc(r.style)}"><img src="${esc(r.src)}" srcset="${esc(r.srcset)}"
+          sizes="${sizes}" alt="${texto}" width="1000" height="1000" decoding="async"${carga === 'primera' ? '' : ' fetchpriority="low"'}></span>`;
+    }
+    return `<span class="${clase}"><img src="${esc(src)}" alt="${texto}"${carga === 'primera' ? ' loading="eager"' : ' loading="lazy"'}
+        width="${lado}" height="${lado}"></span>`;
   }
 
   /* --- Sesión --------------------------------------------------------------
@@ -235,8 +254,11 @@
 
     const opciones = pregunta.opciones.map((o) => {
       const marcada = elegida === o.id;
+      // La foto de una opción es la de un bonsái del catálogo: así se sabe cuál
       const visual = o.imagen
-        ? `<span class="t-op-foto"><img src="${esc(o.imagen)}" alt="" loading="lazy" width="300" height="300"></span>`
+        ? foto('t-op-foto', estado.catalogo.find((x) => x.imagen === o.imagen
+          || o.imagen.startsWith(`Images/productos/${x.id}/`)),
+          { src: chica(o.imagen), alt: '', lado: 300, sizes: '(max-width: 639px) 60vw, 220px' })
         : `<span class="t-op-icono">${icono(o.icono)}</span>`;
       return `<button type="button" class="t-op${marcada ? ' marcada' : ''}" data-valor="${esc(o.id)}"
           aria-pressed="${marcada}">
@@ -394,7 +416,19 @@
     return [p.item.altura, nombres[p.tamano]].filter(Boolean).join(' · ');
   }
 
-  function tarjeta(c, i, res) {
+  /* Solo lo que el pedido sabe vender: un bonsái del catálogo, con precio.
+     Las colecciones del test que no son un producto se consultan por WhatsApp. */
+  function botonAgregar(p) {
+    const coordinar = estado.coordinados[p.id];
+    if (coordinar) {
+      return `<a class="t-btn t-btn-principal" href="${esc(coordinar.url)}" target="_blank" rel="noopener">Coordinar por WhatsApp</a>`;
+    }
+    // Qué se puede pedir lo decide data/tienda.json, igual que en el pedido
+    if (!estado.aLaVenta.has(p.id)) return '';
+    return `<button type="button" class="t-btn t-btn-principal" data-agregar="${esc(p.id)}">Agregar al pedido</button>`;
+  }
+
+  function tarjeta(c, i, res, conEtiquetas) {
     const p = c.producto;
     const perfil = p.perfil;
     const dificultad = (estado.config.dificultades || {})[perfil.dificultad] || '';
@@ -404,19 +438,22 @@
     } else if (c.alternativa) {
       etiqueta = '<span class="t-etiqueta t-etiqueta-suave">Alternativa cercana</span>';
     }
+    // La etiqueta va bajo la foto, para no tapar la copa. La que no tiene deja
+    // su hueco, así los nombres quedan a la misma altura
+    if (!etiqueta && conEtiquetas) etiqueta = '<span class="t-etiqueta t-etiqueta-hueco" aria-hidden="true">&nbsp;</span>';
 
     const razones = c.razones.slice(0, 4).map((r) => `<li>${icono('check')}<span>${esc(r)}</span></li>`).join('');
     const avisos = [c.condicionLuz].concat(c.avisos).filter(Boolean)
       .map((a) => `<li>${icono('aviso')}<span>${esc(a)}</span></li>`).join('');
 
     return `<article class="t-tarjeta${i === 0 && !c.alternativa ? ' destacada' : ''}" style="--i:${i}">
-      <div class="t-tarjeta-foto">
-        <img src="${esc(p.item.imagen)}" alt="${esc(p.item.nombre)}" loading="${i === 0 ? 'eager' : 'lazy'}"
-          width="600" height="600">
-        ${etiqueta}
+      <div class="t-tarjeta-marco">
+        ${foto('t-tarjeta-foto', p.item, { src: chica(p.item.imagen), alt: p.item.nombre, lado: 600,
+          carga: i === 0 ? 'primera' : '', sizes: '(max-width: 639px) 125vw, (max-width: 959px) 65vw, 480px' })}
         ${c.borrador ? '<span class="t-etiqueta t-etiqueta-borrador">Borrador</span>' : ''}
       </div>
       <div class="t-tarjeta-cuerpo">
+        ${etiqueta}
         <h2 class="t-tarjeta-nombre">${esc(p.item.nombre)}</h2>
         <p class="t-tarjeta-meta"><strong>${esc(p.item.precio)}</strong><span>${esc(datoTamano(p))}</span></p>
         <p class="t-tarjeta-desc">${esc(p.item.descripcion)}</p>
@@ -427,9 +464,10 @@
           ${perfil.ubicacionTexto ? `<div><dt>Dónde ponerlo</dt><dd>${esc(perfil.ubicacionTexto)}</dd></div>` : ''}
         </dl>
         <div class="t-tarjeta-acciones">
+          ${botonAgregar(p)}
           <button type="button" class="t-btn t-btn-secundario" data-detalle="${esc(p.id)}" data-pos="${i + 1}">Ver detalles</button>
-          <a class="t-btn t-btn-wa" href="${esc(enlaceWa(p))}" target="_blank" rel="noopener"
-            data-wa="${esc(p.id)}" data-pos="${i + 1}">${WHATSAPP_SVG} Consultar por WhatsApp</a>
+          ${estado.coordinados[p.id] ? '<span class="t-hueco-wa" aria-hidden="true"></span>' : `<a class="t-enlace t-ayuda" href="${esc(enlaceWa(p))}" target="_blank" rel="noopener"
+            data-wa="${esc(p.id)}" data-pos="${i + 1}">Consultar por WhatsApp</a>`}
         </div>
       </div>
     </article>`;
@@ -441,7 +479,8 @@
     const p = c.producto;
     const t = estado.config.textos;
     const fotos = (p.piezas.length ? p.piezas.map((x) => x.item) : [p.item]).slice(0, 3)
-      .map((item) => `<img src="${esc(item.imagen)}" alt="${esc(item.nombre)}" loading="lazy" width="400" height="400">`)
+      .map((item) => foto('t-coleccion-foto', item, { src: chica(item.imagen), alt: item.nombre, lado: 400,
+        sizes: '(max-width: 759px) 90vw, 480px' }))
       .join('');
     const incluye = (p.item.incluye || []).map((x) => `<li>${esc(x)}</li>`).join('');
     const razones = c.razones.slice(0, 3).map((r) => `<li>${icono('check')}<span>${esc(r)}</span></li>`).join('');
@@ -452,10 +491,10 @@
     return `<section class="t-coleccion" aria-labelledby="tColeccionNombre">
       <div class="t-coleccion-fotos t-coleccion-fotos-${piezas}">
         ${fotos}
-        <span class="t-etiqueta">${esc(t.coleccionEtiqueta || 'Colección')}</span>
         ${c.borrador ? '<span class="t-etiqueta t-etiqueta-borrador">Borrador</span>' : ''}
       </div>
       <div class="t-coleccion-cuerpo">
+        <span class="t-etiqueta">${esc(t.coleccionEtiqueta || 'Colección')}</span>
         <p class="t-antetitulo">${esc(t.coleccionAntetitulo || '')}</p>
         <h2 class="t-tarjeta-nombre" id="tColeccionNombre">${esc(p.item.nombre)}</h2>
         <p class="t-tarjeta-meta"><strong>${esc(p.item.precio)}</strong><span>${esc(p.item.detallePrecio)}</span></p>
@@ -464,9 +503,10 @@
         ${razones ? `<ul class="t-razones">${razones}</ul>` : ''}
         ${avisos ? `<ul class="t-avisos">${avisos}</ul>` : ''}
         <div class="t-tarjeta-acciones">
+          ${botonAgregar(p)}
           <button type="button" class="t-btn t-btn-secundario" data-detalle="${esc(p.id)}" data-pos="4">Ver detalles</button>
-          <a class="t-btn t-btn-wa" href="${esc(enlaceWa(p))}" target="_blank" rel="noopener"
-            data-wa="coleccion:${esc(p.id)}" data-pos="4">${WHATSAPP_SVG} Consultar por WhatsApp</a>
+          <a class="t-enlace t-ayuda" href="${esc(enlaceWa(p))}" target="_blank" rel="noopener"
+            data-wa="coleccion:${esc(p.id)}" data-pos="4">Consultar por WhatsApp</a>
         </div>
       </div>
     </section>`;
@@ -478,8 +518,17 @@
     const n = res.resultados.length;
     const seccion = $('#tResultados');
 
+    const t = estado.config.textos;
     let cuerpo;
-    if (!n) {
+    if (!n && res.sinSol) {
+      cuerpo = `
+        <div class="t-vacio">
+          <div class="t-vacio-icono">${icono('idea')}</div>
+          <p>${esc(t.sinSol)}</p>
+          <a class="t-enlace t-ayuda" href="${esc(enlaceWa())}" target="_blank" rel="noopener"
+            data-wa="ninguno">${esc(t.sinSolAyuda)}</a>
+        </div>`;
+    } else if (!n) {
       cuerpo = `
         <div class="t-vacio">
           <div class="t-vacio-icono">${icono('idea')}</div>
@@ -488,14 +537,15 @@
             data-wa="ninguno">${WHATSAPP_SVG} Pedir ayuda por WhatsApp</a>
         </div>`;
     } else {
-      cuerpo = `<div class="t-tarjetas t-tarjetas-${n}">${res.resultados.map((c, i) => tarjeta(c, i, res)).join('')}</div>`
+      const conEtiquetas = res.resultados.some((c, i) => c.alternativa || (i === 0 && res.estado !== 'luz-alternativa'));
+      cuerpo = `<div class="t-tarjetas t-tarjetas-${n}">${res.resultados.map((c, i) => tarjeta(c, i, res, conEtiquetas)).join('')}</div>`
         + (res.coleccion ? tarjetaColeccion(res.coleccion) : '');
     }
 
     seccion.innerHTML = `
       <header class="t-res-cabecera">
         <p class="t-antetitulo">Tu resultado</p>
-        <h1 id="tTituloResultados">${esc(n ? tituloResultados(res) : 'Busquemos juntos tu bonsái')}</h1>
+        <h1 id="tTituloResultados">${esc(n ? tituloResultados(res) : (res.sinSol && t.sinSolTitulo) || 'Busquemos juntos tu bonsái')}</h1>
         ${n ? `<p class="t-res-intro">${esc(explicacion(res))}</p>` : ''}
         <div class="t-res-respuestas">
           <ul class="t-pastillas" aria-label="Tus respuestas">${pastillas()}</ul>
@@ -504,14 +554,14 @@
       </header>
       ${cuerpo}
       <div class="t-res-acciones">
-        ${n > 1 ? `<a class="t-btn t-btn-wa t-btn-grande" href="${esc(enlaceWa())}" target="_blank" rel="noopener"
-          data-wa="todos">${WHATSAPP_SVG} Ver los ${n} por WhatsApp</a>` : ''}
+        ${n > 1 ? `<a class="t-enlace t-ayuda" href="${esc(enlaceWa())}" target="_blank" rel="noopener"
+          data-wa="todos">Consultar los ${n} por WhatsApp</a>` : ''}
         <div class="t-res-secundarias">
           <button type="button" class="t-btn t-btn-fantasma" data-accion="cambiar">Volver a cambiar mis respuestas</button>
           <button type="button" class="t-btn t-btn-fantasma" data-accion="repetir">Repetir test</button>
         </div>
       </div>
-      <p class="t-nota">${esc(estado.config.textos.notaPrecios)}</p>`;
+      ${n ? `<p class="t-nota">${esc(t.notaPrecios)}</p>` : ''}`;
 
     mostrar('tResultados');
     enfocar($('#tTituloResultados'));
@@ -583,22 +633,24 @@
 
     $('#tDetalleCaja').innerHTML = `
       <button type="button" class="t-detalle-cerrar" data-accion="cerrar" aria-label="Cerrar">${icono('cerrar')}</button>
-      <div class="t-detalle-foto"><img src="${esc(p.item.imagen)}" alt="${esc(p.item.nombre)}" width="800" height="800"></div>
+      ${foto('t-detalle-foto', p.item, { src: p.item.imagen, alt: p.item.nombre, lado: 800, carga: 'primera',
+        sizes: '(max-width: 639px) 130vw, 640px' })}
       <div class="t-detalle-cuerpo">
         <h2 id="tDetalleNombre">${esc(p.item.nombre)}</h2>
         <p class="t-detalle-desc">${esc(p.item.descripcion)}</p>
         <dl class="t-detalle-tabla">${filas.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         <p class="t-nota">${esc(estado.config.textos.notaPrecios)}</p>
         <div class="t-detalle-acciones">
-          <a class="t-btn t-btn-wa t-btn-grande" href="${esc(enlaceWa(p))}" target="_blank" rel="noopener"
-            data-wa-detalle>${WHATSAPP_SVG} Consultar por WhatsApp</a>
+          ${botonAgregar(p)}
           ${ficha ? `<a class="t-btn t-btn-secundario" href="${esc(ficha)}" data-ficha>Ver ficha completa</a>` : ''}
+          ${estado.coordinados[p.id] ? '' : `<a class="t-enlace t-ayuda" href="${esc(enlaceWa(p))}" target="_blank" rel="noopener"
+            data-wa-detalle>Consultar por WhatsApp</a>`}
         </div>
       </div>`;
 
     const dialogo = $('#tDetalle');
     dialogo.querySelector('[data-accion="cerrar"]').addEventListener('click', () => dialogo.close());
-    dialogo.querySelector('[data-wa-detalle]').addEventListener('click', () => clicWhatsApp(idMedido, posicion));
+    dialogo.querySelector('[data-wa-detalle]')?.addEventListener('click', () => clicWhatsApp(idMedido, posicion));
     const enlaceFicha = dialogo.querySelector('[data-ficha]');
     if (enlaceFicha) {
       enlaceFicha.addEventListener('click', () =>
@@ -629,13 +681,30 @@
 
   let cargando = null;
 
+  /* La copia de 480 px de una foto (scripts/fotos.py), si existe. */
+  function chica(src) {
+    const rel = String(src).replace(/^\//, '');
+    const foto = (estado.fotos || {})[rel];
+    if (!foto || !foto.anchos.includes(480)) return src;
+    const raiz = String(src).startsWith('/') ? '/' : '';
+    return raiz + rel.replace(/^Images\//, 'Images/w/').replace(/\.\w+$/, '-480.webp');
+  }
+
   function cargarDatos() {
     if (!cargando) {
       cargando = Promise.all([
         leerJSON('/data/test-bonsai.json'),
         leerJSON('/data/catalog.json'),
         leerJSON('/data/paginas.json', true),
-      ]).then(([config, catalogo, paginas]) => {
+        leerJSON('/data/tienda.json', true),
+        leerJSON('/data/fotos.json', true),
+        leerJSON('/data/rincones.json', true),
+      ]).then(([config, catalogo, paginas, tienda, fotos, rincones]) => {
+        estado.catalogo = catalogo;
+        estado.rincones = rincones || {};
+        estado.fotos = fotos.fotos || {};
+        estado.aLaVenta = new Set((tienda.productos || []).map((p) => p.id));
+        estado.coordinados = tienda.coordinados || {};
         estado.config = config;
         estado.productos = M.prepararProductos(catalogo, config);
         estado.colecciones = M.prepararColecciones(config, estado.productos);

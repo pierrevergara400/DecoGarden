@@ -1,0 +1,372 @@
+{
+  "_comentario": "Las dos páginas a las que llevan los anuncios: /set-de-3 y /regalo. Precios, medidas y nombres salen de catalog.json con las marcas {precio:id}, {suelto:id}, {nombre:id}, {altura:id} y {edad:id}. \"requiere\" quita un trozo si ese producto no está a la venta; \"sin\" lo pone solo en ese caso. Si falta el producto principal, la página no se genera. Tras editar: python scripts/generar_productos.py",
+  "set-de-3": {
+    "producto": "set-de-3",
+    "regalo": false,
+    "titulo": "Set de 3 bonsáis: Junípero, Gardenia y Azalea | DecoGarden",
+    "descripcion": "{nombre:juniperus-shakan}, {nombre:gardenia} y {nombre:azalea} por {precio:set-de-3}, con envío incluido a Ecuador continental. Con maceta, abono, ficha de cuidados y garantía de llegada sana.",
+    "foto": {
+      "src": "Images/anuncios/set-de-3.webp",
+      "alt": "Bonsáis Gardenia, Junípero Shakan y Azalea en macetas de barro",
+      "pie": "Base decorada no incluida"
+    },
+    "og": "Images/productos/set-de-3/1-principal.webp",
+    "h1": "Tres bonsáis, un solo regalo",
+    "linea": "{nombre:juniperus-shakan}, {nombre:gardenia} y {nombre:azalea}, con maceta, abono y ficha de cuidados.",
+    "nota_precio": "Por separado, {suelto:set-de-3}",
+    "boton": "Pedir el Set de 3",
+    "entrega": "Despachamos {{DIAS_DESPACHO}}. {{PLAZOS}}",
+    "confianza": ["Garantía de llegada sana", "30 días de ayuda por WhatsApp", "Foto antes del envío"],
+    "barra": "Set de 3",
+    "bloques": [
+      {
+        "tipo": "tarjetas",
+        "titulo": "Lo que trae el Set",
+        "items": [
+          {
+            "pieza": "juniperus-shakan",
+            "foto": "Images/productos/juniperus-shakan/1-principal.webp",
+            "alt": "Bonsái Junípero Shakan en maceta de barro",
+            "titulo": "{nombre:juniperus-shakan} · {precio:juniperus-shakan} por separado",
+            "texto": "El más fácil de los tres. Es resistente y sirve para empezar aunque nunca hayas cuidado un bonsái.",
+            "datos": [
+              ["Luz", "exterior, con sol directo varias horas al día."],
+              ["Altura", "{altura:juniperus-shakan}, con maceta."]
+            ]
+          },
+          {
+            "pieza": "gardenia",
+            "foto": "Images/productos/gardenia/1-principal.webp",
+            "alt": "Bonsái Gardenia en maceta de barro",
+            "titulo": "{nombre:gardenia} · {precio:gardenia} por separado",
+            "texto": "Hojas de un verde brillante y flores blancas de perfume suave. Pide un poco más de atención.",
+            "datos": [["Luz", "de 3 a 4 horas de sol directo al día."], ["Altura", "{altura:gardenia}, con maceta."]]
+          },
+          {
+            "pieza": "azalea",
+            "foto": "Images/productos/azalea/1-principal.webp",
+            "alt": "Bonsái Azalea en maceta de barro",
+            "titulo": "{nombre:azalea} · {precio:azalea} por separado",
+            "texto": "Hoja pequeña, copa tupida y flores que resaltan sobre el verde.",
+            "datos": [
+              ["Luz", "exterior con luz abundante, protegida del sol fuerte del mediodía."],
+              ["Altura", "{altura:azalea}, con maceta."]
+            ]
+          }
+        ],
+        "nota": "Cada bonsái tiene su propia forma, así que los tuyos no serán idénticos a los de la foto. La Gardenia y la Azalea no están en flor todo el año: pueden llegarte sin flores."
+      },
+      {
+        "tipo": "lista",
+        "estilo": "casos",
+        "titulo": "¿Sirve para tu espacio?",
+        "entrada": "Los tres necesitan luz de verdad. Mira tu caso antes de pedir.",
+        "items": [
+          {
+            "titulo": "Tienes patio, terraza o balcón con sol",
+            "texto": "El Set va bien ahí. Pon el Junípero donde le dé más sol. A la Gardenia le bastan de 3 a 4 horas de sol directo. La Azalea va donde reciba la luz de la mañana y quede protegida del sol fuerte del mediodía.",
+            "icono": "sol"
+          },
+          {
+            "titulo": "Solo tienes una ventana con sol directo",
+            "texto": "El Set completo no es para ti: el Junípero y la Azalea van afuera. Llévate solo la Gardenia, si a esa ventana le da el sol de 3 a 4 horas al día.",
+            "enlace": { "texto": "Ver la Gardenia, {precio:gardenia}", "url": "/bonsais/gardenia" },
+            "icono": "ventana"
+          },
+          {
+            "titulo": "No te llega sol directo",
+            "texto": "No te lo recomendamos. Ningún bonsái vive bien en la sombra ni en un cuarto sin sol, tampoco la Gardenia. Si tienes otro rincón con sol, úsalo. Si no, preferimos decírtelo antes de que gastes.",
+            "icono": "sin-sol"
+          }
+        ],
+        "abierto": true
+      },
+      {
+        "tipo": "lista",
+        "estilo": "numeros",
+        "titulo": "Por cuál empezar y cuidado básico",
+        "entrada": "Si es tu primera vez, aprende con el Junípero: es el más resistente. La Gardenia y la Azalea son de nivel intermedio.",
+        "subtitulo": "Cuidado básico",
+        "items": [
+          {
+            "titulo": "Dales su luz.",
+            "texto": "Elige un lugar fijo para cada uno y no lo cambies a cada rato."
+          },
+          {
+            "titulo": "Toca la tierra antes de regar.",
+            "texto": "Mete el dedo a unos 2 cm de hondo. Si sale seco, riega. Si sale húmedo, revisa mañana."
+          },
+          {
+            "titulo": "Riega bien.",
+            "texto": "Moja toda la superficie hasta que el agua salga por los agujeros de abajo. No los dejes parados en un plato con agua."
+          },
+          {
+            "titulo": "Mira las hojas de la Gardenia.",
+            "texto": "Si se ponen amarillas, puede ser demasiado sol. Mándanos una foto y te decimos qué hacer."
+          }
+        ],
+        "parrafos": ["Cada planta trae su ficha con los cuidados de su especie."]
+      },
+      {
+        "tipo": "lista",
+        "estilo": "puntos",
+        "titulo": "Qué incluye por {precio:set-de-3}: macetas, abono y fichas",
+        "items": [
+          { "texto": "Los tres bonsáis, cada uno en su maceta" },
+          { "texto": "Abono" },
+          { "texto": "Una ficha de cuidados para cada planta" },
+          { "texto": "Garantía de llegada sana" },
+          { "texto": "Ayuda por WhatsApp durante tus primeros 30 días" },
+          { "texto": "Envío a Ecuador continental" },
+          { "texto": "Si es regalo, tarjeta con tu dedicatoria" }
+        ],
+        "parrafos": [
+          "El Set siempre trae Junípero Shakan, Gardenia y Azalea. Si quieres otra combinación, arma tu pedido con el catálogo. Cada planta va a su precio normal, con el envío incluido."
+        ],
+        "enlace": { "texto": "Armar mi pedido", "url": "/#catalogo" }
+      },
+      {
+        "tipo": "lista",
+        "estilo": "numeros",
+        "titulo": "Envío, pago y cómo sabes que te llega",
+        "items": [
+          {
+            "titulo": "Haces tu pedido aquí.",
+            "texto": "Nos dices ciudad, entrega y forma de pago. La web no te cobra."
+          },
+          {
+            "titulo": "Lo envías por WhatsApp.",
+            "texto": "El mensaje ya sale escrito. Tú solo presionas Enviar."
+          },
+          {
+            "titulo": "Pagas.",
+            "texto": "Te mandamos los datos para la transferencia o el link de tarjeta. Cuestan lo mismo."
+          },
+          { "titulo": "Sale tu pedido.", "texto": "{{REGLA_DESPACHO}}" },
+          {
+            "titulo": "Te mandamos la foto y el número de guía.",
+            "texto": "Primero ves tus bonsáis y luego sigues el envío."
+          },
+          {
+            "titulo": "Los recibes.",
+            "texto": "En Quito, a domicilio, {{PLAZO_DOMICILIO}} después del despacho. En otras ciudades, en la oficina de Urbano Express de tu ciudad, en {{PLAZO_OFICINA}}."
+          }
+        ],
+        "parrafos": [
+          "Fuera de Quito no hay entrega a domicilio: el reparto a domicilio toma varios días más, y un bonsái en una caja no debe esperar tanto.",
+          "Estamos en Los Galeanos, Ibarra. No tenemos local abierto al público: las visitas son solo con cita.",
+          "Más de 30 bonsáis entregados en Ecuador."
+        ],
+        "enlace": { "texto": "Nuestro RUC y nuestros datos están en los Términos", "url": "/terminos" }
+      },
+      {
+        "tipo": "preguntas",
+        "titulo": "Preguntas",
+        "items": [
+          {
+            "p": "¿Los puedo tener dentro de la casa?",
+            "r": "El Junípero y la Azalea, no: son de exterior. La Gardenia puede estar adentro solo junto a una ventana donde le dé el sol de 3 a 4 horas al día."
+          },
+          {
+            "p": "¿Y si uno llega dañado? Garantía de llegada sana",
+            "r": "{{GARANTIA}} Después, durante tus primeros 30 días, si algo te preocupa nos mandas una foto por WhatsApp y te decimos qué hacer."
+          },
+          {
+            "p": "¿Puedo mandarlo como regalo?",
+            "r": "Sí. En el pedido eliges \"Para regalo\", escribes tu dedicatoria y pones el nombre de quien lo recibe."
+          }
+        ]
+      },
+      {
+        "tipo": "cierre",
+        "ayuda": {
+          "texto": "¿Dudas con la luz de tu espacio?",
+          "enlace": "Mándanos una foto por WhatsApp",
+          "url": "https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20tengo%20una%20duda%20sobre%20el%20Set%20de%203%20bons%C3%A1is%20y%20la%20luz%20de%20mi%20espacio."
+        }
+      }
+    ]
+  },
+  "regalo": {
+    "producto": "guayacan",
+    "regalo": true,
+    "titulo": "Regala un bonsái en Ecuador | DecoGarden",
+    "descripcion": "Bonsáis para regalar desde {precio:guayacan}, con envío incluido a Ecuador continental, tarjeta con tu dedicatoria, ficha de cuidados y garantía de llegada sana.",
+    "foto": {
+      "src": "Images/productos/guayacan/1-principal.webp",
+      "alt": "Bonsái Guayacán en maceta de barro",
+      "pie": "Base decorada no incluida"
+    },
+    "og": "Images/productos/guayacan/1-principal.webp",
+    "h1": "Regala algo que siga creciendo",
+    "linea": "{nombre:guayacan}, de {edad:guayacan} de formación. Con maceta, abono, ficha de cuidados y tarjeta con tu dedicatoria.",
+    "boton": "Pedir este regalo",
+    "entrega": "Despachamos {{DIAS_DESPACHO}}. {{PLAZOS}}",
+    "confianza": ["Garantía de llegada sana", "30 días de ayuda por WhatsApp", "Foto antes del envío"],
+    "barra": "{nombre:guayacan}",
+    "puerta": { "orden": 1, "titulo": "Para regalar", "texto": "Con una tarjeta y tu dedicatoria. Desde {precio:guayacan}.", "boton": "Ver regalos", "fotos": ["gardenia"] },
+    "bloques": [
+      {
+        "tipo": "tarjetas",
+        "titulo": "Elige según la persona",
+        "items": [
+          {
+            "pieza": "guayacan",
+            "foto": "Images/productos/guayacan/1-principal.webp",
+            "alt": "Bonsái Guayacán en maceta de barro",
+            "titulo": "{nombre:guayacan} · {precio:guayacan}",
+            "texto": "Para quien nunca ha tenido un bonsái. Crece rápido y perdona los descuidos. No florece: se disfruta por su follaje y su tronco. Mide {altura:guayacan}, con maceta.",
+            "datos": [["Luz", "sol directo varias horas al día."]],
+            "boton": { "texto": "Pedir el Guayacán", "pedir": "guayacan" }
+          },
+          {
+            "requiere": "gardenia",
+            "pieza": "gardenia",
+            "foto": "Images/productos/gardenia/1-principal.webp",
+            "alt": "Bonsái Gardenia en maceta de barro",
+            "titulo": "{nombre:gardenia} · {precio:gardenia}",
+            "texto": "Para quien le gustan las flores y ya cuida plantas. Da flores blancas de perfume suave, aunque no todo el año. Mide {altura:gardenia}, con maceta.",
+            "datos": [["Luz", "de 3 a 4 horas de sol directo, en un balcón o junto a la ventana con más sol."]],
+            "boton": { "texto": "Pedir la Gardenia", "pedir": "gardenia" }
+          },
+          {
+            "requiere": "set-de-3",
+            "pieza": "set-de-3",
+            "foto": "Images/productos/set-de-3/1-principal.webp",
+            "alt": "Bonsáis Gardenia, Junípero Shakan y Azalea en macetas de barro",
+            "titulo": "Set de 3 · {precio:set-de-3}",
+            "texto": "Para un regalo más grande: {nombre:juniperus-shakan}, {nombre:gardenia} y {nombre:azalea}. Por separado, {suelto:set-de-3}.",
+            "datos": [["Luz", "patio, terraza o balcón con sol."]],
+            "enlace": { "texto": "Ver el Set de 3", "url": "/set-de-3" }
+          }
+        ],
+        "enlace": { "texto": "Ver todos los bonsáis", "url": "/#catalogo" }
+      },
+      {
+        "tipo": "lista",
+        "estilo": "casos",
+        "titulo": "¿Dónde lo va a poner?",
+        "entrada": "Es lo más importante para que el regalo viva.",
+        "items": [
+          {
+            "requiere": "set-de-3",
+            "titulo": "Patio, terraza o balcón con sol:",
+            "texto": "Guayacán o Set de 3.",
+            "icono": "sol"
+          },
+          {
+            "sin": "set-de-3",
+            "titulo": "Patio, terraza o balcón con sol:",
+            "texto": "Guayacán.",
+            "icono": "sol"
+          },
+          {
+            "requiere": "gardenia",
+            "titulo": "Ventana con sol directo de 3 a 4 horas al día:",
+            "texto": "Gardenia. El Guayacán también, junto a la ventana con más sol.",
+            "icono": "ventana"
+          },
+          {
+            "sin": "gardenia",
+            "titulo": "Ventana con sol directo de 3 a 4 horas al día:",
+            "texto": "El Guayacán, junto a la ventana con más sol.",
+            "icono": "ventana"
+          },
+          {
+            "titulo": "Un lugar sin sol directo:",
+            "texto": "ninguno. Un bonsái no vive bien en la sombra, y no queremos que tu regalo se apague.",
+            "icono": "sin-sol"
+          }
+        ],
+        "enlace": { "texto": "¿No estás seguro? Haz el test de un minuto", "url": "/encuentra-tu-bonsai" },
+        "abierto": true
+      },
+      {
+        "tipo": "lista",
+        "titulo": "Tu dedicatoria va en la tarjeta, incluida",
+        "parrafos": [
+          "Escríbela al hacer el pedido. Con unas pocas palabras basta: tu nombre, el motivo y lo que quieras decirle. La tarjeta ya está incluida en el precio."
+        ],
+        "cita": "\"Feliz cumpleaños, mamá. Para que crezca contigo.\""
+      },
+      {
+        "tipo": "tabla",
+        "titulo": "Calcula la fecha: para un día especial, paga 10 días antes",
+        "entrada": "Primero mira qué día vas a pagar.",
+        "columnas": ["Si pagas", "Sale", "En Quito", "En otras ciudades"],
+        "filas": [
+          ["Domingo", "Lunes", "Martes", "Hasta el jueves"],
+          ["Lunes", "Martes", "Miércoles", "Hasta el viernes"],
+          ["Martes", "Miércoles", "Jueves", "Hasta el sábado"],
+          ["De miércoles a sábado", "Lunes", "Martes", "Hasta el jueves"]
+        ],
+        "parrafos": [
+          "Son los tiempos normales del envío, no una fecha garantizada. Si es para un día especial, paga al menos 10 días antes. Así también queda tiempo para retirarlo en la oficina.",
+          "Escribe la fecha en tu pedido. Te decimos si alcanza antes de que pagues."
+        ]
+      },
+      {
+        "tipo": "lista",
+        "estilo": "puntos",
+        "titulo": "Qué recibe: bonsái, tarjeta, abono y ficha",
+        "items": [
+          { "texto": "El bonsái en su maceta" },
+          { "texto": "La tarjeta con tu dedicatoria" },
+          { "texto": "Abono" },
+          { "texto": "La ficha de cuidados de su especie" },
+          { "texto": "Garantía de llegada sana" },
+          { "texto": "Ayuda por WhatsApp durante sus primeros 30 días" }
+        ]
+      },
+      {
+        "tipo": "lista",
+        "titulo": "¿Vive en otra ciudad? Retira en Urbano Express",
+        "parrafos": [
+          "En Quito va a su domicilio. En las demás ciudades, el regalo viaja a la oficina de Urbano Express de esa ciudad y la persona pasa a retirarlo. En el pedido pones su nombre. Cuando sale, te mandamos el número de guía para que se lo pases.",
+          "Fuera de Quito no hay entrega a domicilio. Avísale a la persona para que lo retire apenas llegue.",
+          "Por ahora no enviamos a Galápagos ni fuera del país. Si tú estás en el exterior y la persona está en Ecuador, sí podemos enviárselo."
+        ]
+      },
+      {
+        "tipo": "lista",
+        "estilo": "numeros",
+        "titulo": "Cómo se paga: transferencia o tarjeta",
+        "items": [
+          { "titulo": "Haces el pedido aquí.", "texto": "La web no te cobra." },
+          { "titulo": "Lo envías por WhatsApp.", "texto": "El mensaje ya sale escrito." },
+          {
+            "titulo": "Pagas por transferencia o con link de tarjeta.",
+            "texto": "Te mandamos los datos por el chat. Cuestan lo mismo."
+          },
+          { "titulo": "Te mandamos la foto y sale tu regalo.", "texto": "Después recibes el número de guía." }
+        ]
+      },
+      {
+        "tipo": "preguntas",
+        "titulo": "Preguntas",
+        "items": [
+          {
+            "p": "¿Y si la persona no sabe cuidar plantas?",
+            "r": "Regala el Guayacán: es de los más fáciles. Llega con su ficha, y la persona puede escribirnos con una foto durante los primeros 30 días."
+          },
+          {
+            "p": "¿Puede ir en una oficina?",
+            "r": "Solo si está junto a una ventana con sol directo varias horas al día. La luz del foco no le alcanza."
+          },
+          {
+            "p": "¿Qué pasa si llega dañado? Garantía de llegada sana",
+            "r": "{{GARANTIA}} Después, durante tus primeros 30 días, si algo te preocupa nos mandas una foto por WhatsApp y te decimos qué hacer."
+          }
+        ]
+      },
+      {
+        "tipo": "cierre",
+        "ayuda": {
+          "texto": "¿Dudas entre dos?",
+          "enlace": "Pregúntanos por WhatsApp",
+          "url": "https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20quiero%20regalar%20un%20bons%C3%A1i%20y%20tengo%20una%20duda."
+        }
+      }
+    ]
+  }
+}

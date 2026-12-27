@@ -1,92 +1,23 @@
-// IntersectionObserver para animaciones de entrada (.rv)
-const io = new IntersectionObserver((es) => {
-  es.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: .14 });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-// Header flotante: se esconde al bajar, aparece al subir
-const topbar = document.querySelector('.topbar');
-if (topbar) {
-  let lastScrollY = 0;
-  let ticking = false;
-  const SCROLL_THRESHOLD = 8;
-  const REVEAL_ZONE = 80; // siempre visible cerca del tope
-
-  const updateHeader = () => {
-    const currentScrollY = window.scrollY;
-    const delta = currentScrollY - lastScrollY;
-    const menuOpen = mainNav && mainNav.classList.contains('open');
-
-    if (!menuOpen) {
-      if (currentScrollY <= REVEAL_ZONE) {
-        topbar.classList.remove('header-hidden');
-      } else if (delta > SCROLL_THRESHOLD) {
-        topbar.classList.add('header-hidden');
-      } else if (delta < -SCROLL_THRESHOLD) {
-        topbar.classList.remove('header-hidden');
-      }
-    }
-
-    lastScrollY = currentScrollY;
-    ticking = false;
-  };
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(updateHeader);
-      ticking = true;
-    }
-  }, { passive: true });
-}
-
-// Menú móvil (hamburguesa)
-const navToggle = document.getElementById('navToggle');
-const mainNav = document.getElementById('mainNav');
-if (navToggle && mainNav) {
-  const closeMenu = () => {
-    mainNav.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  };
-  navToggle.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
-  });
-  document.addEventListener('click', (e) => {
-    if (!mainNav.classList.contains('open')) return;
-    if (!mainNav.contains(e.target) && !navToggle.contains(e.target)) closeMenu();
-  });
-}
-
 // Configuración del catálogo dinámico
 const LIMIT = 6;
-let expanded = false;
-let current = 'todos';
+// Al volver con "atrás" desde una ficha, la página se deja como estaba: con
+// "Ver más" abierto si lo estaba, en el mismo punto y sin nada por aparecer
+const [navegacion] = performance.getEntriesByType('navigation');
+const vuelve = !!navegacion && navegacion.type === 'back_forward';
+const recordado = (clave) => {
+  try { return sessionStorage.getItem(clave); } catch (e) { return null; }
+};
+const recordar = (clave, valor) => {
+  try { sessionStorage.setItem(clave, valor); } catch (e) { /* sin memoria */ }
+};
+let expanded = vuelve && recordado('dg_ver_mas') === '1';
 let catalogData = [];
 // id -> archivo de su página de producto. Lo genera scripts/generar_productos.py.
 let paginasProducto = {};
 
 const grid = document.querySelector('.catalog-grid');
-const tabs = document.querySelectorAll('.filter-tab');
 const moreWrap = document.querySelector('.more-wrap');
 const moreBtn = document.getElementById('verMas');
-
-// Reglas de envío vigentes. Desde el 29/11/2026 el precio de cada bonsái ya
-// incluye el envío a cualquier ciudad del país, igual que en WhatsApp y en los
-// anuncios: no hay recargo ni umbral. Lo mismo en scripts/generar_productos.py.
-const ENVIO = { incluido: true, etiqueta: 'Envío incluido' };
-
-function etiquetaEnvio() {
-  return ENVIO.etiqueta;
-}
 
 // Para todo lo que se pinta con innerHTML: un nombre con comillas no rompe el
 // alt, y lo que venga en catalog.json se lee como texto, no como HTML. Es lo
@@ -106,9 +37,23 @@ const REQUIRED_FIELDS = ['nombre', 'imagen', 'categoria', 'precio', 'whatsappMsg
    home, no entra en el schema y el generador lo deja fuera del sitemap y de los
    relacionados. Sirve para preparar un arbol con calma —las fotos, la ficha— y
    encenderlo cuando este listo. Que la ausencia del campo signifique publicado
-   evita tener que marcar uno por uno los que ya estaban en linea. */
-function estaPublicado(item) {
-  return !item || item.activo !== false;
+   evita tener que marcar uno por uno los que ya estaban en linea.
+
+   Un conjunto (con "piezas", como el Set de 3) necesita ademas todas sus
+   piezas publicadas. Lo mismo que esta_publicado() en generar_productos.py. */
+function estaPublicado(item, porId) {
+  if (!item) return true;
+  if (item.activo === false) return false;
+  if (!porId) return true;
+  return (item.piezas || []).every(id => porId.has(id) && estaPublicado(porId.get(id), porId));
+}
+
+// Vendido, agotado o reservado: él o alguna de sus piezas
+const VENDIDO = /vendid|agotad|reservad/i;
+
+function estaVendido(item, porId) {
+  if (VENDIDO.test(item.badgeTexto || '')) return true;
+  return (item.piezas || []).some(id => porId.has(id) && estaVendido(porId.get(id), porId));
 }
 
 function isValidCatalogItem(item) {
@@ -128,113 +73,235 @@ function normalizeCatalogItem(item) {
   };
 }
 
+// Las copias pequeñas de cada foto (las hace scripts/fotos.py). Sin la lista se
+// pinta la foto grande, como antes.
+let fotos = {};
+// Lo que no entra al pedido y se coordina por WhatsApp (tienda.json)
+let coordinados = {};
+function copias(src) {
+  const rel = String(src).replace(/^\//, '');
+  const foto = fotos[rel];
+  if (!foto) return '';
+  const raiz = String(src).startsWith('/') ? '/' : '';
+  const base = rel.replace(/^Images\//, 'Images/w/').replace(/\.\w+$/, '');
+  const lista = foto.anchos.filter((a) => a >= 480).map((a) => `${raiz}${base}-${a}.webp ${a}w`);
+  // Los mismos tamaños que TAMANOS_TARJETA en generar_productos.py
+  const sizes = '(max-width: 599px) 100vw, (max-width: 899px) 45vw, 380px';
+  return ` srcset="${esc(lista.concat(`${src} ${foto.ancho}w`).join(', '))}" sizes="${sizes}" width="${foto.ancho}" height="${foto.alto}"`;
+}
+
+// "40 cm"; de un conjunto, entre qué alturas van sus árboles. Lo mismo
+// que altura_tarjeta() en generar_productos.py.
+let porIdCatalogo = new Map();
+function alturaTarjeta(item) {
+  if (!item.piezas) return item.altura || '';
+  const cm = item.piezas.map((id) => parseInt((porIdCatalogo.get(id) || {}).altura, 10));
+  if (!cm.every(Boolean)) return '';
+  const bajo = Math.min(...cm);
+  const alto = Math.max(...cm);
+  return bajo === alto ? `${bajo} cm` : `${bajo} a ${alto} cm`;
+}
+
+/* --- Aparecer al bajar ------------------------------------------------------
+   Cada bloque sube y se funde una sola vez. Lo que ya está en pantalla al
+   cargar no se toca, y lo que quedó arriba (un salto, bajar de golpe) se
+   muestra sin animar. */
+const BLOQUES = '.blk h2, .sec-sub, .bonsai-card, .resenas > .card, .resenas-google, .resenas-resto, '
+  + '.pasos li, .regalo-caja > *, .ayuda .wrap > p, .ayuda .btn-flecha, .faq-list > *';
+const conMovimiento = !vuelve && 'IntersectionObserver' in window
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animarEntrada(el, turno) {
+  el.style.setProperty('--retraso', `${turno * 80}ms`);
+  el.classList.remove('por-aparecer');
+  el.classList.add('aparece');
+  const limpiar = (e) => {
+    if (e.target !== el) return;
+    el.classList.remove('aparece');
+    el.style.removeProperty('--retraso');
+    el.removeEventListener('animationend', limpiar);
+  };
+  el.addEventListener('animationend', limpiar);
+}
+
+// El margen de arriba, enorme: lo que ya pasó también avisa. El de abajo, para
+// empezar un poco antes de que entre.
+const vigia = conMovimiento && new IntersectionObserver((entradas) => {
+  const filas = new Map();
+  entradas.filter((e) => e.isIntersecting).forEach(({ target, boundingClientRect: caja }) => {
+    vigia.unobserve(target);
+    if (caja.bottom <= 0) {
+      target.classList.remove('por-aparecer');
+      return;
+    }
+    // Las de una misma fila entran una detrás de otra
+    const fila = Math.round(caja.top);
+    const turno = filas.get(fila) || 0;
+    filas.set(fila, turno + 1);
+    animarEntrada(target, turno);
+  });
+}, { rootMargin: '100000px 0px 48px 0px' });
+
+function ocultarHastaVer(el) {
+  // En un carrusel las de al lado no "entran" hasta deslizar: se quedan a la vista
+  if (!vigia || el.getBoundingClientRect().top < window.innerHeight
+    || ['auto', 'scroll'].includes(getComputedStyle(el.parentElement).overflowX)) return;
+  el.classList.add('por-aparecer');
+  vigia.observe(el);
+}
+
+document.querySelectorAll(BLOQUES).forEach(ocultarHastaVer);
+
+// Las fotos que llegan tarde se funden (el load no sube: se oye en captura). Las
+// de un bloque que todavía está apareciendo no: ya entran con él.
+document.addEventListener('load', (e) => {
+  const foto = e.target;
+  if (foto.tagName === 'IMG' && foto.loading === 'lazy' && !foto.closest('.por-aparecer, .aparece')) foto.classList.add('llego');
+}, true);
+
+// Lo que distingue a una tarjeta de otra, venga del HTML o de catalog.json
+function firma(tarjeta) {
+  const atributos = [...tarjeta.querySelectorAll('[href], [src], [data-agregar]')].map((el) => (
+    ['href', 'src', 'srcset', 'alt', 'data-agregar'].map((a) => el.getAttribute(a)).join('|')));
+  return tarjeta.className.replace(/ (por-)?aparecer?\b/g, '')
+    + tarjeta.textContent.replace(/\s+/g, '') + atributos.join();
+}
+
+/* Deja la rejilla como diga el HTML nuevo sin repintar lo que ya está igual:
+   así nada parpadea. Devuelve las tarjetas que se agregaron al final. */
+function ponerTarjetas(html) {
+  const molde = document.createElement('template');
+  molde.innerHTML = html;
+  const antes = [...grid.querySelectorAll('.bonsai-card')];
+  const despues = [...molde.content.querySelectorAll('.bonsai-card')];
+  antes.slice(despues.length).forEach((tarjeta) => tarjeta.remove());
+  const agregadas = [];
+  despues.forEach((nueva, i) => {
+    const vieja = antes[i];
+    if (!vieja) {
+      grid.appendChild(nueva);
+      agregadas.push(nueva);
+    } else if (firma(vieja) !== firma(nueva)) {
+      vieja.replaceWith(nueva);
+      if (vieja.classList.contains('por-aparecer')) ocultarHastaVer(nueva);
+    }
+  });
+  return agregadas;
+}
+
 // Renderizar las tarjetas de bonsáis
 function renderCatalog() {
-  if (!grid) return;
-  
-  // Filtrar según la categoría activa
-  const matches = catalogData.filter(item => current === 'todos' || item.categoria === current);
-  
-  // Cortar por el límite si no está expandido
-  const visibleItems = expanded ? matches : matches.slice(0, LIMIT);
-  
-  // Generar HTML
-  grid.innerHTML = visibleItems.map(item => {
-    const pagina = paginasProducto[item.id];
+  // Sin datos (aún no llegan o fallaron) se quedan las tarjetas del HTML
+  if (!grid || !catalogData.length) return [];
 
-    // Con página propia: la foto, el título y el botón llevan al detalle.
-    // Sin página: se mantiene el flujo directo a WhatsApp.
+  // Cortar por el límite si no está expandido
+  const visibleItems = expanded ? catalogData : catalogData.slice(0, LIMIT);
+
+  // Generar HTML: lo mismo que tarjeta_home()
+  const html = visibleItems.map(item => {
+    const pagina = paginasProducto[item.id];
+    const nombre = esc(item.nombreCorto || item.nombre);
+
+    // La etiqueta solo sale si ya no está: "Disponible" no dice nada
+    const badge = item.vendido
+      ? `\n        <span class="badge sold">${esc(VENDIDO.test(item.badgeTexto) ? item.badgeTexto : 'Agotado')}</span>`
+      : '';
+    const src = item.fotoTarjeta || item.imagen;
+    const imagen = `<img src="${esc(src)}" alt="${nombre}"${copias(src)} onerror="this.remove()" loading="lazy" decoding="async">`;
+
     const foto = pagina
-      ? `<a class="shot" href="${esc(pagina)}" aria-label="Ver ${esc(item.nombre)}">
-        <img src="${esc(item.imagen)}" alt="${esc(item.nombre)}" onerror="this.remove()" loading="lazy" decoding="async">
-        <span class="badge ${esc(item.badgeClass)}">${esc(item.badgeTexto)}</span>
+      ? `<a class="shot" href="${esc(pagina)}" aria-label="Ver ${nombre}">
+        ${imagen}${badge}
       </a>`
       : `<div class="shot">
-        <img src="${esc(item.imagen)}" alt="${esc(item.nombre)}" onerror="this.remove()" loading="lazy" decoding="async">
-        <span class="badge ${esc(item.badgeClass)}">${esc(item.badgeTexto)}</span>
+        ${imagen}${badge}
       </div>`;
 
     const titulo = pagina
-      ? `<h3><a href="${esc(pagina)}">${esc(item.nombre)}</a></h3>`
-      : `<h3>${esc(item.nombre)}</h3>`;
+      ? `<h3><a href="${esc(pagina)}">${nombre}</a></h3>`
+      : `<h3>${nombre}</h3>`;
 
-    const cta = pagina
-      ? `<a class="btn btn-primary" href="${esc(pagina)}">
-            Ver bonsái
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>`
-      : `<a class="btn btn-primary"
-            href="https://wa.me/593963136655?text=${encodeURIComponent(item.whatsappMsg)}"
-            target="_blank"
-            rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.48-.01a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28" />
-            </svg>
-            Lo quiero
-          </a>`;
+    let boton = '';
+    const coordinar = coordinados[item.id];
+    // La misma condición que en tarjeta_home(): sin vender y con precio
+    const seVende = !item.vendido && /[1-9]/.test(item.precio);
+    if (seVende && item.entrega === 'coordinada') {
+      if (coordinar) {
+        boton = `<a class="btn btn-primary" href="${esc(coordinar.url)}" target="_blank" rel="noopener">Coordinar por WhatsApp</a>`;
+      }
+    } else if (seVende) {
+      boton = `<button type="button" class="btn btn-primary" data-agregar="${esc(item.id)}">Agregar</button>`;
+    }
+
+    const altura = alturaTarjeta(item);
+    let datos = altura ? `<span class="altura">${esc(altura)}</span>` : '';
+    if (item.luz) datos += `<span class="luz">${esc(item.luz)}</span>`;
+    const frase = item.fraseTarjeta ? `\n        <p class="frase">${esc(item.fraseTarjeta)}</p>` : '';
+    const incluido = /[1-9]/.test(item.precio) ? '<span>envío incluido</span>' : '';
 
     return `
-    <article class="bonsai-card" data-cat="${esc(item.categoria)}">
+    <article class="bonsai-card${item.piezas ? ' es-set' : ''}">
       ${foto}
       <div class="info">
-        <div class="card-tags">
-          <span class="chip">${item.categoria === 'entrada' ? 'Para empezar' : 'De colección'}</span>
-          <span class="ship-tag free">${etiquetaEnvio()}</span>
-        </div>
-        ${titulo}
-        <div class="meta">${esc(item.especie)} · ${esc(item.altura)} · ${esc(item.edad)}</div>
-        <p class="desc">${esc(item.descripcion)}</p>
-        <div class="price">${esc(item.precio)} <small>· ${esc(item.detallePrecio)}</small></div>
-        <div class="buy">
-          ${cta}
+        ${titulo}${frase}
+        <p class="datos">${datos}</p>
+        <div class="compra">
+          <div class="price"><b>${esc(item.precio)}</b>${incluido}</div>
+          <div class="buy">${boton}</div>
         </div>
       </div>
     </article>
   `;
   }).join('');
+  const agregadas = ponerTarjetas(html);
 
   // Controlar visibilidad del botón "Ver más"
-  if (matches.length > LIMIT) {
+  if (catalogData.length > LIMIT) {
     moreWrap.style.display = 'flex';
-    moreBtn.textContent = expanded ? 'Ver menos' : `Ver más bonsáis (${matches.length - LIMIT})`;
+    moreBtn.querySelector('.btn-flecha-texto').textContent = expanded ? 'Ver menos' : 'Ver más bonsáis';
+    moreBtn.setAttribute('aria-expanded', String(expanded));
   } else {
     moreWrap.style.display = 'none';
   }
-
-  // Manejar el fade-in premium de las imágenes cuando cargan
-  grid.querySelectorAll('.shot img').forEach(img => {
-    if (img.complete) {
-      img.classList.add('loaded');
-    } else {
-      img.addEventListener('load', () => img.classList.add('loaded'));
-    }
-  });
+  return agregadas;
 }
 
 // Cargar catálogo desde JSON
 async function loadCatalog() {
   try {
-    // paginas.json es opcional: si falta, las tarjetas siguen yendo a WhatsApp.
+    // paginas.json es opcional: si falta, las tarjetas no enlazan a ninguna ficha.
     const [res, resPaginas] = await Promise.all([
       fetch('/data/catalog.json'),
-      fetch('/data/paginas.json').catch(() => null)
+      fetch('/data/paginas.json').catch(() => null),
+      fetch('/data/tienda.json').then((r) => (r.ok ? r.json() : null))
+        .then((d) => { coordinados = (d && d.coordinados) || {}; }).catch(() => null),
+      fetch('/data/fotos.json').then((r) => (r.ok ? r.json() : null))
+        .then((d) => { fotos = (d && d.fotos) || {}; }).catch(() => null)
     ]);
     if (resPaginas && resPaginas.ok) {
       paginasProducto = await resPaginas.json().catch(() => ({}));
     }
     if (!res.ok) throw new Error('Error al cargar catálogo');
     const data = await res.json();
-    const publicados = Array.isArray(data) ? data.filter(estaPublicado) : [];
-    catalogData = publicados.filter(isValidCatalogItem).map(normalizeCatalogItem);
+    const porId = new Map((Array.isArray(data) ? data : []).map(item => [item.id, item]));
+    porIdCatalogo = porId;
+    const publicados = [...porId.values()].filter(item => estaPublicado(item, porId));
+    catalogData = publicados.filter(isValidCatalogItem)
+      .map(item => ({ ...normalizeCatalogItem(item), vendido: estaVendido(item, porId) }));
     if (publicados.length !== catalogData.length) {
       console.warn(`Catálogo: se omitieron ${publicados.length - catalogData.length} bonsái(s) con datos incompletos.`);
     }
-    renderCatalog();
+    // Un catálogo que llega vacío: se quedan las del HTML y no hay más que ver
+    if (!catalogData.length && moreWrap) moreWrap.style.display = 'none';
+    renderCatalog().forEach(ocultarHastaVer);
+    // Con "Ver más" abierto la página no tenía su alto cuando el navegador
+    // quiso volver al punto
+    const punto = Number(recordado('dg_punto'));
+    if (vuelve && expanded && punto) window.scrollTo({ top: punto, behavior: 'instant' });
   } catch (err) {
     console.error('Error cargando los bonsáis:', err);
+    // Sin catálogo no hay más que ver
+    if (moreWrap) moreWrap.style.display = 'none';
     // Fallback: mostrar mensaje en el catálogo. Si el HTML ya trae las tarjetas
     // que escribe generar_productos.py, se quedan: siguen siendo válidas.
     if (grid && !grid.querySelector('.bonsai-card')) {
@@ -243,26 +310,15 @@ async function loadCatalog() {
   }
 }
 
-// Inicializar pestañas de filtrado
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    tabs.forEach(t => {
-      t.classList.remove('active');
-      t.setAttribute('aria-pressed', 'false');
-    });
-    tab.classList.add('active');
-    tab.setAttribute('aria-pressed', 'true');
-    current = tab.dataset.filter;
-    expanded = false;
-    renderCatalog();
-  });
-});
-
 // Inicializar botón "Ver más"
 if (moreBtn) {
   moreBtn.addEventListener('click', () => {
     expanded = !expanded;
-    renderCatalog();
+    recordar('dg_ver_mas', expanded ? '1' : '');
+    // Si el catálogo aún no llega, se abre cuando llegue (loadCatalog)
+    moreBtn.setAttribute('aria-expanded', String(expanded));
+    const agregadas = renderCatalog();
+    if (vigia) agregadas.forEach((tarjeta, i) => animarEntrada(tarjeta, i));
   });
 }
 
@@ -270,7 +326,10 @@ if (moreBtn) {
 // en el blog, que no tienen catálogo, y ahí sería bajarse dos JSON para nada.
 // Los datos estructurados del catálogo los escribe generar_productos.py en
 // index.html.
-if (grid) loadCatalog();
+if (grid) {
+  loadCatalog();
+  window.addEventListener('pagehide', () => recordar('dg_punto', window.scrollY));
+}
 
 // --- Lógica del Lightbox (Event Delegation para compatibilidad dinámica) ---
 // Los estilos viven en style.css (.dg-lightbox), no se inyectan desde aquí.
@@ -283,19 +342,19 @@ const lightboxInner = lightbox.querySelector('.dg-inner');
 
 // Delegación de eventos para imágenes estáticas y dinámicas
 document.body.addEventListener('click', (event) => {
-  const zoomBtn = event.target.closest('.gallery-zoom');
-  const target = zoomBtn
-    ? zoomBtn.parentElement.querySelector('.gallery-media.is-active:not(video)')
-      || zoomBtn.parentElement.querySelector('.gallery-shot')
-    : event.target.matches('.shot img, .resena-fotos img, .gallery-shot') ? event.target : null;
+  const foto = event.target;
   // Si la foto está dentro de un enlace (tarjeta que lleva a su página), dejamos navegar.
-  if (target && !(!zoomBtn && target.closest('a'))) {
-    abrirLightbox(target);
-  }
+  if (foto.matches('.shot img, .gallery-shot') && !foto.closest('a')) abrirLightbox(foto);
 });
 
 function abrirLightbox(foto) {
+  // Un cierre a medias no puede llevarse la foto que se abre ahora
+  soltarCierre();
   lightbox.classList.remove('closing');
+  // El recorte se amplía en el mismo rincón blanco (rincon.css)
+  const rincon = foto.closest('.rincon');
+  lightboxInner.className = rincon ? 'dg-inner rincon' : 'dg-inner';
+  lightboxInner.style.cssText = rincon ? rincon.style.cssText : '';
   lightboxImg.src = foto.src;
   lightboxImg.alt = foto.alt || '';
   lightbox.classList.add('open');
@@ -304,24 +363,28 @@ function abrirLightbox(foto) {
 }
 
 let finLightbox;
+// Quitarlo a mano y no fiarlo a { once: true }: si cierra el temporizador, el
+// listener seguiría vivo y mataría la apertura siguiente en cuanto terminara su
+// animación de entrada.
+function soltarCierre() {
+  clearTimeout(finLightbox);
+  lightbox.removeEventListener('animationend', terminarCierre);
+}
+
+function terminarCierre() {
+  soltarCierre();
+  lightbox.classList.remove('open', 'closing');
+  lightboxImg.removeAttribute('src');
+}
+
 function cerrarLightbox() {
   if (!lightbox.classList.contains('open') || lightbox.classList.contains('closing')) return;
   lightbox.classList.add('closing');
   document.body.style.overflow = '';
-
-  const terminar = () => {
-    clearTimeout(finLightbox);
-    // Quitarlo a mano y no fiarlo a { once: true }: si cierra el temporizador,
-    // el listener seguiría vivo y mataría la apertura siguiente en cuanto
-    // terminara su animación de entrada.
-    lightbox.removeEventListener('animationend', terminar);
-    lightbox.classList.remove('open', 'closing');
-    lightboxImg.removeAttribute('src');
-  };
   // El temporizador es el respaldo: si la animación no llega a correr, la foto
   // no se queda congelada en pantalla.
-  finLightbox = setTimeout(terminar, 300);
-  lightbox.addEventListener('animationend', terminar);
+  finLightbox = setTimeout(terminarCierre, 300);
+  lightbox.addEventListener('animationend', terminarCierre);
 }
 
 // Cualquier punto del lightbox cierra, la foto incluida: lleva cursor
@@ -331,329 +394,13 @@ lightbox.addEventListener('click', cerrarLightbox);
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') cerrarLightbox();
 });
-// --- Carrusel en las fotos de las reseñas ---
-// Una reseña con más de una <img> en su .resena-fotos se vuelve carrusel: basta
-// con meter todas sus fotos en ese mismo bloque de index.html. Con una sola foto
-// queda tal cual.
-// Se desliza con el dedo (scroll-snap nativo) y con flechas y puntos.
-const flechaCarrusel = d =>
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const sinAnimacion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function montarCarrusel(bloque) {
-  bloque.querySelectorAll('.carrusel-nav, .carrusel-puntos').forEach(el => el.remove());
-  const fotos = [...bloque.querySelectorAll('img')];
-  let pista = bloque.querySelector('.carrusel-pista');
-
-  // Si no cargó ninguna foto, la tarjeta se queda solo con el texto
-  bloque.hidden = fotos.length === 0;
-
-  if (fotos.length < 2) {
-    // Si alguna foto no cargó (onerror la quita) y queda una, se desarma
-    if (pista) pista.replaceWith(...pista.childNodes);
-    bloque.classList.remove('carrusel');
-    bloque.removeAttribute('role');
-    bloque.removeAttribute('aria-roledescription');
-    return;
-  }
-
-  if (!pista) {
-    pista = document.createElement('div');
-    pista.className = 'carrusel-pista';
-    bloque.prepend(pista);
-  }
-  // onscroll y no addEventListener: una reseña copiada por el carrusel de
-  // reseñas trae la pista hecha pero sin oyentes, y así se engancha igual.
-  pista.onscroll = () => marcarPunto(bloque);
-  pista.append(...fotos);
-  bloque.classList.add('carrusel');
-  bloque.setAttribute('role', 'region');
-  bloque.setAttribute('aria-roledescription', 'carrusel');
-
-  const irA = i => {
-    const total = pista.children.length;
-    const destino = (i + total) % total;
-    pista.scrollTo({ left: destino * pista.clientWidth, behavior: sinAnimacion.matches ? 'auto' : 'smooth' });
-  };
-  const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
-
-  const anterior = document.createElement('button');
-  anterior.type = 'button';
-  anterior.className = 'carrusel-nav prev';
-  anterior.setAttribute('aria-label', 'Foto anterior');
-  anterior.innerHTML = flechaCarrusel('m15 18-6-6 6-6');
-  anterior.addEventListener('click', () => irA(actual() - 1));
-
-  const siguiente = document.createElement('button');
-  siguiente.type = 'button';
-  siguiente.className = 'carrusel-nav next';
-  siguiente.setAttribute('aria-label', 'Foto siguiente');
-  siguiente.innerHTML = flechaCarrusel('m9 18 6-6-6-6');
-  siguiente.addEventListener('click', () => irA(actual() + 1));
-
-  const puntos = document.createElement('div');
-  puntos.className = 'carrusel-puntos';
-  fotos.forEach((_, i) => {
-    const punto = document.createElement('button');
-    punto.type = 'button';
-    punto.setAttribute('aria-label', `Foto ${i + 1} de ${fotos.length}`);
-    punto.addEventListener('click', () => irA(i));
-    puntos.appendChild(punto);
-  });
-
-  bloque.append(anterior, siguiente, puntos);
-  marcarPunto(bloque);
+// Un enlace a un acordeón (/#incluye) lo abre: llegar y verlo cerrado confunde.
+function abrirAncla() {
+  const destino = location.hash && document.getElementById(location.hash.slice(1));
+  if (destino && destino.tagName === 'DETAILS') destino.open = true;
 }
-
-function marcarPunto(bloque) {
-  const pista = bloque.querySelector('.carrusel-pista');
-  if (!pista || !pista.clientWidth) return;
-  const i = Math.round(pista.scrollLeft / pista.clientWidth);
-  bloque.querySelectorAll('.carrusel-puntos button').forEach((punto, n) => {
-    punto.classList.toggle('activo', n === i);
-    punto.setAttribute('aria-current', n === i ? 'true' : 'false');
-  });
-}
-
-// --- Carrusel de reseñas ---
-// Escritorio muestra 3, con la del centro destacada y las de los lados en
-// penumbra; tableta muestra 2. La fila avanza una tarjeta cada 5 segundos, sin
-// fin: al final de la pista van copias de las
-// primeras, y al llegar a ellas se salta sin animación al principio real, que
-// se ve idéntico. En móvil no hay carrusel: las 3 primeras y "Ver más".
-//
-// Cuesta un temporizador y una transformación CSS. Se para con el ratón o el
-// foco encima (para poder leer), fuera de pantalla y con la pestaña oculta. Con
-// "reducir movimiento" activado no avanza solo: quedan las flechas.
-const resenas = document.querySelector('.resenas');
-const MOVIL = window.matchMedia('(max-width: 560px)');
-const TABLETA = window.matchMedia('(max-width: 900px)');
-// Cada cuánto avanza. El deslizamiento en sí dura lo que diga la transición de
-// .resenas-pista en style.css.
-const PASO_MS = 5000;
-const EN_MOVIL = 3;
-
-if (resenas) {
-  const originales = [...resenas.querySelectorAll(':scope > .resena')];
-  let pista = null, controles = null, masWrap = null;
-  let indice = 0, temporizador = null, conCentro = false, respaldo = null;
-  let enPantalla = false, encima = false;
-
-  const puedeAvanzar = () =>
-    pista && enPantalla && !encima && !document.hidden && !sinAnimacion.matches;
-
-  const reprogramar = () => {
-    clearInterval(temporizador);
-    temporizador = puedeAvanzar() ? setInterval(() => mover(1), PASO_MS) : null;
-  };
-
-  const paso = () => {
-    const [a, b] = pista.children;
-    return b.offsetLeft - a.offsetLeft;
-  };
-
-  const colocar = (animar) => {
-    pista.classList.toggle('sin-transicion', !animar);
-    pista.style.transform = `translateX(${-indice * paso()}px)`;
-    // Con tres a la vista, la del medio es la que se lee: sobresale y las de
-    // los lados quedan atenuadas (lo pinta style.css con .es-centro).
-    if (conCentro) {
-      [...pista.children].forEach((r, i) => r.classList.toggle('es-centro', i === indice + 1));
-    }
-    if (!animar) void pista.offsetWidth; // aplica ya el salto antes de reanimar
-  };
-
-  function mover(direccion) {
-    // Si el navegador no llegó a avisar del final de la animación (pestaña
-    // oculta a medio camino), el índice pudo quedarse en las copias: a su sitio.
-    if (indice >= originales.length) {
-      indice -= originales.length;
-      colocar(false);
-    }
-    if (direccion < 0 && indice === 0) {
-      // Hacia atrás desde el principio: salto invisible a las copias del final
-      indice = originales.length;
-      colocar(false);
-    }
-    indice += direccion;
-    colocar(true);
-    // transitionend no siempre llega (pestaña oculta a medio camino, pestaña
-    // en segundo plano): un temporizador algo más largo que la animación hace
-    // de respaldo. Volver al principio dos veces no hace nada.
-    clearTimeout(respaldo);
-    respaldo = setTimeout(volverAlPrincipio, 1000);
-  }
-
-  // Si la pista quedó sobre las copias del final, salta sin animación a las
-  // originales, que se ven idénticas.
-  function volverAlPrincipio() {
-    if (pista && indice >= originales.length) {
-      indice -= originales.length;
-      colocar(false);
-    }
-  }
-
-  const alTerminar = (event) => {
-    if (event.target === pista && event.propertyName === 'transform') volverAlPrincipio();
-  };
-
-  function desmontar() {
-    clearInterval(temporizador);
-    clearTimeout(respaldo);
-    if (pista) {
-      pista.removeEventListener('transitionend', alTerminar);
-      resenas.append(...originales);
-      pista.remove();
-      pista = null;
-    }
-    controles?.remove();
-    masWrap?.remove();
-    controles = masWrap = null;
-    resenas.classList.remove('es-carrusel');
-    resenas.removeAttribute('role');
-    resenas.removeAttribute('aria-roledescription');
-    originales.forEach(r => r.classList.remove('resena-oculta'));
-  }
-
-  function montarCarruselResenas(visibles) {
-    conCentro = visibles === 3;
-    pista = document.createElement('div');
-    pista.className = 'resenas-pista' + (conCentro ? ' con-centro' : '');
-    pista.append(...originales);
-    // Copias de las primeras para que el final empalme con el principio. No
-    // son contenido nuevo: fuera del lector de pantalla (aria-hidden) y del
-    // tabulador (organizar() les quita el foco a sus botones). No usamos inert:
-    // una copia puede quedar en el centro, y inert le impediría ampliar su foto.
-    originales.slice(0, visibles).forEach(r => {
-      const copia = r.cloneNode(true);
-      copia.setAttribute('aria-hidden', 'true');
-      // Son las mismas fotos que ya bajaron las originales: sin lazy, para que
-      // la copia no aparezca con el recuadro vacío mientras entra en escena.
-      copia.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
-      pista.appendChild(copia);
-    });
-    resenas.appendChild(pista);
-    resenas.classList.add('es-carrusel');
-    resenas.setAttribute('role', 'region');
-    resenas.setAttribute('aria-roledescription', 'carrusel');
-    pista.addEventListener('transitionend', alTerminar);
-
-    controles = document.createElement('div');
-    controles.className = 'resenas-controles';
-    const boton = (etiqueta, d, direccion) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', etiqueta);
-      b.innerHTML = flechaCarrusel(d);
-      b.addEventListener('click', () => { mover(direccion); reprogramar(); });
-      return b;
-    };
-    controles.append(
-      boton('Reseña anterior', 'm15 18-6-6 6-6', -1),
-      boton('Reseña siguiente', 'm9 18 6-6-6-6', 1),
-    );
-    resenas.after(controles);
-
-    indice = 0;
-    colocar(false);
-    reprogramar();
-  }
-
-  function montarVerMas() {
-    const extra = originales.slice(EN_MOVIL);
-    extra.forEach(r => r.classList.add('resena-oculta'));
-    masWrap = document.createElement('div');
-    masWrap.className = 'more-wrap';
-    const boton = document.createElement('button');
-    boton.type = 'button';
-    boton.className = 'btn-more claro';
-    boton.textContent = `Ver más reseñas (${extra.length})`;
-    boton.setAttribute('aria-expanded', 'false');
-    boton.addEventListener('click', () => {
-      const abrir = boton.getAttribute('aria-expanded') === 'false';
-      extra.forEach(r => r.classList.toggle('resena-oculta', !abrir));
-      boton.setAttribute('aria-expanded', String(abrir));
-      boton.textContent = abrir ? 'Ver menos reseñas' : `Ver más reseñas (${extra.length})`;
-      // Al cerrar, la página encoge de golpe: volvemos al inicio de la sección
-      if (!abrir) resenas.scrollIntoView({ block: 'start', behavior: sinAnimacion.matches ? 'auto' : 'smooth' });
-    });
-    masWrap.appendChild(boton);
-    resenas.after(masWrap);
-  }
-
-  function organizar() {
-    desmontar();
-    const visibles = TABLETA.matches ? 2 : 3;
-    if (MOVIL.matches) {
-      if (originales.length > EN_MOVIL) montarVerMas();
-    } else if (originales.length > visibles || (visibles === 3 && originales.length === 3)) {
-      // Con justo tres en escritorio también gira: si no, no habría una "del
-      // centro" que destacar y la sección quedaría quieta.
-      montarCarruselResenas(visibles);
-    }
-    // Las fotos de cada reseña (y de sus copias) se montan después: una copia
-    // trae el HTML del carrusel de fotos pero no sus oyentes.
-    resenas.querySelectorAll('.resena-fotos').forEach(montarCarrusel);
-    resenas.querySelectorAll('[aria-hidden="true"] :is(a, button)').forEach(el => { el.tabIndex = -1; });
-  }
-
-  organizar();
-  MOVIL.addEventListener('change', organizar);
-  TABLETA.addEventListener('change', organizar);
-  sinAnimacion.addEventListener('change', reprogramar);
-
-  // Al cambiar el ancho de la ventana cambia lo que mide cada paso
-  window.addEventListener('resize', () => { if (pista) colocar(false); }, { passive: true });
-
-  new IntersectionObserver(([entrada]) => {
-    enPantalla = entrada.isIntersecting;
-    reprogramar();
-  }).observe(resenas);
-
-  // Clic en una reseña de los lados: pasa al centro. Hasta que no esté ahí, el
-  // clic solo sirve para traerla: ni se amplía su foto ni responden las flechas
-  // de sus fotos. Va en fase de captura para cortar el clic antes de que le
-  // llegue al lightbox o a esas flechas.
-  //
-  // La tarjeta se busca por posición: el clic puede caer en cualquier cosa de
-  // dentro (la foto, una flecha, el texto) y lo que importa es qué tarjeta es.
-  resenas.addEventListener('click', (e) => {
-    if (!pista || !conCentro) return;
-    const tarjetas = [...pista.children];
-    const tocada = tarjetas.find(r => {
-      const b = r.getBoundingClientRect();
-      return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
-    });
-    if (!tocada || tocada.classList.contains('es-centro')) return;
-    e.preventDefault();
-    e.stopPropagation();
-    mover(Math.sign(tarjetas.indexOf(tocada) - (indice + 1)));
-    reprogramar();
-  }, true);
-
-  document.addEventListener('visibilitychange', reprogramar);
-  resenas.addEventListener('mouseenter', () => { encima = true; reprogramar(); });
-  resenas.addEventListener('mouseleave', () => { encima = false; reprogramar(); });
-  resenas.addEventListener('focusin', () => { encima = true; reprogramar(); });
-  resenas.addEventListener('focusout', () => { encima = false; reprogramar(); });
-
-  // Deslizar con el dedo en tableta. Si el gesto empieza sobre las fotos de
-  // una reseña, es para ese carrusel de fotos, no para el de reseñas.
-  let inicioX = null;
-  resenas.addEventListener('pointerdown', (e) => {
-    inicioX = pista && e.pointerType !== 'mouse' && !e.target.closest('.carrusel-pista') ? e.clientX : null;
-  });
-  resenas.addEventListener('pointerup', (e) => {
-    if (inicioX === null) return;
-    const dx = e.clientX - inicioX;
-    inicioX = null;
-    if (Math.abs(dx) > 40) { mover(dx < 0 ? 1 : -1); reprogramar(); }
-  });
-}
-
-// Una foto que no carga se borra sola (onerror="this.remove()"); el carrusel
-// se rehace después para que no queden puntos de fotos que ya no existen.
-document.addEventListener('error', (event) => {
-  const bloque = event.target instanceof HTMLImageElement && event.target.closest('.resena-fotos');
-  if (bloque) setTimeout(() => montarCarrusel(bloque));
-}, true);
+window.addEventListener('hashchange', abrirAncla);
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href$="#incluye"]')) setTimeout(abrirAncla);
+});
+abrirAncla();

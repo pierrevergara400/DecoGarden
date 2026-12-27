@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA — no editar los archivos bonsais/*.html a mano, se regeneran.
+  Para cambiar el diseño de TODAS las páginas de producto, edita este archivo.
+  Para cambiar el texto de UN producto, edita datos/productos.json.
+  Después ejecuta:  python scripts/generar_productos.py
+-->
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6EEDC">
+  <title>Bonsái Azalea — DecoGarden</title>
+  <link rel="icon" href="/Media/Decogarden 3.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/Icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="canonical" href="https://decogarden.pages.dev/bonsais/azalea">
+
+  <meta name="description" content="Bonsái Azalea, 25 cm. De exterior, con luz abundante. Con maceta, abono, ficha de cuidados y garantía de llegada sana. $30 con envío incluido a Ecuador continental.">
+
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="https://decogarden.pages.dev/bonsais/azalea">
+  <meta property="og:title" content="Bonsái Azalea — DecoGarden">
+  <meta property="og:description" content="Bonsái Azalea, 25 cm. De exterior, con luz abundante. Con maceta, abono, ficha de cuidados y garantía de llegada sana. $30 con envío incluido a Ecuador continental.">
+  <meta property="og:image" content="https://decogarden.pages.dev/Images/og/azalea.jpg">
+  <meta property="og:image:secure_url" content="https://decogarden.pages.dev/Images/og/azalea.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="Bonsái Azalea">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Bonsái Azalea — DecoGarden">
+  <meta property="twitter:description" content="Bonsái Azalea, 25 cm. De exterior, con luz abundante. Con maceta, abono, ficha de cuidados y garantía de llegada sana. $30 con envío incluido a Ecuador continental.">
+  <meta property="twitter:image" content="https://decogarden.pages.dev/Images/og/azalea.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
+      rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=7835d066">
+  <link rel="stylesheet" href="/assets/css/style.css?v=aa4bc20a">
+  <link rel="stylesheet" href="/assets/css/marco.css?v=bca7e9c5">
+  <link rel="stylesheet" href="/assets/css/tarjetas.css?v=7480ab57">
+  <link rel="stylesheet" href="/assets/css/rincon.css?v=f3bbfb07">
+  <link rel="stylesheet" href="/assets/css/producto.css?v=51bf4cd7">
+  <link rel="stylesheet" href="/assets/css/pedido.css?v=656116e6">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Bonsái Azalea",
+    "image": "https://decogarden.pages.dev/Images/productos/azalea/1-principal.webp",
+    "description": "Bonsái Azalea, 25 cm. De exterior, con luz abundante. Con maceta, abono, ficha de cuidados y garantía de llegada sana. $30 con envío incluido a Ecuador continental.",
+    "brand": { "@type": "Brand", "name": "DecoGarden" },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": "30",
+      "url": "https://decogarden.pages.dev/bonsais/azalea",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "USD"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "EC"
+        }
+      }
+    }
+  }
+  </script>
+
+  <!-- Meta Pixel — el producto se declara antes para que ViewContent lo lleve -->
+  <script>
+    window.DG_PRODUCTO = { id: "azalea", nombre: "Azalea", precio: 30 };
+  </script>
+  <script src="/assets/js/pixel.js?v=852f2631"></script>
+  <script src="/assets/js/origen.js?v=162506d1"></script>
+</head>
+
+<body>
+
+  <header class="cab">
+    <div class="wrap">
+      <a class="cab-logo" href="/" aria-label="Ir al inicio">
+        <img src="/Media/Decogarden 2.svg" width="144" height="24" alt="DecoGarden logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="mainNav">
+        <span></span><span></span>
+      </button>
+      <nav class="mainnav" id="mainNav" aria-label="Principal">
+        <a class="navlink" href="/#catalogo">Catálogo</a>
+        <a class="navlink" href="/#incluye">Qué incluye</a>
+        <a class="navlink" href="/#faq">Preguntas</a>
+        <a class="navlink" href="/blog">Blog</a>
+      </nav>
+      <button type="button" class="dg-carrito" data-abrir-pedido aria-label="Ver mi pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M5 8h14l-1.2 12.5H6.2Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+        </svg>
+        <span class="dg-carrito-texto">Mi pedido</span>
+        <span class="dg-carrito-num" hidden></span>
+      </button>
+    </div>
+  </header>
+  <script src="/assets/js/menu.js?v=bae9caf1" defer></script>
+
+
+  <section class="product-hero">
+    <div class="ficha">
+      <div class="ficha-col ficha-fotos">
+          <div class="galeria">
+            <figure class="foto es-recorte rincon" style="--cx:0.499;--w:0.681;--alto:0.780;--bajo:0.000;--pie:0.900;--sombra:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 0 1400 1100' fill='%233a2a19'%3E%3Cfilter id='b5' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cfilter id='b11' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='11'/%3E%3C/filter%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='251' x2='458'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='.45' stop-opacity='.34'/%3E%3Cstop offset='1' stop-opacity='.62'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' gradientUnits='userSpaceOnUse' x1='385' x2='629'%3E%3Cstop offset='0' stop-opacity='.8'/%3E%3Cstop offset='.6' stop-opacity='.55'/%3E%3Cstop offset='1' stop-opacity='.12'/%3E%3C/linearGradient%3E%3CclipPath id='s'%3E%3Cpolygon points='340,897 385,859 421,882 509,890 581,874 609,860 629,842 674,880 674,1100 340,1100'/%3E%3C/clipPath%3E%3Cg filter='url(%23b11)'%3E%3Cpolygon points='400,852 385,863 421,886 509,894 509,895 399,894 251,860 311,844' fill='url(%23l)'/%3E%3C/g%3E%3Cg filter='url(%23b5)'%3E%3Cpolyline points='385,867 421,890 509,898 581,882 609,868 629,850' fill='none' stroke='url(%23k)' stroke-width='17' stroke-linejoin='round' clip-path='url(%23s)'/%3E%3C/g%3E%3C/svg%3E&quot;)"><img class="gallery-shot" src="/Images/recortes/azalea.webp" alt="Bonsái Azalea" role="button" tabindex="0" aria-label="Ampliar: Bonsái Azalea" srcset="/Images/recortes/azalea-480.webp 480w, /Images/recortes/azalea.webp 1000w" width="1000" height="1000" sizes="(max-width: 900px) 140vw, 900px" decoding="async" loading="eager" fetchpriority="high"></figure>
+            <figure class="foto"><img class="gallery-shot" src="/Images/productos/azalea/1-principal.webp" alt="Bonsái Azalea" role="button" tabindex="0" aria-label="Ampliar: Bonsái Azalea" sizes="(max-width: 900px) 100vw, 660px" decoding="async" loading="lazy" srcset="/Images/w/productos/azalea/1-principal-480.webp 480w, /Images/w/productos/azalea/1-principal-720.webp 720w, /Images/productos/azalea/1-principal.webp 960w" width="960" height="960"></figure>
+            <figure class="foto"><img class="gallery-shot" src="/Images/productos/azalea/2-perspectiva.webp" alt="Bonsái Azalea visto en perspectiva" role="button" tabindex="0" aria-label="Ampliar: Bonsái Azalea visto en perspectiva" sizes="(max-width: 900px) 100vw, 660px" decoding="async" loading="lazy" srcset="/Images/w/productos/azalea/2-perspectiva-480.webp 480w, /Images/productos/azalea/2-perspectiva.webp 570w" width="570" height="570"></figure>
+            <figure class="foto"><img class="gallery-shot" src="/Images/productos/azalea/3-follaje.webp" alt="Detalle del follaje de Bonsái Azalea" role="button" tabindex="0" aria-label="Ampliar: Detalle del follaje de Bonsái Azalea" sizes="(max-width: 900px) 100vw, 660px" decoding="async" loading="lazy" srcset="/Images/w/productos/azalea/3-follaje-480.webp 480w, /Images/w/productos/azalea/3-follaje-720.webp 720w, /Images/productos/azalea/3-follaje.webp 900w" width="900" height="900"></figure>
+          </div>
+          <p class="contador" aria-hidden="true"><span>1</span>/4</p>
+      </div>
+      <div class="ficha-col ficha-info">
+        <a class="ficha-volver" href="/#catalogo">Catálogo</a>
+        <h1>Azalea</h1>
+        <p class="ficha-dato"><span>25 cm</span><span>Mucha luz</span></p>
+        <div class="ficha-precio">
+          <span class="price-now">$30</span>
+          <span class="etiqueta-envio">Envío incluido</span>
+        </div>
+        <div class="ficha-comprar">
+          
+          <button type="button" class="btn btn-primary" id="comprar" data-pedir="azalea" data-principal>Agregar al pedido</button>
+          
+        </div>
+        <p class="ficha-resumen">Hoja pequeña, copa tupida y flores que resaltan sobre el verde. Es para un patio, una terraza o un balcón con mucha luz, donde no le dé el sol fuerte del mediodía.</p>
+        <p class="envio-nota">En Quito, a domicilio 24 horas después del despacho. En otras ciudades, retiras en Urbano Express en hasta 72 horas.</p>
+        <dl class="ficha-datos">
+            <div><dt>Altura</dt><dd>25 cm</dd></div>
+            <div><dt>Luz</dt><dd>Exterior, con luz abundante</dd></div>
+            <div><dt>Dificultad</dt><dd>Intermedio</dd></div>
+            <div><dt>Maceta</dt><dd>Incluida</dd></div>
+            <div><dt>Especie</dt><dd>Rhododendron indicum</dd></div>
+        </dl>
+        <p class="ficha-garantia"><strong>Garantía de llegada sana.</strong> Si llega en mal estado, escríbenos en las primeras 48 horas y te lo reponemos.</p>
+
+        <div class="ficha-mas">
+          <details class="dg-acordeon">
+            <summary><h2>Cómo cuidarlo y para quién es</h2><span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+          <h3>Flores que se notan</h3>
+          <p>Cuando florece, el color resalta sobre las hojas verdes. No está en flor todo el año, y puede llegarte sin flores.</p>
+          <h3>Bonita también sin flor</h3>
+          <p>Tiene la hoja pequeña y la copa tupida. Con 25 cm, ya se ve como un árbol.</p>
+          <h3>Luz de mañana, sin sol fuerte</h3>
+          <p>Ponla en un patio, una terraza o un balcón donde reciba la luz de la mañana. Protégela del sol fuerte del mediodía.</p>
+          <h3>Un regalo con flores que sigue vivo</h3>
+          <p>Lleva una tarjeta con tu dedicatoria. Antes de regalarla, piensa si la persona tiene un lugar afuera con mucha luz. Si es para una fecha, escríbela en tu pedido y te decimos si alcanza.</p>
+            </div>
+          </details>
+          <details class="dg-acordeon">
+            <summary><h2>Qué incluye: maceta, abono, ficha y garantía</h2><span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <ul>
+                <li>Azalea en su maceta</li>
+                <li>Abono</li>
+                <li>Ficha de cuidados de su especie</li>
+                <li>Garantía de llegada sana</li>
+                <li>Ayuda por WhatsApp durante tus primeros 30 días</li>
+                <li>Envío a Ecuador continental</li>
+              </ul>
+            </div>
+          </details>
+          <details class="dg-acordeon" id="envio">
+            <summary><h2>Envío, pago y qué pasa después</h2><span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <ol>
+                
+                <li><strong>Lo agregas a tu pedido.</strong> Nos dices ciudad, entrega y forma de pago.</li>
+                <li><strong>Pagas por WhatsApp.</strong> Envías el pedido ya escrito y te mandamos los datos para la transferencia o el link de tarjeta. La web no cobra.</li>
+                <li><strong>Sale tu pedido.</strong> Despachamos de lunes a miércoles. Tu pedido sale al día siguiente del pago; si pagas de miércoles a sábado, sale el lunes.</li>
+                <li><strong>Lo recibes.</strong> Te mandamos la foto y el número de guía. En Quito llega a domicilio, 24 horas después del despacho. En otras ciudades lo retiras en la oficina de Urbano Express de tu ciudad, en hasta 72 horas.</li>
+                
+              </ol>
+              <p>El envío ya está incluido en el precio, a Ecuador continental.</p>
+            </div>
+          </details>
+          <details class="dg-acordeon">
+            <summary><h2>Garantía de llegada sana: 48 horas</h2><span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <p>Si llega en mal estado, te lo reponemos sin costo. Mándanos fotos de la planta y del empaque dentro de las primeras 48 horas. No cubre daños por no seguir los cuidados de su ficha.</p>
+              <p>Después, durante tus primeros 30 días, si algo te preocupa nos mandas una foto por WhatsApp y te decimos qué hacer.</p>
+            </div>
+          </details>
+          <div id="faq">
+        <details class="dg-acordeon">
+          <summary>¿Qué tamaño tiene?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="dg-cont"><p>Mide 25 cm de alto contando la maceta. Cada bonsái es distinto, así que el tuyo puede variar un poco de la foto.</p></div>
+        </details>
+        <details class="dg-acordeon">
+          <summary>¿Puede vivir dentro de la casa?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="dg-cont"><p>No. La Azalea va en exterior: un patio, una terraza o un balcón con luz abundante, protegida del sol fuerte del mediodía. Si solo tienes una ventana con sol directo, mira la Gardenia.</p></div>
+        </details>
+        <details class="dg-acordeon">
+          <summary>¿Llega con flores?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="dg-cont"><p>Puede llegar con flores o sin ellas. No florece todo el año. Te mandamos una foto antes del envío para que veas cómo va la tuya.</p></div>
+        </details>
+        <details class="dg-acordeon">
+          <summary>¿Cómo la riego?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="dg-cont"><p>Toca la tierra antes de regar. Mete el dedo a unos 2 cm de hondo: si sale seco, riega hasta que el agua salga por abajo; si sale húmedo, revisa al día siguiente. No la dejes parada en un plato con agua.</p></div>
+        </details>
+          </div>
+        </div>
+
+        <p class="ficha-duda">
+          <a href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20tengo%20una%20duda%20sobre%20Bons%C3%A1i%20Azalea." target="_blank" rel="noopener">¿Tienes una duda?
+            Escríbeme</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk ficha-resenas">
+    <div class="wrap">
+      <h2>Quienes ya lo tienen</h2>
+      <div>
+          <article class="card resena">
+            <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="quote">Excelente servicio. No solo la atención sino que el bonsai además de estar hermoso llegó muy bien cuidado.</div>
+            <div class="who">— Harry Vinces · Reseña en Google</div>
+          </article>
+          <p class="resenas-google">5,0 en Google · 9 reseñas · <a href="https://www.google.com/maps?cid=17303690880627929792" target="_blank" rel="noopener">Ver en Google</a></p>
+          <details class="dg-acordeon resenas-resto">
+          <summary>Leer más reseñas<span class="plus" aria-hidden="true"></span></summary>
+          <div class="dg-cont resenas-mas">
+          <article class="card resena">
+            <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="quote">(…) La atención fue amable, paciente y con recomendaciones claras sobre su mantenimiento. (…)</div>
+            <details class="dg-acordeon resena-completa"><summary>Leer la reseña completa<span class="plus" aria-hidden="true"></span></summary><div class="dg-cont"><p>Excelente experiencia de compra. El bonsái que adquirí es hermoso, saludable y se nota el cuidado y dedicación en cada detalle. La atención fue amable, paciente y con recomendaciones claras sobre su mantenimiento. Sin duda, se percibe el amor por las plantas y el respeto por el arte del bonsái. Totalmente recomendado.</p></div></details>
+            <div class="who">— Jorge Mera · Reseña en Google</div>
+          </article>
+          </div>
+          </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk ficha-otros">
+    <div class="wrap">
+      <h2>Otros árboles del vivero</h2>
+      <div class="otros">
+          <article class="bonsai-card">
+            <a class="shot es-recorte rincon" style="--cx:0.499;--w:0.525;--alto:0.780;--bajo:0.000;--pie:0.900;--sombra:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 0 1400 1100' fill='%233a2a19'%3E%3Cfilter id='b5' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cfilter id='b11' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='11'/%3E%3C/filter%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='53' x2='353'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='.45' stop-opacity='.34'/%3E%3Cstop offset='1' stop-opacity='.62'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' gradientUnits='userSpaceOnUse' x1='247' x2='599'%3E%3Cstop offset='0' stop-opacity='.8'/%3E%3Cstop offset='.6' stop-opacity='.55'/%3E%3Cstop offset='1' stop-opacity='.12'/%3E%3C/linearGradient%3E%3CclipPath id='s'%3E%3Cpolygon points='202,898 247,860 267,877 295,885 411,889 495,878 531,867 571,851 599,830 644,868 644,1100 202,1100'/%3E%3C/clipPath%3E%3Cg filter='url(%23b11)'%3E%3Cpolygon points='262,852 247,864 295,889 411,893 411,894 253,893 53,860 141,844' fill='url(%23l)'/%3E%3C/g%3E%3Cg filter='url(%23b5)'%3E%3Cpolyline points='247,868 267,885 295,893 411,897 495,886 531,875 571,859 599,838' fill='none' stroke='url(%23k)' stroke-width='17' stroke-linejoin='round' clip-path='url(%23s)'/%3E%3C/g%3E%3C/svg%3E&quot;)" href="/bonsais/gardenia" aria-label="Ver Gardenia">
+              <img src="/Images/recortes/gardenia.webp" srcset="/Images/recortes/gardenia-480.webp 480w, /Images/recortes/gardenia.webp 1000w" sizes="(max-width: 599px) 120vw, (max-width: 899px) 56vw, 480px" width="1000" height="1000" alt="Gardenia" onerror="this.remove()" loading="lazy" decoding="async">
+            </a>
+            <div class="info">
+              <h3><a href="/bonsais/gardenia">Gardenia</a></h3>
+              <p class="frase">Hojas brillantes y flores blancas de perfume suave.</p>
+              <p class="datos"><span class="altura">25 cm</span><span class="luz">Sol directo, 3 a 4 horas</span></p>
+              <div class="compra">
+                <div class="price"><b>$30,99</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="gardenia">Agregar</button></div>
+              </div>
+            </div>
+          </article>
+          <article class="bonsai-card">
+            <a class="shot es-recorte rincon" style="--cx:0.500;--w:0.820;--alto:0.653;--bajo:0.000;--pie:0.900;--sombra:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 0 1400 1100' fill='%233a2a19'%3E%3Cfilter id='b2' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Cfilter id='b5' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cfilter id='b11' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='11'/%3E%3C/filter%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='116' x2='462'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='.45' stop-opacity='.34'/%3E%3Cstop offset='1' stop-opacity='.62'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' gradientUnits='userSpaceOnUse' x1='340' x2='748'%3E%3Cstop offset='0' stop-opacity='.8'/%3E%3Cstop offset='.6' stop-opacity='.55'/%3E%3Cstop offset='1' stop-opacity='.12'/%3E%3C/linearGradient%3E%3CclipPath id='s'%3E%3Cpolygon points='295,918 340,880 352,887 384,890 716,891 748,883 793,921 793,1100 295,1100'/%3E%3C/clipPath%3E%3Cg filter='url(%23b11)'%3E%3Cpolygon points='355,852 340,884 384,894 716,895 716,896 532,895 116,876 217,860' fill='url(%23l)'/%3E%3C/g%3E%3Cg filter='url(%23b5)'%3E%3Cpolyline points='340,888 352,895 384,898 716,899 748,891' fill='none' stroke='url(%23k)' stroke-width='17' stroke-linejoin='round' clip-path='url(%23s)'/%3E%3C/g%3E%3Cg filter='url(%23b2)'%3E%3Cpolygon points='404,898 408,880 472,876 692,879 696,899' opacity='.86'/%3E%3C/g%3E%3C/svg%3E&quot;)" href="/bonsais/junipero-shakan" aria-label="Ver Junípero Shakan">
+              <img src="/Images/recortes/juniperus-shakan.webp" srcset="/Images/recortes/juniperus-shakan-480.webp 480w, /Images/recortes/juniperus-shakan.webp 1000w" sizes="(max-width: 599px) 120vw, (max-width: 899px) 56vw, 480px" width="1000" height="1000" alt="Junípero Shakan" onerror="this.remove()" loading="lazy" decoding="async">
+            </a>
+            <div class="info">
+              <h3><a href="/bonsais/junipero-shakan">Junípero Shakan</a></h3>
+              <p class="frase">Resistente y bueno para empezar. Va en exterior.</p>
+              <p class="datos"><span class="altura">30 cm</span><span class="luz">Sol directo</span></p>
+              <div class="compra">
+                <div class="price"><b>$60,99</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="juniperus-shakan">Agregar</button></div>
+              </div>
+            </div>
+          </article>
+          <article class="bonsai-card">
+            <a class="shot es-recorte rincon" style="--cx:0.499;--w:0.417;--alto:0.780;--bajo:0.000;--pie:0.900;--sombra:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 0 1400 1100' fill='%233a2a19'%3E%3Cfilter id='b5' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cfilter id='b11' filterUnits='userSpaceOnUse' x='-200' y='0' width='1400' height='1100'%3E%3CfeGaussianBlur stdDeviation='11'/%3E%3C/filter%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='108' x2='403'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='.45' stop-opacity='.34'/%3E%3Cstop offset='1' stop-opacity='.62'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' gradientUnits='userSpaceOnUse' x1='299' x2='647'%3E%3Cstop offset='0' stop-opacity='.8'/%3E%3Cstop offset='.6' stop-opacity='.55'/%3E%3Cstop offset='1' stop-opacity='.12'/%3E%3C/linearGradient%3E%3CclipPath id='s'%3E%3Cpolygon points='254,863 299,825 323,844 371,862 487,887 583,890 627,881 647,869 692,907 692,1100 254,1100'/%3E%3C/clipPath%3E%3Cg filter='url(%23b11)'%3E%3Cpolygon points='314,852 299,848 371,866 487,891 583,894 583,895 426,894 108,860 194,844' fill='url(%23l)'/%3E%3C/g%3E%3Cg filter='url(%23b5)'%3E%3Cpolyline points='299,833 323,852 371,870 487,895 583,898 627,889 647,877' fill='none' stroke='url(%23k)' stroke-width='17' stroke-linejoin='round' clip-path='url(%23s)'/%3E%3C/g%3E%3C/svg%3E&quot;)" href="/bonsais/arbol-del-te" aria-label="Ver Árbol del Té">
+              <img src="/Images/recortes/arbol-del-te.webp" srcset="/Images/recortes/arbol-del-te-480.webp 480w, /Images/recortes/arbol-del-te.webp 1000w" sizes="(max-width: 599px) 120vw, (max-width: 899px) 56vw, 480px" width="1000" height="1000" alt="Árbol del Té" onerror="this.remove()" loading="lazy" decoding="async">
+            </a>
+            <div class="info">
+              <h3><a href="/bonsais/arbol-del-te">Árbol del Té</a></h3>
+              <p class="frase">Hoja diminuta y flores pequeñas.</p>
+              <p class="datos"><span class="altura">20 cm</span><span class="luz">Sol directo</span></p>
+              <div class="compra">
+                <div class="price"><b>$25,99</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="arbol-del-te">Agregar</button></div>
+              </div>
+            </div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="wrap">
+      <svg class="pie-marca" viewBox="7 -162 941 164" role="img" aria-label="DecoGarden">
+        <text textLength="956" lengthAdjust="spacingAndGlyphs">DECOGARDEN</text>
+      </svg>
+      <nav class="pie-enlaces" aria-label="Más enlaces">
+        <a href="https://wa.me/593963136655" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/decogarden_ibarra" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/decogarden.ec" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.tiktok.com/@decogarden_ibarra" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://whatsapp.com/channel/0029Vb8QEhIAYlUGzhu3G60J" target="_blank" rel="noopener">Canal</a>
+        <a href="/blog">Blog</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos</a>
+        <a href="#" data-abrir-cookies>Cookies</a>
+      </nav>
+      <p class="pie-loc">Vivero de bonsáis en Los Galeanos, Ibarra, Ecuador</p>
+    </div>
+  </footer>
+
+
+  
+  <div class="dg-barra" hidden>
+    <div class="dg-barra-texto">
+      <strong>Azalea</strong>
+      <span>$30</span>
+    </div>
+    
+    <button type="button" class="dg-btn dg-btn-principal" data-pedir="azalea">Agregar al pedido</button>
+    
+  </div>
+  
+
+  <!-- La ventana del pedido, la misma en todas las páginas. La pinta
+       assets/js/pedido.js con lo que dice data/tienda.json. -->
+  <div class="dg-pedido" id="dgPedido" hidden>
+    <div class="dg-fondo" data-cerrar-pedido></div>
+    <div class="dg-panel" role="dialog" aria-modal="true" aria-labelledby="dgTitulo" tabindex="-1">
+      <div class="dg-cab">
+        <div>
+          <p class="dg-paso" id="dgPasoNum"><span>1. Tu pedido</span> · <span>2. Entrega y pago</span></p>
+          <h2 id="dgTitulo" tabindex="-1">Tu pedido</h2>
+          <button type="button" class="dg-enlace dg-volver" id="dgVolver" hidden>Volver a mi pedido</button>
+        </div>
+        <button type="button" class="dg-cerrar" data-cerrar-pedido aria-label="Cerrar el pedido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+
+      <form class="dg-form" id="dgForm" novalidate>
+        <div class="dg-cuerpo" id="dgCuerpo">
+          <p class="dg-cargando" id="dgCargando">Cargando tu pedido…</p>
+
+          <div class="dg-fallo" id="dgFallo" hidden>
+            <p>No pudimos cargar los precios. Revisa tu internet y vuelve a intentar.</p>
+            <button type="button" class="dg-btn dg-btn-principal" id="dgReintentar">Intentar otra vez</button>
+            <a href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20no%20me%20carga%20el%20pedido%20en%20la%20web.%20%C2%BFMe%20ayudan%3F"
+              target="_blank" rel="noopener">Si sigue fallando, escríbeme por WhatsApp</a>
+          </div>
+
+          <div data-paso="1" hidden>
+            <p class="dg-estado" id="dgEstado" role="status" hidden></p>
+            <div class="dg-sugerencia" id="dgSugerencia" hidden>
+              <p id="dgSugerenciaTexto"></p>
+              <button type="button" class="dg-btn dg-btn-sec" id="dgSugerenciaBoton">Cambiar al Set de 3</button>
+            </div>
+
+            <ul class="dg-lineas" id="dgLineas" aria-label="Bonsáis de tu pedido" tabindex="-1"></ul>
+            <p class="dg-error" id="dgError-carrito" role="alert" hidden></p>
+            <div class="dg-deshacer" id="dgDeshacer" role="status" hidden>
+              <span id="dgDeshacerTexto"></span>
+              <button type="button" class="dg-enlace" id="dgDeshacerBoton">Deshacer</button>
+            </div>
+            <div class="dg-vacio" id="dgVacio" hidden>
+              <h3>Tu pedido está vacío</h3>
+              <p>Agrega un bonsái y aquí verás el total, con el envío ya incluido.</p>
+              <a class="dg-btn dg-btn-principal" href="/#catalogo" data-ir>Ver bonsáis</a>
+              <a class="dg-btn dg-btn-sec" id="dgVerSet" href="/" data-ir hidden>Ver el Set de 3</a>
+            </div>
+            <div id="dgExtras">
+              <fieldset class="dg-grupo">
+                <legend>¿Para quién es?</legend>
+                <div class="dg-dos">
+                  <label class="dg-opcion"><input type="radio" name="para" value="mi" checked><span>Para mí</span></label>
+                  <label class="dg-opcion"><input type="radio" name="para" value="regalo"
+                      aria-describedby="dgAyudaRegalo"><span>Para regalo</span></label>
+                </div>
+                <p class="dg-ayuda" id="dgAyudaRegalo">Si es regalo, lleva una tarjeta con tu dedicatoria.</p>
+              </fieldset>
+              <details class="dg-sumar" id="dgSumar">
+                <summary>Sumar otro bonsái</summary>
+                <ul class="dg-lineas" id="dgSumables"></ul>
+              </details>
+              <button type="button" class="dg-enlace" data-vaciar>Vaciar mi pedido</button>
+            </div>
+          </div>
+
+          <div data-paso="2" hidden>
+            <div class="dg-campo" data-campo="ciudad">
+              <label for="dgCiudad">Ciudad de entrega</label>
+              <select id="dgCiudad" name="ciudad" autocomplete="address-level2"
+                aria-describedby="dgAyudaCiudad dgError-ciudad dgNotaEntrega"></select>
+              <p class="dg-ayuda" id="dgAyudaCiudad" hidden>Si es regalo, la ciudad de quien lo recibe.</p>
+              <p class="dg-error" id="dgError-ciudad" hidden></p>
+              <p class="dg-ayuda">¿No ves tu ciudad?
+                <a href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20no%20veo%20mi%20ciudad%20en%20la%20lista."
+                  target="_blank" rel="noopener">Escríbenos y vemos qué oficina queda más cerca.</a></p>
+            </div>
+
+            <fieldset class="dg-grupo" data-campo="entrega" id="dgModo" hidden aria-describedby="dgError-entrega">
+              <legend>¿Cómo lo quieres recibir?</legend>
+              <label class="dg-opcion"><input type="radio" name="entrega" value="domicilio">
+                <span><span id="dgModoCasa">A domicilio en Quito</span><em id="dgModoDomicilio"></em></span></label>
+              <label class="dg-opcion"><input type="radio" name="entrega" value="oficina">
+                <span><span id="dgModoRetiro">Retiro en la oficina de Urbano Express</span><em>Al mismo precio.</em></span></label>
+              <p class="dg-error" id="dgError-entrega" hidden></p>
+            </fieldset>
+
+            <p class="dg-nota" id="dgNotaEntrega" aria-live="polite"></p>
+
+            <div class="dg-campo" data-campo="direccion" id="dgCampoDireccion" hidden>
+              <label for="dgDireccion" id="dgDireccionEtiqueta">Dirección en Quito</label>
+              <input type="text" id="dgDireccion" name="direccion" maxlength="160" autocomplete="street-address"
+                aria-describedby="dgAyudaDireccion dgError-direccion">
+              <p class="dg-ayuda" id="dgAyudaDireccion">Calle principal, número, calle secundaria y una referencia.</p>
+              <p class="dg-error" id="dgError-direccion" hidden></p>
+            </div>
+
+            <div class="dg-campo" id="dgCampoOficina" aria-live="polite" hidden>
+              <p class="dg-unica" id="dgOficinaUnica">Se retira aquí:</p>
+              <p class="dg-oficina" id="dgDatosOficina"></p>
+              <p class="dg-unica" id="dgSinOficina" hidden></p>
+              <p class="dg-ayuda">Para retirar, lleva una copia de tu cédula.</p>
+            </div>
+
+            <div class="dg-campo" data-campo="nombre">
+              <label for="dgNombre">¿Quién lo recibe?</label>
+              <input type="text" id="dgNombre" name="nombre" maxlength="80" autocomplete="name"
+                aria-describedby="dgAyudaNombre dgError-nombre">
+              <p class="dg-ayuda" id="dgAyudaNombre">Nombre y apellido.</p>
+              <p class="dg-error" id="dgError-nombre" hidden></p>
+            </div>
+
+            <div id="dgRegalo" hidden>
+              <div class="dg-campo" data-campo="dedicatoria">
+                <label for="dgDedicatoria">Dedicatoria (opcional)</label>
+                <textarea id="dgDedicatoria" name="dedicatoria" rows="2"
+                  aria-describedby="dgAyudaDedicatoria dgError-dedicatoria"></textarea>
+                <p class="dg-ayuda" id="dgAyudaDedicatoria">Corta, para que entre bien en la tarjeta.</p>
+                <p class="dg-error" id="dgError-dedicatoria" hidden></p>
+              </div>
+              <div class="dg-campo" data-campo="fecha">
+                <label for="dgFecha">¿Para qué fecha lo necesitas? (opcional)</label>
+                <input type="date" id="dgFecha" name="fecha" aria-describedby="dgAyudaFecha dgError-fecha">
+                <p class="dg-ayuda" id="dgAyudaFecha">Te decimos por WhatsApp si alcanza, antes de que pagues.</p>
+                <p class="dg-error" id="dgError-fecha" hidden></p>
+              </div>
+            </div>
+
+            <fieldset class="dg-grupo" data-campo="pago" aria-describedby="dgError-pago">
+              <legend>¿Cómo quieres pagar?</legend>
+              <label class="dg-opcion"><input type="radio" name="pago" value="transferencia">
+                <span>Transferencia bancaria<em>Pichincha, Guayaquil o Internacional.</em></span></label>
+              <label class="dg-opcion"><input type="radio" name="pago" value="tarjeta">
+                <span>Tarjeta<em>Te mandamos un link de pago por WhatsApp.</em></span></label>
+              <p class="dg-error" id="dgError-pago" hidden></p>
+            </fieldset>
+
+            <div class="dg-despues">
+              <h3>Qué pasa después</h3>
+              <ol>
+                <li>Se abre WhatsApp con tu pedido escrito. Presionas Enviar.</li>
+                <li>Te mandamos los datos para pagar.</li>
+                <li id="dgReglaDespacho"></li>
+                <li>Te mandamos la foto de tu bonsái y el número de guía.</li>
+              </ol>
+              <p>Aquí no se cobra nada.</p>
+            </div>
+          </div>
+
+          <div data-paso="3" hidden>
+            <p class="dg-falta">En WhatsApp, presiona Enviar. Cuando lo recibamos, te mandamos los datos para pagar.</p>
+            <p class="dg-ayuda">¿No se abrió? Escríbenos al <b id="dgTelefono"></b> y pega tu pedido.</p>
+            <a class="dg-btn dg-btn-principal" id="dgOtraVez" href="#" target="_blank" rel="noopener"
+              data-sin-contacto>Abrir WhatsApp otra vez</a>
+            <button type="button" class="dg-btn dg-btn-sec" id="dgCopiar">Copiar mi pedido</button>
+            <p class="dg-ayuda" id="dgCopiado" role="status"></p>
+            <textarea class="dg-copia" id="dgCopia" rows="9" readonly hidden aria-label="Tu pedido escrito"></textarea>
+            <button type="button" class="dg-enlace" data-vaciar>Ya lo envié, vaciar mi pedido</button>
+          </div>
+        </div>
+
+        <div class="dg-pie" id="dgPie" hidden>
+          <p class="dg-total"><span>Total</span><b id="dgTotal" aria-live="polite"></b></p>
+          <p class="dg-total-nota">Envío incluido a Ecuador continental</p>
+          <p class="dg-sin-pago" id="dgSinPago" hidden>Aquí no pagas. Te mandamos los datos por WhatsApp.</p>
+          <div class="dg-acciones">
+            <button type="submit" class="dg-btn dg-btn-principal" id="dgSeguir">Continuar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- El aviso de "lo agregaste": no se va solo -->
+  <div class="dg-aviso" id="dgAviso" hidden>
+    <img id="dgAvisoImagen" src="data:," alt="">
+    <div class="dg-aviso-texto">
+      <p id="dgAvisoTitulo">Agregado a tu pedido</p>
+      <strong id="dgAvisoNombre"></strong>
+      <span id="dgAvisoPrecio"></span>
+    </div>
+    <div class="dg-aviso-acciones">
+      <button type="button" class="dg-btn dg-btn-principal" data-abrir-pedido>Ver mi pedido</button>
+      <button type="button" class="dg-btn dg-btn-sec" id="dgSeguirViendo">Seguir viendo</button>
+    </div>
+  </div>
+  <p class="dg-sr" id="dgAnuncio" aria-live="polite"></p>
+
+
+  <script src="/assets/js/app.js?v=e09796e2" defer></script>
+  <script src="/assets/js/ficha.js?v=8023502b"></script>
+  <script src="/assets/js/pedido-motor.js?v=62937c9e" defer></script>
+  <script src="/assets/js/pedido.js?v=0bc1576e" defer></script>
+</body>
+
+</html>

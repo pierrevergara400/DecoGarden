@@ -1,20 +1,15 @@
 {
-  "_comentario": "Configuración del test «Encuentra tu bonsái ideal» (/encuentra-tu-bonsai). Las preguntas, los pesos del motor, los textos y el perfil de cada bonsái para el test viven aquí. Nombre, precio, foto, especie, altura y disponibilidad NO se repiten: se leen de catalog.json. Se edita desde el panel (/admin, pestaña «Test») o a mano. Ver docs/test-bonsai.md.",
   "modoRevision": false,
-  "_modoRevision": "Mientras sea true, el test recomienda también los perfiles con validado:false y enseña un aviso de «vista de revisión». Ponlo en false al publicar: desde ese momento solo se recomiendan los bonsáis cuyo perfil hayas validado.",
   "whatsapp": "593963136655",
   "maxPreguntasPrincipales": 5,
   "analitica": {
-    "ga4Id": "",
-    "_ga4Id": "ID de medición de GA4 (G-XXXXXXX). Vacío = no se carga GA4. Igual que el píxel de Meta, solo se carga si la persona aceptó las cookies."
+    "ga4Id": ""
   },
   "tamanos": {
-    "_comentario": "Se deducen de la altura del catálogo: hasta 'pequeno' cm es pequeño, hasta 'mediano' cm es mediano, más es grande. Un perfil puede fijar su tamaño a mano con \"tamano\".",
     "pequeno": 22,
     "mediano": 40
   },
   "pesos": {
-    "_comentario": "Puntos que suma cada coincidencia. La luz no está aquí a propósito: no puntúa, filtra.",
     "presupuesto": 4,
     "lugar": 3,
     "estilo": 3,
@@ -49,9 +44,6 @@
     }
   },
   "luzAlternativa": {
-    "_comentario": "Si NINGÚN bonsái tolera la luz que contestó la persona, se le enseñan los que funcionarían con esta otra luz, dejando claro que es con esa condición. Vacío = no se sugiere nada.",
-    "poca": "sol",
-    "indirecta": "sol",
     "sol": "exterior",
     "exterior": "sol"
   },
@@ -59,9 +51,7 @@
     "poca",
     "indirecta"
   ],
-  "_lucesProhibidas": "Regla de DecoGarden: ningún bonsái se recomienda para sombra ni para interior sin sol directo. Aunque un perfil marque estas luces, el motor las ignora y el servidor no deja guardarlas. A quien contesta una de ellas se le ofrece la luzAlternativa, con la condición escrita.",
   "ajustesColecciones": {
-    "_comentario": "Una colección se ofrece DEBAJO de los tres productos, como mucho una. Pasa el mismo filtro de luz. Por precio entra si cabe en el presupuesto o si la persona eligió uno de presupuestosAbiertos (entonces la tarjeta dice cuánto se pasa). puntosMinimos evita ofrecerla a quien no le encaja en nada.",
     "presupuestosAbiertos": [
       "abierto",
       "45-75",
@@ -264,7 +254,6 @@
     {
       "id": "estilo",
       "desactivada": true,
-      "_desactivada": "No se pregunta: la foto de cada resultado ya enseña el estilo. Los estilos de los perfiles se conservan; para volver a preguntarla, borra «desactivada».",
       "titulo": "¿Qué estilo te gusta más?",
       "omitible": true,
       "prioridad": 3,
@@ -388,7 +377,10 @@
     "revision": "Vista de revisión: los perfiles de luz y cuidado de algunos bonsáis todavía no están validados por DecoGarden.",
     "coleccionAntetitulo": "Para llevar más de uno",
     "coleccionEtiqueta": "Colección",
-    "borradores": "Vista previa local: incluye productos apagados y perfiles sin validar (marcados «Borrador»). En la web publicada no aparecen."
+    "borradores": "Vista previa local: incluye productos apagados y perfiles sin validar (marcados «Borrador»). En la web publicada no aparecen.",
+    "sinSol": "¿No te llega sol directo? Entonces ningún bonsái va a vivir bien ahí. Preferimos decírtelo antes de vendértelo.",
+    "sinSolTitulo": "Ahí no va un bonsái",
+    "sinSolAyuda": "¿Dudas sobre la luz de tu espacio? Escríbenos por WhatsApp"
   },
   "razones": {
     "lugar": {
@@ -405,7 +397,7 @@
       "delicado": "Pequeño y de detalle fino"
     },
     "luz": {
-      "sol": "Aprovecha el sol directo de tu espacio",
+      "sol": "Le va bien el sol directo varias horas al día",
       "exterior": "Hecho para vivir con luz natural de exterior",
       "indirecta": "Se adapta a luz indirecta abundante",
       "poca": "Tolera poca luz"
@@ -446,18 +438,14 @@
     "avanzada": "Avanzado"
   },
   "perfiles": {
-    "_comentario": "Un perfil por id de catalog.json. Sin perfil, el bonsái no entra en el test. 'luz' es el FILTRO de seguridad: las luces con las que puede vivir. Las demás listas suman puntos. 'validado' lo pone DecoGarden cuando confirma los datos.",
     "juniperus-shakan": {
       "validado": true,
-      "fuente": "Luz, nivel y ubicación tomados de su ficha publicada (FAQ). Riego: texto de la ficha del Junípero Cascada. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
-        "sol",
         "exterior"
       ],
       "lugares": [
-        "sala",
-        "jardin",
-        "oficina"
+        "jardin"
       ],
       "estilos": [
         "elegante",
@@ -481,13 +469,13 @@
         "sencillo"
       ],
       "dificultad": "facil",
-      "luzTexto": "sol directo varias horas al día",
-      "ubicacionTexto": "Junto a una ventana soleada o en el balcón.",
+      "luzTexto": "sol directo varias horas al día; es de exterior",
+      "ubicacionTexto": "Patio, terraza o balcón con sol directo.",
       "riego": "Cuando la superficie de la tierra se sienta seca al tacto."
     },
     "guayacan": {
       "validado": true,
-      "fuente": "Nivel principiante según su ficha. Luz y ubicación: propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
         "sol",
         "exterior"
@@ -525,7 +513,7 @@
     },
     "arbol-del-te": {
       "validado": true,
-      "fuente": "Nivel principiante y uso en escritorio según su ficha. Luz: propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
         "sol",
         "exterior"
@@ -559,14 +547,13 @@
       ],
       "dificultad": "facil",
       "luzTexto": "sol directo varias horas al día",
-      "ubicacionTexto": "Escritorio o repisa junto a una ventana soleada.",
+      "ubicacionTexto": "Escritorio o repisa junto a una ventana con sol directo, o un balcón.",
       "riego": "Cuando la superficie de la tierra se sienta seca al tacto."
     },
     "bonsai-mini-juniperus-horizontalis": {
       "validado": true,
-      "fuente": "Luz, ubicación y riego tomados de su ficha publicada (FAQ y bloque de cuidados). Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
-        "sol",
         "exterior"
       ],
       "lugares": [
@@ -593,12 +580,12 @@
       ],
       "dificultad": "facil",
       "luzTexto": "sol directo buena parte del día; es de exterior",
-      "ubicacionTexto": "Balcón, patio o el alféizar de una ventana muy iluminada. Encerrado y sin sol se apaga.",
+      "ubicacionTexto": "Patio, terraza o balcón con sol directo. Adentro se apaga.",
       "riego": "Cuando la superficie de la tierra se sienta seca al tacto."
     },
     "azalea": {
       "validado": true,
-      "fuente": "Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
         "exterior"
       ],
@@ -630,7 +617,7 @@
     },
     "pino-estrella": {
       "validado": true,
-      "fuente": "Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
         "sol",
         "exterior"
@@ -666,14 +653,12 @@
     },
     "bequia-imperial": {
       "validado": true,
-      "fuente": "Tamaño, ocasiones y nivel según su ficha publicada. Luz: propuesta conservadora pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
         "exterior"
       ],
       "lugares": [
-        "sala",
-        "jardin",
-        "oficina"
+        "jardin"
       ],
       "estilos": [
         "elegante",
@@ -697,21 +682,18 @@
         "sencillo"
       ],
       "dificultad": "facil",
-      "luzTexto": "luz natural abundante",
-      "ubicacionTexto": "Un lugar protagonista con buena luz natural.",
+      "luzTexto": "exterior, con mucha luz natural",
+      "ubicacionTexto": "Patio, terraza o jardín con mucha luz natural.",
       "riego": "Pídenos la ficha de cuidado de esta especie."
     },
     "bosque-guayacanes": {
       "validado": true,
-      "fuente": "Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
-        "sol",
         "exterior"
       ],
       "lugares": [
-        "jardin",
-        "sala",
-        "oficina"
+        "jardin"
       ],
       "estilos": [
         "frondoso"
@@ -733,18 +715,16 @@
       ],
       "dificultad": "media",
       "luzTexto": "sol directo varias horas al día",
-      "ubicacionTexto": "Terraza o un rincón amplio con mucho sol.",
+      "ubicacionTexto": "Terraza o patio amplio con mucho sol.",
       "riego": "Pídenos la ficha de cuidado de esta especie."
     },
     "bequia-pequena": {
       "validado": true,
-      "fuente": "Tamaño y uso como regalo según su ficha publicada. Luz: propuesta conservadora pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
         "exterior"
       ],
       "lugares": [
-        "escritorio",
-        "sala",
         "jardin"
       ],
       "estilos": [
@@ -767,21 +747,18 @@
         "sencillo"
       ],
       "dificultad": "facil",
-      "luzTexto": "luz natural abundante",
-      "ubicacionTexto": "Escritorio o repisa con buena luz natural.",
+      "luzTexto": "sol directo; es de exterior",
+      "ubicacionTexto": "Patio, terraza o balcón con sol directo.",
       "riego": "Pídenos la ficha de cuidado de esta especie."
     },
     "junipero-dorado": {
       "validado": true,
-      "fuente": "Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
-        "sol",
         "exterior"
       ],
       "lugares": [
-        "jardin",
-        "escritorio",
-        "sala"
+        "jardin"
       ],
       "estilos": [
         "exotico",
@@ -803,22 +780,18 @@
         "sencillo"
       ],
       "dificultad": "facil",
-      "luzTexto": "sol directo varias horas al día",
-      "ubicacionTexto": "Junto a una ventana soleada o en el balcón.",
+      "luzTexto": "sol directo varias horas al día; es de exterior",
+      "ubicacionTexto": "Patio, terraza o balcón con sol directo.",
       "riego": "Cuando la superficie de la tierra se sienta seca al tacto."
     },
     "junipero-shakan-mayor": {
       "validado": true,
-      "fuente": "Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
-        "sol",
         "exterior"
       ],
       "lugares": [
-        "escritorio",
-        "sala",
-        "jardin",
-        "oficina"
+        "jardin"
       ],
       "estilos": [
         "elegante",
@@ -840,20 +813,18 @@
         "aprender"
       ],
       "dificultad": "facil",
-      "luzTexto": "sol directo varias horas al día",
-      "ubicacionTexto": "Junto a una ventana soleada o en el balcón.",
+      "luzTexto": "sol directo varias horas al día; es de exterior",
+      "ubicacionTexto": "Patio, terraza o balcón con sol directo.",
       "riego": "Cuando la superficie de la tierra se sienta seca al tacto."
     },
     "flor-arana": {
       "validado": true,
-      "fuente": "Sin ficha propia. Todo el perfil es una propuesta pendiente de confirmar. Validado por DecoGarden el 2026-09-29.",
+      "fuente": "",
       "luz": [
-        "sol",
         "exterior"
       ],
       "lugares": [
-        "jardin",
-        "escritorio"
+        "jardin"
       ],
       "estilos": [
         "exotico"
@@ -873,13 +844,13 @@
         "sencillo"
       ],
       "dificultad": "facil",
-      "luzTexto": "sol directo varias horas al día",
-      "ubicacionTexto": "Junto a una ventana soleada o en el balcón.",
+      "luzTexto": "sol directo varias horas al día; es de exterior",
+      "ubicacionTexto": "Patio, terraza o balcón con sol directo.",
       "riego": "Cuando la superficie de la tierra se sienta seca al tacto."
     },
     "gardenia": {
       "validado": true,
-      "fuente": "Datos de DecoGarden (2026-09-29): precio, especie, tamaño, edad, nivel, luz, ubicación y riego. El filtro de luz es sol y exterior por la regla de nunca interior sin sol.",
+      "fuente": "",
       "luz": [
         "sol",
         "exterior"
@@ -910,13 +881,13 @@
         "aprender"
       ],
       "dificultad": "media",
-      "luzTexto": "mucha luz indirecta",
-      "ubicacionTexto": "Junto a la ventana más soleada, o en un balcón con sol de la mañana.",
-      "riego": "Cuando la superficie de la tierra se sienta seca al tacto; le gusta la humedad, sin encharcar. Para acelerar la floración, cada 20 días riégala por inmersión con agua con 1 cucharada de vinagre diluida."
+      "luzTexto": "de 3 a 4 horas de sol directo al día",
+      "ubicacionTexto": "Junto a la ventana con más sol, o en un balcón.",
+      "riego": "Cuando la superficie de la tierra se sienta seca al tacto. Le gusta la humedad, sin encharcar."
     },
     "calamondin": {
       "validado": false,
-      "fuente": "DEMO: perfil propuesto sin validar. Completa la ficha en el catálogo, revisa este perfil y márcalo como validado.",
+      "fuente": "",
       "luz": [
         "sol",
         "exterior"
@@ -954,7 +925,7 @@
     },
     "mandarina": {
       "validado": false,
-      "fuente": "DEMO: perfil propuesto sin validar. Completa la ficha en el catálogo, revisa este perfil y márcalo como validado.",
+      "fuente": "",
       "luz": [
         "sol",
         "exterior"
@@ -992,57 +963,6 @@
     }
   },
   "colecciones": {
-    "_comentario": "Varios árboles en un solo pedido. Mismo perfil que un producto (luz, lugares, estilos...) dentro de «perfil». «productos» son ids de catalog.json: si alguno está apagado o vendido, la colección no se ofrece. Sin «productos», las piezas se describen en «incluye» y se eligen con el cliente. Se editan en /admin, pestaña «Test de bonsái».",
-    "set-consultorio": {
-      "activo": false,
-      "nombre": "Set Consultorio",
-      "articulo": "el",
-      "precio": "$99",
-      "detallePrecio": "tres bonsáis · envío incluido",
-      "imagen": "Images/pendiente.svg",
-      "descripcion": "Uno para el consultorio, uno para la sala de espera y uno para la casa, sin tener que pedir tres veces. Las tres especies se eligen contigo por WhatsApp.",
-      "incluye": [
-        "Un bonsái de la línea grande y dos clásicos",
-        "Envío incluido en el precio",
-        "Ficha de cuidado por especie y garantía de 30 días en cada pieza"
-      ],
-      "productos": [],
-      "perfil": {
-        "validado": false,
-        "fuente": "Precio y contenido del bloque «Set Consultorio» de la home, que está oculto por falta de stock. Confirma precio y stock antes de encenderlo. Foto pendiente.",
-        "luz": [
-          "sol",
-          "exterior"
-        ],
-        "lugares": [
-          "oficina",
-          "sala"
-        ],
-        "estilos": [
-          "elegante",
-          "frondoso"
-        ],
-        "usos": [
-          "negocio",
-          "hogar",
-          "regalo"
-        ],
-        "ocasiones": [
-          "inauguracion",
-          "agradecimiento"
-        ],
-        "cuidado": [
-          "diario",
-          "semanal",
-          "aprender",
-          "sencillo"
-        ],
-        "dificultad": "facil",
-        "luzTexto": "sol directo varias horas al día",
-        "ubicacionTexto": "Cada pieza junto a la ventana con más sol de su espacio.",
-        "riego": "Cada especie llega con su ficha de cuidado."
-      }
-    },
     "coleccion-citricos": {
       "activo": false,
       "nombre": "Colección Cítricos",
@@ -1061,7 +981,7 @@
       ],
       "perfil": {
         "validado": false,
-        "fuente": "DEMO: perfil propuesto sin validar. Completa la ficha en el catálogo, revisa este perfil y márcalo como validado.",
+        "fuente": "",
         "luz": [
           "sol",
           "exterior"

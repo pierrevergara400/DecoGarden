@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1E2F27">
+  <meta name="theme-color" content="#F6EEDC">
   <title>{{ titulo }}</title>
   <link rel="icon" href="Media/Decogarden 3.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="Icons/apple-touch-icon.png">
@@ -35,17 +35,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
       rel="stylesheet">
   </noscript>
 
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/marco.css">
   <link rel="stylesheet" href="assets/css/blog.css">
+  <link rel="stylesheet" href="assets/css/pedido.css">
+
+  <!-- Meta Pixel: solo se carga con las cookies aceptadas -->
+  <script src="assets/js/pixel.js"></script>
+  <script src="assets/js/origen.js"></script>
 
   <script type="application/ld+json">
 {{ schema }}
@@ -54,7 +60,7 @@
 
 <body>
 
-{% include "parciales/cabecera-blog.html" %}
+{% include "parciales/cabecera.html" %}
   <main>
     <article class="post">
       <div class="wrap post-ancho">
@@ -78,8 +84,8 @@
 
         <aside class="post-cierre">
           <h2>Los árboles de los que escribo están a la venta</h2>
-          <p>Todo lo que cuento aquí sale de cuidar estos bonsáis en el vivero de Los Galeanos, Ibarra. Si quieres uno,
-            va con su ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.</p>
+          <p>Todo lo que cuento aquí sale de cuidar estos bonsáis en el vivero de Los Galeanos, Ibarra. Cada uno
+            incluye maceta, abono, ficha de cuidados, garantía de llegada sana y ayuda por WhatsApp.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="/#catalogo">Ver bonsáis disponibles</a>
             <a class="btn btn-ghost"
@@ -104,6 +110,9 @@
   </a>
 
   <script src="assets/js/app.js" defer></script>
+{% include "parciales/pedido.html" %}
+  <script src="assets/js/pedido-motor.js" defer></script>
+  <script src="assets/js/pedido.js" defer></script>
 </body>
 
 </html>

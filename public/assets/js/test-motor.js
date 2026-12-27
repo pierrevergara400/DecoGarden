@@ -13,8 +13,10 @@
       validado (salvo en modo revisión).
    2. La luz es un FILTRO, no una puntuación. Si la persona dijo «poca luz» y
       un bonsái no la tolera, no aparece, por muchos puntos que sumara en lo
-      demás. Las luces de config.lucesProhibidas no las tolera ninguno. Si no queda ninguno, se ofrecen los que vivirían con otra luz,
-      diciendo con todas las letras que es con esa condición.
+      demás. Las luces de config.lucesProhibidas (sin sol directo) no las tolera
+      ninguno: ahí no se recomienda nada (sinSol). Con las demás, si no queda
+      ninguno, se ofrecen los que vivirían con otra luz, diciendo con todas las
+      letras que es con esa condición.
    3. Lo demás suma puntos con los pesos de la configuración: lugar, estilo,
       presupuesto, tamaño, ocasión, cuidado y uso.
    4. El presupuesto separa: primero lo que entra en el rango; si no llegan a
@@ -379,6 +381,15 @@
     // El agotado cuenta antes que el apagado: es el motivo que importa.
     const base = productos.filter((p) => disponible(p, config, o.borradores, descartes));
 
+    // Sin sol directo no hay planta que ofrecer, ni «si puedes darle otra luz».
+    if ((config.lucesProhibidas || []).includes(r.luz)) {
+      descartes.luz = base.length;
+      return {
+        estado: 'sin-compatibles', sinSol: true, resultados: [], luzAlternativa: null, coleccion: null,
+        descartes, revision: false,
+      };
+    }
+
     const luzConocida = r.luz && r.luz !== NO_SABE;
     let candidatos = luzConocida ? base.filter((p) => (p.perfil.luz || []).includes(r.luz)) : base;
     descartes.luz = base.length - candidatos.length;
@@ -488,7 +499,7 @@
     return String(p.item.nombre || p.id).replace(/^Bonsái\s+(de(l)?\s+)?/i, '');
   }
 
-  /* «el Guayacán», «la Gardenia», «la Colección Cítricos», «el Set Consultorio».
+  /* «el Guayacán», «la Gardenia», «la Colección Cítricos».
      El artículo sale de «articulo» en catalog.json (o en la colección); sin él,
      un bonsái va con «el» y una colección con «la». */
   function conArticulo(p) {

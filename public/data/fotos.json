@@ -1,0 +1,534 @@
+{
+ "fotos": {
+  "Images/anuncios/portada-shakan.webp": {
+   "alto": 900,
+   "ancho": 1200,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "47666e8acb920ff9df813faf9032038566417581"
+  },
+  "Images/anuncios/set-de-3.webp": {
+   "alto": 800,
+   "ancho": 1220,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "fac5183d24aa760e70cd275695f3d18cf5223202"
+  },
+  "Images/bonsai-arbol-del-te.webp": {
+   "alto": 1024,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "6301b7e00651cb5cd488aba2a32b78a2d7262aab"
+  },
+  "Images/bonsai-azalea.webp": {
+   "alto": 1025,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "1e82869e0dc0d3ef35a2b313bc72e5b044f615ab"
+  },
+  "Images/bonsai-bequia-imperial.webp": {
+   "alto": 1254,
+   "ancho": 1254,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "be57fdbeca96e8ab2fae10e3c2020c99b3f5a33f"
+  },
+  "Images/bonsai-bosque-guayacanes.webp": {
+   "alto": 1024,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "f929c3031614c14642caff475365f6dc5989889d"
+  },
+  "Images/bonsai-flor-arana.webp": {
+   "alto": 1024,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "f01124de4a3b6ba70d0f10fb0bac3d2276b447d0"
+  },
+  "Images/bonsai-guayacan.webp": {
+   "alto": 1025,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "48f9d6589df0b7e5bc8ea8ab9b254178cec4f292"
+  },
+  "Images/bonsai-junipero-cascada-mini.webp": {
+   "alto": 1024,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "1501a4f9748aac0d141465ff4bd86bdf9ea37451"
+  },
+  "Images/bonsai-junipero-dorado.webp": {
+   "alto": 1024,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "597fe393fe44dfc405368cad8b072e8b6d715b81"
+  },
+  "Images/bonsai-junipero-shakan-mayor.webp": {
+   "alto": 1024,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "e9ceceb34b8416e11a9808d730dc3b3c17288ba3"
+  },
+  "Images/bonsai-junipero-shakan.webp": {
+   "alto": 1024,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "9bba11223e045f1149da43b6886c43bc60330298"
+  },
+  "Images/bonsai-pino-estrella.webp": {
+   "alto": 1024,
+   "ancho": 1024,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "4133f965801d8110b269934533c69d0f7c404c04"
+  },
+  "Images/portada/apertura-telefono.webp": {
+   "alto": 1000,
+   "ancho": 1200,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "4bbb21889b19734a1a9c9b73230d878f5aec9c04"
+  },
+  "Images/portada/apertura.webp": {
+   "alto": 1500,
+   "ancho": 2400,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "72d7ca1522a9d71f7315be7accc485d0ca074e3b"
+  },
+  "Images/portada/arbol-del-te.webp": {
+   "alto": 964,
+   "ancho": 771,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "fe8c0cb72f64a0052a47b2b6b855a6a93548ed9c"
+  },
+  "Images/portada/azalea.webp": {
+   "alto": 1080,
+   "ancho": 864,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "fdc6db34dddea7ed140ed3612532e31de2125fdd"
+  },
+  "Images/portada/bequia-pequena.webp": {
+   "alto": 1205,
+   "ancho": 964,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "b9fe2342f7e6abb5ec31f7e40248c7734db436e7"
+  },
+  "Images/portada/bonsai-mini-juniperus-horizontalis.webp": {
+   "alto": 1008,
+   "ancho": 806,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "48e888dc5b58c730fb31e1eb0f67402c6b0acbc3"
+  },
+  "Images/portada/gardenia.webp": {
+   "alto": 951,
+   "ancho": 761,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "f56a799423baefc0e1cba8fc118cd4132f27be35"
+  },
+  "Images/portada/guayacan.webp": {
+   "alto": 1164,
+   "ancho": 931,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "70b6f631ff0b2538e6f9e38f2679f9255ec48010"
+  },
+  "Images/portada/juniperus-shakan.webp": {
+   "alto": 1250,
+   "ancho": 1000,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "aa530cda178bf341d8410893570126dd51f92ed6"
+  },
+  "Images/portada/set-de-3.webp": {
+   "alto": 1350,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "1cc527dbaeed4eb3c9bbcafa8e1a548f9b3d8a1d"
+  },
+  "Images/productos/arbol-del-te/1-principal.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "8db27a69bb8e7ccf24cc07ba961a6548ad2606a9"
+  },
+  "Images/productos/arbol-del-te/3-perspectiva.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "0457b1beb66bf9b0d2f34e99f463da2181ebfcd5"
+  },
+  "Images/productos/arbol-del-te/4-follaje.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "ecf12bca079265db74e1bfe9271a8b397f95e4ce"
+  },
+  "Images/productos/azalea/1-principal.webp": {
+   "alto": 960,
+   "ancho": 960,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "ea79bbe5a69edbfabf92d86439b39ab0225e6615"
+  },
+  "Images/productos/azalea/2-perspectiva.webp": {
+   "alto": 570,
+   "ancho": 570,
+   "anchos": [
+    160,
+    480
+   ],
+   "sha1": "e39ad168bf1b7e08e9c7af7ba92434dd600df99f"
+  },
+  "Images/productos/azalea/3-follaje.webp": {
+   "alto": 900,
+   "ancho": 900,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "780bd313f6c0d499f2d67a6cc7d5e4230ddb3b73"
+  },
+  "Images/productos/bequia-pequena/1-principal.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "359f1beaea2311744851382679f245ddf06431d0"
+  },
+  "Images/productos/bequia-pequena/2-perspectiva.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "28d9598ec08482a695c37c19a42e2350f4a14a21"
+  },
+  "Images/productos/bequia-pequena/3-perspectiva.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "d6c140dc0ab984d6ec7580ae720e30899accc7cc"
+  },
+  "Images/productos/bequia-pequena/4-trasera.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "b3dc390548e269d13c1196951655c76cc83b87fe"
+  },
+  "Images/productos/bequia-pequena/5-follaje.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "34e26397337d3aa112d77999155c4fef43f20f29"
+  },
+  "Images/productos/bequia-pequena/6-tronco.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "a69a127b42efcd9fb5046d4800b092010368d2e5"
+  },
+  "Images/productos/bequia-pequena/7-raiz.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "21bdab16054b89b3932f29ff06004418f54999c1"
+  },
+  "Images/productos/bequia-pequena/8-giro-poster.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "34a1b29ef478516dbab9f88b2353b787db73d6da"
+  },
+  "Images/productos/bonsai-mini-juniperus-horizontalis/1-principal.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "579535496bcc9a0f9ea0f2e6f0499d22fdbda891"
+  },
+  "Images/productos/bonsai-mini-juniperus-horizontalis/2-frontal.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "76688530c018c0afc58d77a5fb1d92eec67d76b8"
+  },
+  "Images/productos/bonsai-mini-juniperus-horizontalis/3-tronco.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "4dcfebd81d33637ddd73ed3089f59a001e045925"
+  },
+  "Images/productos/bonsai-mini-juniperus-horizontalis/4-follaje.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "3d637a23dce86cf24e71d37accdf6ac3923f2256"
+  },
+  "Images/productos/bonsai-mini-juniperus-horizontalis/5-conjunto.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "0046e25d6d2e3f5bc58f311c85cbb6e129874130"
+  },
+  "Images/productos/gardenia/1-principal.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "f309304b425c2d9f0165af89d143ce952b3690d6"
+  },
+  "Images/productos/gardenia/3-follaje.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "40edf3379885f063bfc696af9e54835f05b99093"
+  },
+  "Images/productos/guayacan/1-principal.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "d555200a8adf6aee632eec434866632f8f5a2745"
+  },
+  "Images/productos/guayacan/3-follaje.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "c1e4a2e43da0c346d7fdca6e3fb15319c0babbd1"
+  },
+  "Images/productos/juniperus-shakan/1-principal.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "77c55ffcff9ceb6062588d30590d0d131b3e0f3e"
+  },
+  "Images/productos/juniperus-shakan/3-perspectiva.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "6607d0ee6c0b4ff87d7f14a0813ed079a936f8cb"
+  },
+  "Images/productos/juniperus-shakan/4-perspectiva.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "01aef4482950ee1a30876aad9d54c70771ca1ab2"
+  },
+  "Images/productos/juniperus-shakan/5-tronco.webp": {
+   "alto": 1080,
+   "ancho": 1080,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "e763be40e9edefb977acc01e95943a326e7c1b3b"
+  },
+  "Images/productos/set-de-3/1-principal.webp": {
+   "alto": 800,
+   "ancho": 1220,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "fac5183d24aa760e70cd275695f3d18cf5223202"
+  },
+  "Images/tarjetas/arbol-del-te.webp": {
+   "alto": 850,
+   "ancho": 850,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "260d1d0fc6c4b5b4984bf7d789e8376305b1cd87"
+  },
+  "Images/testimonio-2.webp": {
+   "alto": 819,
+   "ancho": 1105,
+   "anchos": [
+    160,
+    480,
+    720
+   ],
+   "sha1": "52c13cbdae8d924d0ab81d6bc706bf7c7f7cc69c"
+  }
+ },
+ "portada": "be57fdbeca96e8ab2fae10e3c2020c99b3f5a33f"
+}

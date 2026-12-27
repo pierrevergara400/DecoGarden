@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1E2F27">
+  <meta name="theme-color" content="#13271D">
   <title>DecoGarden — Bonsáis vivos, con quien te enseñe a cuidarlos</title>
   <link rel="icon" href="Media/Decogarden 3.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="Icons/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 
   <!-- SEO & Meta Tags -->
   <meta name="description"
-    content="Bonsáis cultivados en Los Galeanos, Ibarra, con guía de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días.">
+    content="Bonsáis desde $25,99 con envío incluido a Ecuador continental. Con maceta, abono, ficha de cuidados, garantía de llegada sana y ayuda por WhatsApp. Vivero en Ibarra.">
   <meta name="keywords" content="bonsai, vivero, plantas, ecuador, ibarra, decoracion, jardineria">
   <meta name="author" content="DecoGarden">
 
@@ -22,38 +22,51 @@
   <meta property="og:url" content="https://decogarden.pages.dev/">
   <meta property="og:title" content="DecoGarden — Bonsáis vivos con asesoría experta">
   <meta property="og:description"
-    content="Encuentra tu bonsái ideal en nuestro catálogo. Incluye guía de cuidado personalizada y soporte por WhatsApp durante los primeros 30 días. Envío incluido en el precio: a domicilio en Quito y a tu oficina de Urbano Express en el resto del país.">
+    content="Bonsáis desde $25,99 con envío incluido a Ecuador continental. A domicilio en Quito; en otras ciudades, retiro en la oficina de Urbano Express. Con garantía de llegada sana y ayuda por WhatsApp.">
   <meta property="og:image" content="https://decogarden.pages.dev/Images/og-preview.jpg">
   <meta property="og:image:secure_url" content="https://decogarden.pages.dev/Images/og-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1254">
   <meta property="og:image:height" content="1254">
-  <meta property="og:image:alt" content="Bonsái Juniperus Bequia Imperial en maceta de madera">
+  <meta property="og:image:alt" content="Bonsái Bequia Imperial, el Árbol de la Vida">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://decogarden.pages.dev/">
   <meta property="twitter:title" content="DecoGarden — Bonsáis vivos con asesoría experta">
   <meta property="twitter:description"
-    content="Encuentra tu bonsái ideal en nuestro catálogo. Incluye guía de cuidado personalizada y soporte por WhatsApp durante los primeros 30 días. Envío incluido en el precio: a domicilio en Quito y a tu oficina de Urbano Express en el resto del país.">
+    content="Bonsáis desde $25,99 con envío incluido a Ecuador continental. A domicilio en Quito; en otras ciudades, retiro en la oficina de Urbano Express. Con garantía de llegada sana y ayuda por WhatsApp.">
   <meta property="twitter:image" content="https://decogarden.pages.dev/Images/og-preview.jpg">
 
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap">
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@900&display=swap"
       rel="stylesheet">
+    <!-- "Ver más" no hace nada sin JavaScript. Va visible desde el principio:
+         si apareciera tarde, "atrás" devolvería a otro punto de la página -->
+    <style>.more-wrap { display: none !important }</style>
   </noscript>
 
-  <link rel="stylesheet" href="assets/css/tokens.css?v=024e730f">
-  <link rel="stylesheet" href="assets/css/style.css?v=c9a7a9be">
+  <!-- La foto de la apertura, la misma que pide su <picture> -->
+  <link rel="preload" as="image" href="Images/portada/apertura-telefono.webp"
+    media="(max-width: 599px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="Images/portada/apertura.webp"
+    media="(min-width: 600px), (orientation: landscape)" fetchpriority="high">
+
+  <link rel="stylesheet" href="assets/css/tokens.css?v=7835d066">
+  <link rel="stylesheet" href="assets/css/style.css?v=aa4bc20a">
+  <link rel="stylesheet" href="assets/css/marco.css?v=bca7e9c5">
+  <link rel="stylesheet" href="assets/css/tarjetas.css?v=7480ab57">
+  <link rel="stylesheet" href="assets/css/portada.css?v=a85df614">
+  <link rel="stylesheet" href="assets/css/pedido.css?v=656116e6">
   <link rel="preload" as="fetch" href="data/catalog.json" crossorigin>
 
   <!-- Datos estructurados: negocio local -->
@@ -66,7 +79,7 @@
     "url": "https://decogarden.pages.dev/",
     "image": "https://decogarden.pages.dev/Images/og-preview.jpg",
     "logo": "https://decogarden.pages.dev/Media/Decogarden%202.svg",
-    "description": "Vivero de bonsáis en Los Galeanos, Ibarra. Cada árbol incluye ficha de cuidado, garantía de llegada sana y acompañamiento por WhatsApp durante 30 días. Visitas solo con cita previa.",
+    "description": "Vivero de bonsáis en Los Galeanos, Ibarra. Cada bonsái incluye maceta, abono, ficha de cuidados y garantía de llegada sana. Visitas solo con cita.",
     "priceRange": "$$",
     "telephone": "+593963136655",
     "address": {
@@ -76,38 +89,12 @@
       "addressRegion": "Imbabura",
       "addressCountry": "EC"
     },
-    "hasMap": "https://maps.app.goo.gl/EtwU6xSdnhNhqLqH9",
+    "hasMap": "https://www.google.com/maps?cid=17303690880627929792",
     "areaServed": "EC",
     "sameAs": [
       "https://www.instagram.com/decogarden_ibarra",
       "https://www.facebook.com/decogarden.ec",
       "https://www.tiktok.com/@decogarden_ibarra"
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "bestRating": "5",
-      "reviewCount": "3"
-    },
-    "review": [
-      {
-        "@type": "Review",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "author": { "@type": "Person", "name": "Christopher" },
-        "reviewBody": "El bonsái llegó muy bien. Muchas gracias, ahí está, llegó muy bien."
-      },
-      {
-        "@type": "Review",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "author": { "@type": "Person", "name": "Jorge Mera" },
-        "reviewBody": "Excelente experiencia de compra. El bonsái que adquirí es hermoso, saludable y se nota el cuidado y dedicación en cada detalle. La atención fue amable, paciente y con recomendaciones claras sobre su mantenimiento. Sin duda, se percibe el amor por las plantas y el respeto por el arte del bonsái. Totalmente recomendado."
-      },
-      {
-        "@type": "Review",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "author": { "@type": "Person", "name": "Andrés" },
-        "reviewBody": "Primera vez que tengo un bonsái y no sabía nada. Con la ficha que me dieron fue fácil, ya lleva semanas sano."
-      }
     ]
   }
   </script>
@@ -125,9 +112,9 @@
         "position": 1,
         "item": {
           "@type": "Product",
-          "name": "Bonsái Juniperus Estilo Shakan",
-          "image": "https://decogarden.pages.dev/Images/productos/juniperus-shakan/1-principal.webp",
-          "description": "El bonsái que perdona tus primeras veces. Un Juniperus fuerte, de raíz noble, que aguanta si te olvidas de regarlo un día y sigue creciendo igual. Ideal si nunca has tenido uno y quieres empezar sin miedo.",
+          "name": "Bonsái Guayacán",
+          "image": "https://decogarden.pages.dev/Images/productos/guayacan/1-principal.webp",
+          "description": "Crece rápido y perdona los descuidos de quien empieza. Tiene de 6 a 8 años de formación. No florece: se disfruta por su follaje y su tronco. Quiere sol directo varias horas al día.",
           "category": "Para empezar",
           "brand": {
             "@type": "Brand",
@@ -136,9 +123,8 @@
           "offers": {
             "@type": "Offer",
             "priceCurrency": "USD",
-            "price": "60.99",
-            "availability": "https://schema.org/InStock",
-            "url": "https://decogarden.pages.dev/bonsais/junipero-shakan",
+            "price": "30.99",
+            "url": "https://decogarden.pages.dev/bonsais/guayacan",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
               "shippingRate": {
@@ -159,9 +145,9 @@
         "position": 2,
         "item": {
           "@type": "Product",
-          "name": "Bonsái Guayacán",
-          "image": "https://decogarden.pages.dev/Images/productos/guayacan/1-principal.webp",
-          "description": "Un Guayacán con la resistencia de quien ya ha vivido varias estaciones. Crece rápido, perdona los descuidos de principiante y te da la confianza de ver resultados pronto. El primer bonsái de muchos coleccionistas ecuatorianos.",
+          "name": "Bonsái Juniperus Estilo Shakan",
+          "image": "https://decogarden.pages.dev/Images/productos/juniperus-shakan/1-principal.webp",
+          "description": "Un junípero resistente, bueno para empezar aunque nunca hayas cuidado un bonsái. Va en exterior: patio, terraza o balcón con sol directo varias horas al día.",
           "category": "Para empezar",
           "brand": {
             "@type": "Brand",
@@ -170,9 +156,8 @@
           "offers": {
             "@type": "Offer",
             "priceCurrency": "USD",
-            "price": "30.99",
-            "availability": "https://schema.org/InStock",
-            "url": "https://decogarden.pages.dev/bonsais/guayacan",
+            "price": "60.99",
+            "url": "https://decogarden.pages.dev/bonsais/junipero-shakan",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
               "shippingRate": {
@@ -193,10 +178,10 @@
         "position": 3,
         "item": {
           "@type": "Product",
-          "name": "Bonsái del Árbol del Té o Mānuka",
-          "image": "https://decogarden.pages.dev/Images/productos/arbol-del-te/1-principal.webp",
-          "description": "Hojas diminutas, flores blancas casi todo el año: el Mānuka es ese detalle que transforma un escritorio o una repisa vacía en un rincón con vida propia. Pequeño en tamaño, generoso en presencia.",
-          "category": "Para empezar",
+          "name": "Bonsái Bequia o Árbol de la Vida Mini",
+          "image": "https://decogarden.pages.dev/Images/productos/bequia-pequena/1-principal.webp",
+          "description": "El Árbol de la Vida en tamaño pequeño: 20 cm. Va en exterior, con sol directo. Ocupa poco espacio en un balcón o una terraza.",
+          "category": "De colección",
           "brand": {
             "@type": "Brand",
             "name": "DecoGarden"
@@ -204,9 +189,8 @@
           "offers": {
             "@type": "Offer",
             "priceCurrency": "USD",
-            "price": "25.99",
-            "availability": "https://schema.org/InStock",
-            "url": "https://decogarden.pages.dev/bonsais/arbol-del-te",
+            "price": "40.99",
+            "url": "https://decogarden.pages.dev/bonsais/bequia-pequena",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
               "shippingRate": {
@@ -229,7 +213,7 @@
           "@type": "Product",
           "name": "Bonsái Junípero Cascada Mini",
           "image": "https://decogarden.pages.dev/Images/bonsai-junipero-cascada-mini.webp",
-          "description": "El bonsái con el que se aprende. Ramas largas y flexibles que ya caen en cascada, perfectas para practicar el alambrado sin miedo a arruinar nada. Veinte centímetros, resistente y con garantía: el primero de muchos, o un regalo que sí se cuida.",
+          "description": "Ramas largas y flexibles que caen en cascada: bueno para aprender a alambrar. Mide 20 cm y va en exterior, con sol directo buena parte del día.",
           "category": "Para empezar",
           "brand": {
             "@type": "Brand",
@@ -239,7 +223,6 @@
             "@type": "Offer",
             "priceCurrency": "USD",
             "price": "25.99",
-            "availability": "https://schema.org/InStock",
             "url": "https://decogarden.pages.dev/bonsais/junipero-cascada-mini",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -263,7 +246,7 @@
           "@type": "Product",
           "name": "Bonsái Gardenia",
           "image": "https://decogarden.pages.dev/Images/productos/gardenia/1-principal.webp",
-          "description": "Hojas de un verde brillante y flores blancas de perfume suave. La Gardenia es para quien quiere un bonsái que no solo se vea bonito, sino que florezca en su espacio y lo llene de aroma.",
+          "description": "Hojas de un verde brillante y flores blancas de perfume suave. Necesita de 3 a 4 horas de sol directo al día, en un balcón o junto a la ventana con más sol.",
           "category": "Para empezar",
           "brand": {
             "@type": "Brand",
@@ -273,7 +256,6 @@
             "@type": "Offer",
             "priceCurrency": "USD",
             "price": "30.99",
-            "availability": "https://schema.org/InStock",
             "url": "https://decogarden.pages.dev/bonsais/gardenia",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -295,9 +277,9 @@
         "position": 6,
         "item": {
           "@type": "Product",
-          "name": "Bonsái Bequia Imperial o Árbol de la Vida",
-          "image": "https://decogarden.pages.dev/Images/bonsai-bequia-imperial.webp",
-          "description": "24 años de historia condensados en un solo árbol. Esta Bequia, el Árbol de la Vida, es de nuestras piezas más grandes y exclusivas: la que eliges cuando quieres algo que se sienta como un legado, no solo una planta.",
+          "name": "Set de 3 bonsáis",
+          "image": "https://decogarden.pages.dev/Images/productos/set-de-3/1-principal.webp",
+          "description": "Junípero Shakan, Gardenia y Azalea en un solo pedido. Cada uno con su maceta, su ficha de cuidado y garantía de llegada sana.",
           "category": "De colección",
           "brand": {
             "@type": "Brand",
@@ -306,9 +288,8 @@
           "offers": {
             "@type": "Offer",
             "priceCurrency": "USD",
-            "price": "199.99",
-            "availability": "https://schema.org/InStock",
-            "url": "https://decogarden.pages.dev/bonsais/bequia-imperial",
+            "price": "115",
+            "url": "https://decogarden.pages.dev/set-de-3",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
               "shippingRate": {
@@ -329,9 +310,9 @@
         "position": 7,
         "item": {
           "@type": "Product",
-          "name": "Bonsái Azalea",
-          "image": "https://decogarden.pages.dev/Images/bonsai-azalea.webp",
-          "description": "Un bonsái Azalea que florece como si celebrara algo todo el año. Perfecto para quien quiere color constante en casa sin complicarse, solo cuidado simple y flores que no dejan de aparecer.",
+          "name": "Bonsái del Árbol del Té o Mānuka",
+          "image": "https://decogarden.pages.dev/Images/tarjetas/arbol-del-te.webp",
+          "description": "Hoja diminuta y flores pequeñas en un árbol de 20 cm. Cabe en una repisa o un escritorio, siempre que esté junto a una ventana con sol directo varias horas al día.",
           "category": "Para empezar",
           "brand": {
             "@type": "Brand",
@@ -340,9 +321,8 @@
           "offers": {
             "@type": "Offer",
             "priceCurrency": "USD",
-            "price": "30",
-            "availability": "https://schema.org/InStock",
-            "url": "https://decogarden.pages.dev/#catalogo",
+            "price": "25.99",
+            "url": "https://decogarden.pages.dev/bonsais/arbol-del-te",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
               "shippingRate": {
@@ -363,10 +343,10 @@
         "position": 8,
         "item": {
           "@type": "Product",
-          "name": "Bonsái Bosque de Guayacanes",
-          "image": "https://decogarden.pages.dev/Images/bonsai-bosque-guayacanes.webp",
-          "description": "No es un árbol, es un bosque en miniatura. Varios guayacanes plantados juntos que crean profundidad y escala, como un paisaje detenido. Veinticuatro años de trabajo para una pieza que se ve distinta desde cada ángulo.",
-          "category": "De colección",
+          "name": "Bonsái Azalea",
+          "image": "https://decogarden.pages.dev/Images/productos/azalea/1-principal.webp",
+          "description": "Hoja pequeña, copa tupida y flores que resaltan sobre el verde. Va en exterior con luz abundante, protegida del sol fuerte del mediodía.",
+          "category": "Para empezar",
           "brand": {
             "@type": "Brand",
             "name": "DecoGarden"
@@ -374,9 +354,8 @@
           "offers": {
             "@type": "Offer",
             "priceCurrency": "USD",
-            "price": "55.99",
-            "availability": "https://schema.org/InStock",
-            "url": "https://decogarden.pages.dev/#catalogo",
+            "price": "30",
+            "url": "https://decogarden.pages.dev/bonsais/azalea",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
               "shippingRate": {
@@ -397,9 +376,9 @@
         "position": 9,
         "item": {
           "@type": "Product",
-          "name": "Bonsái Bequia o Árbol de la Vida Mini",
-          "image": "https://decogarden.pages.dev/Images/bonsai-bequia-pequena.webp",
-          "description": "El Árbol de la Vida en su versión más pequeña. Nueve años de formación en un tamaño mini que cabe en cualquier espacio — para quien quiere simbolismo y presencia sin necesitar un lugar grande.",
+          "name": "Bonsái Bequia Imperial o Árbol de la Vida",
+          "image": "https://decogarden.pages.dev/Images/bonsai-bequia-imperial.webp",
+          "description": "El Árbol de la Vida en tamaño grande: 60 cm de alto. Es la pieza más grande del catálogo. Va en exterior con mucha luz natural. Coordinamos la entrega contigo.",
           "category": "De colección",
           "brand": {
             "@type": "Brand",
@@ -408,9 +387,8 @@
           "offers": {
             "@type": "Offer",
             "priceCurrency": "USD",
-            "price": "40.99",
-            "availability": "https://schema.org/InStock",
-            "url": "https://decogarden.pages.dev/bonsais/bequia-pequena",
+            "price": "199.99",
+            "url": "https://decogarden.pages.dev/bonsais/bequia-imperial",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
               "shippingRate": {
@@ -433,7 +411,7 @@
           "@type": "Product",
           "name": "Bonsái Pino Cola de Pavo",
           "image": "https://decogarden.pages.dev/Images/bonsai-junipero-dorado.webp",
-          "description": "Un Junípero Dorado Variegado que mezcla tonos verdes y dorados como si tuviera luz propia. Pieza única para quien busca un bonsái que se note distinto entre los demás.",
+          "description": "Un junípero de 20 cm con follaje verde y tonos dorados. Para quien busca un color distinto. Va en exterior, con sol directo varias horas al día.",
           "category": "De colección",
           "brand": {
             "@type": "Brand",
@@ -443,7 +421,6 @@
             "@type": "Offer",
             "priceCurrency": "USD",
             "price": "30.99",
-            "availability": "https://schema.org/InStock",
             "url": "https://decogarden.pages.dev/#catalogo",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -465,9 +442,9 @@
         "position": 11,
         "item": {
           "@type": "Product",
-          "name": "Bonsái Juniperus Estilo Shakan Mayor",
-          "image": "https://decogarden.pages.dev/Images/bonsai-junipero-shakan-mayor.webp",
-          "description": "El estilo shakan llevado más lejos: un Juniperus inclinado como si hubiera crecido peleando contra el viento. Cada grado de esa inclinación se guió a mano, año tras año, hasta quedar así.",
+          "name": "Bonsái Bosque de Guayacanes",
+          "image": "https://decogarden.pages.dev/Images/bonsai-bosque-guayacanes.webp",
+          "description": "Varios guayacanes juntos en una misma maceta, como un bosque en miniatura. Mide 60 cm y se ve distinto desde cada lado. Quiere sol directo varias horas al día.",
           "category": "De colección",
           "brand": {
             "@type": "Brand",
@@ -476,8 +453,7 @@
           "offers": {
             "@type": "Offer",
             "priceCurrency": "USD",
-            "price": "70",
-            "availability": "https://schema.org/InStock",
+            "price": "55.99",
             "url": "https://decogarden.pages.dev/#catalogo",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -499,9 +475,42 @@
         "position": 12,
         "item": {
           "@type": "Product",
+          "name": "Bonsái Juniperus Estilo Shakan Mayor",
+          "image": "https://decogarden.pages.dev/Images/bonsai-junipero-shakan-mayor.webp",
+          "description": "Un junípero de estilo shakan, con el tronco inclinado como si creciera contra el viento. Va en exterior, con sol directo varias horas al día. Mide unos 30 cm de alto y 35 cm de largo, y destaca por su tronco.",
+          "category": "De colección",
+          "brand": {
+            "@type": "Brand",
+            "name": "DecoGarden"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "USD",
+            "price": "70",
+            "url": "https://decogarden.pages.dev/#catalogo",
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "value": "0",
+                "currency": "USD"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "EC"
+              }
+            }
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "item": {
+          "@type": "Product",
           "name": "Bonsái Flor de Araña",
           "image": "https://decogarden.pages.dev/Images/bonsai-flor-arana.webp",
-          "description": "Pieza única del vivero, con ocho años de formación a mano. Un bonsái de carácter propio, para quien busca algo que no se parezca al resto del catálogo.",
+          "description": "Un bonsái de 20 cm, distinto al resto del catálogo. Va en exterior, con sol directo varias horas al día.",
           "category": "De colección",
           "brand": {
             "@type": "Brand",
@@ -511,7 +520,6 @@
             "@type": "Offer",
             "priceCurrency": "USD",
             "price": "35.99",
-            "availability": "https://schema.org/InStock",
             "url": "https://decogarden.pages.dev/#catalogo",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -534,661 +542,524 @@
   <!-- schema-catalogo:fin -->
 
   <!-- Meta Pixel -->
-  <script src="assets/js/pixel.js?v=976cea85"></script>
-  <script src="assets/js/origen.js?v=dc7e211b"></script>
+  <script src="assets/js/pixel.js?v=852f2631"></script>
+  <script src="assets/js/origen.js?v=162506d1"></script>
 </head>
 
-<body>
+<body class="inicio">
 
-  <header class="hero">
+  <!-- cabecera:inicio — la pegan los generadores desde plantillas/parciales/cabecera.html -->
+  <header class="cab">
     <div class="wrap">
-      <div class="topbar">
-        <a class="brand" href="#" aria-label="Ir al inicio">
-          <img src="Media/Decogarden 2.svg" style="width: 9rem;" width="144" height="24" alt="DecoGarden logo">
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
-          aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="mainnav" id="mainNav">
-          <a class="navlink" href="#catalogo">Catálogo</a>
-          <a class="navlink" href="/blog">Blog</a>
-          <a class="navlink" href="#incluye">Qué incluye</a>
-          <a class="navlink" href="#faq">Preguntas</a>
-          <a class="navlink" href="#cierre" style="color:var(--accent)">Escríbeme →</a>
-        </nav>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">DecoGarden · Los Galeanos, Ibarra</span>
-          <h1>Un bonsái vivo y <em>alguien</em> que te enseñe a cuidarlo.</h1>
-          <p class="lead">Elige tu árbol del catálogo y te lo mando en el próximo despacho. Cultivado aquí en Ibarra, llega vivo y sano: a domicilio solo en Quito,
-            y en el resto del país a la oficina de Urbano Express que elijas. Viene con su ficha de cuidado y alguien que
-            te enseña a cuidarlo por WhatsApp durante sus primeros 30 días. Aunque nunca hayas cuidado una planta en tu vida.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#catalogo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
-              </svg>
-              Ver bonsáis disponibles
-            </a>
-            <a class="btn btn-ghost"
-              href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20vi%20su%20pagina%20y%20quiero%20un%20bonsai%20que%20pueda%20cuidar%20sin%20miedo.%20%C2%BFMe%20ayudan%20a%20elegir%3F"
-              target="_blank" rel="noopener">Escríbeme
-              por WhatsApp</a>
-          </div>
-          <div class="micro"><span class="dot"></span> Respuesta el mismo día · Envío incluido a todo el Ecuador</div>
-        </div>
-
-        <div class="hero-art">
-          <img src="Media/Decogarden 3.svg" alt="Ilustración de un bonsái" width="300" height="238" fetchpriority="high"
-            loading="eager" />
-          <div class="ring"></div>
-          <div class="disc"></div>
-        </div>
-      </div>
+      <a class="cab-logo" href="/" aria-label="Ir al inicio">
+        <img src="Media/Decogarden 2.svg" width="144" height="24" alt="DecoGarden logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="mainNav">
+        <span></span><span></span>
+      </button>
+      <nav class="mainnav" id="mainNav" aria-label="Principal">
+        <a class="navlink" href="/#catalogo">Catálogo</a>
+        <a class="navlink" href="/#incluye">Qué incluye</a>
+        <a class="navlink" href="/#faq">Preguntas</a>
+        <a class="navlink" href="/blog">Blog</a>
+      </nav>
+      <button type="button" class="dg-carrito" data-abrir-pedido aria-label="Ver mi pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M5 8h14l-1.2 12.5H6.2Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+        </svg>
+        <span class="dg-carrito-texto">Mi pedido</span>
+        <span class="dg-carrito-num" hidden></span>
+      </button>
     </div>
   </header>
+  <script src="assets/js/menu.js?v=bae9caf1" defer></script>
+  <!-- cabecera:fin -->
 
   <main>
-    <div class="trust">
-      <div class="wrap">
-        <div class="item"><b>Garantía de llegada sana</b><span>o lo reponemos</span></div>
-        <div class="item"><b>Acompañamiento 30 días</b><span>te guío por WhatsApp</span></div>
-        <div class="item"><b>Ficha de cuidado</b><span>según tu especie</span></div>
-        <div class="item"><b>Hecho en Imbabura</b><span>cultivado, no importado</span></div>
-      </div>
-    </div>
-
-    <section class="fear blk">
-      <div class="wrap">
-        <div class="fear-inner">
-          <div class="rv">
-            <span class="eyebrow">Hablemos claro</span>
-            <h2>“¿Y si <em>se me muere</em>?”</h2>
-            <p>Es lo primero que piensa casi todo el que quiere un bonsái. Y es una duda justa: es un árbol vivo, no un
-              adorno.</p>
-            <p><strong>Por eso no te vendo solo la planta.</strong> Un bonsái vivo no viene con manual, viene con
-              alguien al otro lado del mensaje que te enseña a cuidarlo, paso a paso, hasta que ya no necesites
-              preguntar.</p>
-          </div>
-          <div class="wire rv">
-            <div class="q">Un bonsái no se muere por difícil, se muere por quedarse solo.</div>
-            <div class="a">La mayoría no falla por falta de talento, sino porque nadie les dijo cuánta agua, cuánta luz
-              y cuándo. Ese es exactamente el hueco que llenamos: tú pones el gusto, yo pongo el oficio.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="includes blk" id="incluye">
-      <div class="wrap">
-        <div class="kicker-wrap rv">
-          <span class="eyebrow">Lo que te llevas</span>
-          <h2 class="sec-title">No es una maceta. Es un <em>acompañamiento</em>.</h2>
-          <p class="sec-sub">Cada pedido incluye todo lo necesario para que tu bonsái llegue vivo, se quede sano, y
-            tengas
-            a alguien que te enseñe a cuidarlo mientras aprendes.</p>
-        </div>
-
-        <div class="stack rv">
-          <div class="row">
-            <span class="n">01</span>
-            <div>
-              <h3>Tu bonsái, sano y listo</h3>
-              <div class="d">Cultivado y aclimatado aquí en Los Galeanos, Ibarra. Nada de árboles estresados de bodega:
-                sale directo del vivero.</div>
-            </div>
-            <span class="tag">Incluido</span>
-          </div>
-          <div class="row">
-            <span class="n">02</span>
-            <div>
-              <h3>Ficha de cuidado de tu especie</h3>
-              <div class="d">Riego, luz, poda y qué hacer en cada época — específica para el árbol que elijas, no un
-                instructivo genérico de internet.</div>
-            </div>
-            <span class="tag">Incluido</span>
-          </div>
-          <div class="row">
-            <span class="n">03</span>
-            <div>
-              <h3>Garantía de supervivencia</h3>
-              <div class="d">Si tu bonsái llega dañado o no supera sus primeros días pese a seguir la guía, te lo
-                repongo.
-                Compras tranquilo.</div>
-            </div>
-            <span class="tag">Incluido</span>
-          </div>
-          <div class="row">
-            <span class="n">04</span>
-            <div>
-              <h3>Soporte por WhatsApp · 30 días</h3>
-              <div class="d">Me escribes con cualquier duda o una foto si algo te preocupa. Respondo el mismo día. No te
-                dejo solo con el árbol.</div>
-            </div>
-            <span class="tag">Incluido</span>
-          </div>
-          <div class="row">
-            <span class="n">05</span>
-            <div>
-              <h3>Kit de cuidado</h3>
-              <div class="d">Tijera, fertilizante y sustrato para que no tengas que salir a buscar nada. Opcional, se
-                añade a tu pedido.</div>
-            </div>
-            <span class="tag" style="color:var(--accent)">Opcional</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="blk">
-      <div class="wrap">
-        <div class="kicker-wrap rv">
-          <span class="eyebrow">Cómo funciona</span>
-          <h2 class="sec-title">De la duda a tu árbol, en <em>tres pasos</em>.</h2>
-        </div>
-        <div class="steps rv">
-          <div class="step">
-            <div class="sn">PASO 01</div>
-            <h3>Eliges tu bonsái</h3>
-            <p>Míralos en el <a href="#catalogo">catálogo</a> de abajo. Cuando veas el que te gusta, tocas “Lo quiero” y
-              me llega tu mensaje con el nombre del árbol. Yo te confirmo y coordinamos el pago y el envío.</p>
-          </div>
-          <div class="step">
-            <div class="sn">PASO 02</div>
-            <h3>Te llega sano</h3>
-            <p>Empacado para viajar sin sufrir, con su ficha de cuidado adentro. El envío ya va en el precio:
-              a domicilio en Quito, o a la oficina de Urbano Express de tu ciudad en el resto del país.</p>
-          </div>
-          <div class="step">
-            <div class="sn">PASO 03</div>
-            <h3>Te acompaño</h3>
-            <p>Los primeros 30 días me tienes a un mensaje de distancia. Cualquier duda, foto o susto: lo resolvemos
-              juntos.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- El test «Encuentra tu bonsái ideal»: justo antes del catálogo, que es
-         donde aparece la duda de cuál elegir. Las fotos son reales del vivero. -->
-    <section class="test-cta blk" id="test" aria-labelledby="testCtaTitulo">
-      <div class="wrap">
-        <div class="test-cta-caja rv">
-          <div class="test-cta-texto">
-            <span class="eyebrow">¿No sabes cuál elegir?</span>
-            <h2 id="testCtaTitulo">Encuentra el bonsái <em>perfecto para ti</em> en un minuto.</h2>
-            <p>Cinco preguntas sobre tu espacio, la luz que le llega y tu presupuesto. Te recomendamos tres bonsáis
-              que pueden vivir bien donde los vas a poner, y te decimos por qué.</p>
-            <ul class="test-cta-puntos">
-              <li>Sin registrarte ni dejar tus datos</li>
-              <li>Solo bonsáis que aguantan la luz de tu espacio</li>
-              <li>Con cada uno, su cuidado y dónde ponerlo</li>
-            </ul>
-            <a class="btn test-cta-btn" href="/encuentra-tu-bonsai">
-              Hacer el test
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-          <div class="test-cta-fotos" aria-hidden="true">
-            <figure class="test-cta-foto"><img src="Images/productos/arbol-del-te/1-principal.webp" alt=""
-                width="1080" height="1080" loading="lazy" decoding="async"><span>1</span></figure>
-            <figure class="test-cta-foto"><img src="Images/productos/gardenia/1-principal.webp" alt=""
-                width="1080" height="1080" loading="lazy" decoding="async"><span>2</span></figure>
-            <figure class="test-cta-foto"><img src="Images/productos/guayacan/1-principal.webp" alt=""
-                width="1080" height="1080" loading="lazy" decoding="async"><span>3</span></figure>
-          </div>
-        </div>
+    <section class="apertura" aria-labelledby="heroTitulo">
+      <picture class="apertura-foto">
+        <source media="(max-width: 599px) and (orientation: portrait)" srcset="Images/portada/apertura-telefono.webp" width="1200" height="1000">
+        <img src="Images/portada/apertura.webp" width="2400" height="1500" alt="Bonsái Junípero Shakan en maceta de barro" fetchpriority="high">
+      </picture>
+      <!-- Sale de catalog.json; no editar aquí -->
+      <!-- apertura:inicio -->
+      <a class="apertura-cual" href="/bonsais/junipero-shakan">Junípero Shakan · <span data-precio="juniperus-shakan">$60,99</span></a>
+      <!-- apertura:fin -->
+      <div class="apertura-texto">
+        <h1 id="heroTitulo"><span>Un bonsái vivo.</span> <span>Te enseñamos</span> <span>a cuidarlo.</span></h1>
+        <p class="apertura-desde">Desde <span data-precio="desde">$25,99</span>, envío incluido.</p>
+        <a class="btn-flecha btn-flecha--claro" href="#catalogo"><span class="btn-flecha-texto">Ver bonsáis</span><span class="btn-flecha-circulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+        <p class="apertura-entrega"><span data-texto="entrega-portada">A Ecuador continental: a domicilio en Quito; en otras ciudades, retiras en Urbano Express.</span></p>
       </div>
     </section>
 
     <section class="catalog blk" id="catalogo">
       <div class="wrap">
-        <div class="kicker-wrap rv">
-          <span class="eyebrow">El vivero</span>
-          <h2 class="sec-title">Elige el tuyo. <em>Yo te enseño a cuidarlo.</em></h2>
-          <p class="sec-sub">Cada bonsái es una pieza única y sale directo del vivero en Los Galeanos, Ibarra. Toca “Lo
-            quiero” en el que te guste y me llega tu mensaje con el nombre del árbol — con ficha de cuidado, garantía
-            y acompañamiento incluidos.</p>
-          <p class="catalog-stat">Este mes ya se fueron 11 bonsáis a nuevos hogares.</p>
-        </div>
-
-        <div class="envio-regla rv">
-          <div class="free">
-            <b>Envío incluido</b>
-            <span>El precio de cada bonsái ya lleva el envío a cualquier ciudad del Ecuador continental. Lo que ves
-              es lo que pagas.</span>
-          </div>
-          <div>
-            <b>A domicilio en Quito</b>
-            <span>En el resto del país lo retiras en la oficina de Urbano Express que elijas en tu ciudad. O con cita previa en Los
-              Galeanos, Ibarra, al mismo precio.</span>
-          </div>
-          <div>
-            <b>Despachos de lunes a miércoles</b>
-            <span>Si confirmas antes de las 12:00, sale ese mismo día. Llega en 24 horas a Quito y en hasta 72 horas
-              a otras ciudades.</span>
-          </div>
-        </div>
-
-        <div class="filters rv">
-          <button class="filter-tab active" data-filter="todos" aria-pressed="true">Todos</button>
-          <button class="filter-tab" data-filter="entrada" aria-pressed="false">Para empezar</button>
-          <button class="filter-tab" data-filter="coleccion" aria-pressed="false">De colección</button>
-        </div>
+        <h2><span>Elige</span> <span>tu bonsái.</span></h2>
+        <p class="sec-sub">Con maceta, abono y envío incluido.</p>
 
         <div class="catalog-grid">
           <!-- catalogo:inicio
             Lo escribe scripts/generar_productos.py desde catalog.json: no lo
             edites a mano. Así Google ve las tarjetas y sus enlaces aunque no
             ejecute app.js; renderCatalog() las reemplaza al cargar. -->
-          <article class="bonsai-card" data-cat="entrada">
-            <a class="shot" href="/bonsais/junipero-shakan" aria-label="Ver Bonsái Juniperus Estilo Shakan">
-              <img class="loaded" src="Images/productos/juniperus-shakan/1-principal.webp" alt="Bonsái Juniperus Estilo Shakan" onerror="this.remove()" loading="lazy" decoding="async">
-              <span class="badge ok">Disponible</span>
+          <article class="bonsai-card">
+            <a class="shot" href="/bonsais/guayacan" aria-label="Ver Guayacán">
+              <img src="Images/portada/guayacan.webp" alt="Guayacán" sizes="(max-width: 599px) 100vw, (max-width: 899px) 45vw, 380px" onerror="this.remove()" loading="lazy" decoding="async" width="931" height="1164" srcset="Images/w/portada/guayacan-480.webp 480w, Images/w/portada/guayacan-720.webp 720w, Images/portada/guayacan.webp 931w">
             </a>
             <div class="info">
-              <div class="card-tags">
-                <span class="chip">Para empezar</span>
-                <span class="ship-tag free">Envío incluido</span>
-              </div>
-              <h3><a href="/bonsais/junipero-shakan">Bonsái Juniperus Estilo Shakan</a></h3>
-              <div class="meta">Juniperus Chinensis · 30 cm · 10 años</div>
-              <p class="desc">El bonsái que perdona tus primeras veces. Un Juniperus fuerte, de raíz noble, que aguanta si te olvidas de regarlo un día y sigue creciendo igual. Ideal si nunca has tenido uno y quieres empezar sin miedo.</p>
-              <div class="price">$60,99 <small>· ficha + garantía + soporte</small></div>
-              <div class="buy">
-              <a class="btn btn-primary" href="/bonsais/junipero-shakan">
-                Ver bonsái
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+              <h3><a href="/bonsais/guayacan">Guayacán</a></h3>
+              <p class="frase">De 6 a 8 años de formación. Bueno para empezar.</p>
+              <p class="datos"><span class="altura">40 cm</span><span class="luz">Sol directo</span></p>
+              <div class="compra">
+                <div class="price"><b>$30,99</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="guayacan">Agregar</button></div>
               </div>
             </div>
           </article>
-          <article class="bonsai-card" data-cat="entrada">
-            <a class="shot" href="/bonsais/guayacan" aria-label="Ver Bonsái Guayacán">
-              <img class="loaded" src="Images/productos/guayacan/1-principal.webp" alt="Bonsái Guayacán" onerror="this.remove()" loading="lazy" decoding="async">
-              <span class="badge ok">Disponible</span>
+          <article class="bonsai-card">
+            <a class="shot" href="/bonsais/junipero-shakan" aria-label="Ver Junípero Shakan">
+              <img src="Images/portada/juniperus-shakan.webp" alt="Junípero Shakan" sizes="(max-width: 599px) 100vw, (max-width: 899px) 45vw, 380px" onerror="this.remove()" loading="lazy" decoding="async" width="1000" height="1250" srcset="Images/w/portada/juniperus-shakan-480.webp 480w, Images/w/portada/juniperus-shakan-720.webp 720w, Images/portada/juniperus-shakan.webp 1000w">
             </a>
             <div class="info">
-              <div class="card-tags">
-                <span class="chip">Para empezar</span>
-                <span class="ship-tag free">Envío incluido</span>
-              </div>
-              <h3><a href="/bonsais/guayacan">Bonsái Guayacán</a></h3>
-              <div class="meta">Handroanthus chrysanthus · 40 cm · 6 a 8 años</div>
-              <p class="desc">Un Guayacán con la resistencia de quien ya ha vivido varias estaciones. Crece rápido, perdona los descuidos de principiante y te da la confianza de ver resultados pronto. El primer bonsái de muchos coleccionistas ecuatorianos.</p>
-              <div class="price">$30,99 <small>· ficha + garantía + soporte</small></div>
-              <div class="buy">
-              <a class="btn btn-primary" href="/bonsais/guayacan">
-                Ver bonsái
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+              <h3><a href="/bonsais/junipero-shakan">Junípero Shakan</a></h3>
+              <p class="frase">Resistente y bueno para empezar. Va en exterior.</p>
+              <p class="datos"><span class="altura">30 cm</span><span class="luz">Sol directo</span></p>
+              <div class="compra">
+                <div class="price"><b>$60,99</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="juniperus-shakan">Agregar</button></div>
               </div>
             </div>
           </article>
-          <article class="bonsai-card" data-cat="entrada">
-            <a class="shot" href="/bonsais/arbol-del-te" aria-label="Ver Bonsái del Árbol del Té o Mānuka">
-              <img class="loaded" src="Images/productos/arbol-del-te/1-principal.webp" alt="Bonsái del Árbol del Té o Mānuka" onerror="this.remove()" loading="lazy" decoding="async">
-              <span class="badge ok">Disponible</span>
+          <article class="bonsai-card">
+            <a class="shot" href="/bonsais/bequia-pequena" aria-label="Ver Bequia Mini">
+              <img src="Images/portada/bequia-pequena.webp" alt="Bequia Mini" sizes="(max-width: 599px) 100vw, (max-width: 899px) 45vw, 380px" onerror="this.remove()" loading="lazy" decoding="async" width="964" height="1205" srcset="Images/w/portada/bequia-pequena-480.webp 480w, Images/w/portada/bequia-pequena-720.webp 720w, Images/portada/bequia-pequena.webp 964w">
             </a>
             <div class="info">
-              <div class="card-tags">
-                <span class="chip">Para empezar</span>
-                <span class="ship-tag free">Envío incluido</span>
-              </div>
-              <h3><a href="/bonsais/arbol-del-te">Bonsái del Árbol del Té o Mānuka</a></h3>
-              <div class="meta">Leptospermum scoparium · 20 cm · 6 años</div>
-              <p class="desc">Hojas diminutas, flores blancas casi todo el año: el Mānuka es ese detalle que transforma un escritorio o una repisa vacía en un rincón con vida propia. Pequeño en tamaño, generoso en presencia.</p>
-              <div class="price">$25,99 <small>· ficha + garantía + soporte</small></div>
-              <div class="buy">
-              <a class="btn btn-primary" href="/bonsais/arbol-del-te">
-                Ver bonsái
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+              <h3><a href="/bonsais/bequia-pequena">Bequia Mini</a></h3>
+              <p class="frase">Ocupa poco espacio en un balcón o una terraza.</p>
+              <p class="datos"><span class="altura">20 cm</span><span class="luz">Sol directo</span></p>
+              <div class="compra">
+                <div class="price"><b>$40,99</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="bequia-pequena">Agregar</button></div>
               </div>
             </div>
           </article>
-          <article class="bonsai-card" data-cat="entrada">
-            <a class="shot" href="/bonsais/junipero-cascada-mini" aria-label="Ver Bonsái Junípero Cascada Mini">
-              <img class="loaded" src="Images/bonsai-junipero-cascada-mini.webp" alt="Bonsái Junípero Cascada Mini" onerror="this.remove()" loading="lazy" decoding="async">
-              <span class="badge ok">Disponible</span>
+          <article class="bonsai-card">
+            <a class="shot" href="/bonsais/junipero-cascada-mini" aria-label="Ver Junípero Cascada Mini">
+              <img src="Images/portada/bonsai-mini-juniperus-horizontalis.webp" alt="Junípero Cascada Mini" sizes="(max-width: 599px) 100vw, (max-width: 899px) 45vw, 380px" onerror="this.remove()" loading="lazy" decoding="async" width="806" height="1008" srcset="Images/w/portada/bonsai-mini-juniperus-horizontalis-480.webp 480w, Images/w/portada/bonsai-mini-juniperus-horizontalis-720.webp 720w, Images/portada/bonsai-mini-juniperus-horizontalis.webp 806w">
             </a>
             <div class="info">
-              <div class="card-tags">
-                <span class="chip">Para empezar</span>
-                <span class="ship-tag free">Envío incluido</span>
-              </div>
-              <h3><a href="/bonsais/junipero-cascada-mini">Bonsái Junípero Cascada Mini</a></h3>
-              <div class="meta">Juniperus horizontalis · 20 cm · 3 años</div>
-              <p class="desc">El bonsái con el que se aprende. Ramas largas y flexibles que ya caen en cascada, perfectas para practicar el alambrado sin miedo a arruinar nada. Veinte centímetros, resistente y con garantía: el primero de muchos, o un regalo que sí se cuida.</p>
-              <div class="price">$25,99 <small>· ficha + garantía + soporte</small></div>
-              <div class="buy">
-              <a class="btn btn-primary" href="/bonsais/junipero-cascada-mini">
-                Ver bonsái
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+              <h3><a href="/bonsais/junipero-cascada-mini">Junípero Cascada Mini</a></h3>
+              <p class="frase">Ramas largas que caen en cascada. El pedestal no va incluido.</p>
+              <p class="datos"><span class="altura">20 cm</span><span class="luz">Sol directo</span></p>
+              <div class="compra">
+                <div class="price"><b>$25,99</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="bonsai-mini-juniperus-horizontalis">Agregar</button></div>
               </div>
             </div>
           </article>
-          <article class="bonsai-card" data-cat="entrada">
-            <a class="shot" href="/bonsais/gardenia" aria-label="Ver Bonsái Gardenia">
-              <img class="loaded" src="Images/productos/gardenia/1-principal.webp" alt="Bonsái Gardenia" onerror="this.remove()" loading="lazy" decoding="async">
-              <span class="badge ok">Disponible</span>
+          <article class="bonsai-card">
+            <a class="shot" href="/bonsais/gardenia" aria-label="Ver Gardenia">
+              <img src="Images/portada/gardenia.webp" alt="Gardenia" sizes="(max-width: 599px) 100vw, (max-width: 899px) 45vw, 380px" onerror="this.remove()" loading="lazy" decoding="async" width="761" height="951" srcset="Images/w/portada/gardenia-480.webp 480w, Images/w/portada/gardenia-720.webp 720w, Images/portada/gardenia.webp 761w">
             </a>
             <div class="info">
-              <div class="card-tags">
-                <span class="chip">Para empezar</span>
-                <span class="ship-tag free">Envío incluido</span>
-              </div>
-              <h3><a href="/bonsais/gardenia">Bonsái Gardenia</a></h3>
-              <div class="meta">Gardenia jasminoides · 25 cm · 5 años</div>
-              <p class="desc">Hojas de un verde brillante y flores blancas de perfume suave. La Gardenia es para quien quiere un bonsái que no solo se vea bonito, sino que florezca en su espacio y lo llene de aroma.</p>
-              <div class="price">$30,99 <small>· ficha + garantía + soporte</small></div>
-              <div class="buy">
-              <a class="btn btn-primary" href="/bonsais/gardenia">
-                Ver bonsái
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+              <h3><a href="/bonsais/gardenia">Gardenia</a></h3>
+              <p class="frase">Hojas brillantes y flores blancas de perfume suave.</p>
+              <p class="datos"><span class="altura">25 cm</span><span class="luz">Sol directo, 3 a 4 horas</span></p>
+              <div class="compra">
+                <div class="price"><b>$30,99</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="gardenia">Agregar</button></div>
               </div>
             </div>
           </article>
-          <article class="bonsai-card" data-cat="coleccion">
-            <a class="shot" href="/bonsais/bequia-imperial" aria-label="Ver Bonsái Bequia Imperial o Árbol de la Vida">
-              <img class="loaded" src="Images/bonsai-bequia-imperial.webp" alt="Bonsái Bequia Imperial o Árbol de la Vida" onerror="this.remove()" loading="lazy" decoding="async">
-              <span class="badge last">Última pieza</span>
+          <article class="bonsai-card es-set">
+            <a class="shot" href="/set-de-3" aria-label="Ver Set de 3">
+              <img src="Images/portada/set-de-3.webp" alt="Set de 3" sizes="(max-width: 599px) 100vw, (max-width: 899px) 45vw, 380px" onerror="this.remove()" loading="lazy" decoding="async" width="1080" height="1350" srcset="Images/w/portada/set-de-3-480.webp 480w, Images/w/portada/set-de-3-720.webp 720w, Images/portada/set-de-3.webp 1080w">
             </a>
             <div class="info">
-              <div class="card-tags">
-                <span class="chip">De colección</span>
-                <span class="ship-tag free">Envío incluido</span>
-              </div>
-              <h3><a href="/bonsais/bequia-imperial">Bonsái Bequia Imperial o Árbol de la Vida</a></h3>
-              <div class="meta">Tsuga canadensis · 60 cm · 24 años</div>
-              <p class="desc">24 años de historia condensados en un solo árbol. Esta Bequia, el Árbol de la Vida, es de nuestras piezas más grandes y exclusivas: la que eliges cuando quieres algo que se sienta como un legado, no solo una planta.</p>
-              <div class="price">$199,99 <small>· ficha + garantía + soporte</small></div>
-              <div class="buy">
-              <a class="btn btn-primary" href="/bonsais/bequia-imperial">
-                Ver bonsái
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+              <h3><a href="/set-de-3">Set de 3</a></h3>
+              <p class="frase">Junípero Shakan, Gardenia y Azalea en un solo pedido.</p>
+              <p class="datos"><span class="altura">25 a 30 cm</span><span class="luz">Exterior con sol</span></p>
+              <div class="compra">
+                <div class="price"><b>$115</b><span>envío incluido</span></div>
+                <div class="buy"><button type="button" class="btn btn-primary" data-agregar="set-de-3">Agregar</button></div>
               </div>
             </div>
           </article>
           <!-- catalogo:fin -->
         </div>
 
-        <div class="more-wrap" style="display:none">
-          <button class="btn-more" id="verMas">Ver más bonsáis</button>
-        </div>
-
-        <p class="catalog-note rv">¿Dudas entre varios? <a href="/encuentra-tu-bonsai">Haz el test de un minuto y te
-            recomendamos tres →</a></p>
-
-        <p class="catalog-note rv">¿No ves la especie que buscas? <a
-            href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20busco%20una%20especie%20en%20particular.%20%C2%BFMe%20ayudas%3F"
-            target="_blank" rel="noopener">Escríbeme
-            y te la consigo →</a></p>
-      </div>
-    </section>
-
-    <!-- SET CONSULTORIO — oculto por ahora: no hay stock para armarlo.
-         Para volver a mostrarlo, quita este comentario y el cierre de abajo.
-         Antes, revisa sus precios: son de cuando el envío se cobraba aparte.
-         Sus estilos siguen en style.css (.set-blk, .set-oferta).
-    <section class="blk set-blk">
-      <div class="wrap">
-        <div class="kicker-wrap rv">
-          <span class="eyebrow">Para llevar más de uno</span>
-          <h2 class="sec-title">Set Consultorio. <em>Tres árboles, un solo envío.</em></h2>
-          <p class="sec-sub">Siete de cada diez personas que me compran trabajan en salud, y casi siempre terminan
-            queriendo uno para el consultorio, uno para la sala de espera y uno para la casa. Este set es exactamente
-            eso, sin tener que pedir tres veces.</p>
-        </div>
-
-        <div class="set-oferta rv">
-          <div class="set-detalle">
-            <h3>Un bonsái grande y dos clásicos, elegidos contigo</h3>
-            <ul>
-              <li>Escoges los tres del catálogo: uno de la línea grande y dos de $25.</li>
-              <li>Suelto costaría <b>$105</b> más envío.</li>
-              <li>Envío incluido en el precio, como en todo el catálogo.</li>
-              <li>Ficha de cuidado por especie y garantía de 30 días en cada pieza.</li>
-            </ul>
-          </div>
-          <div class="set-precio">
-            <span class="set-num">$99</span>
-            <span class="set-sub">Tres bonsáis · envío incluido</span>
-            <a class="btn btn-primary" href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20me%20interesa%20el%20Set%20Consultorio%3A%20tres%20bonsais%20por%20%2499%20con%20envio%20incluido.%20%C2%BFMe%20ayudan%20a%20elegirlos%3F" target="_blank" rel="noopener">
-              Armar mi set
-            </a>
-            <span class="set-nota">Te escribo para elegir las tres especies juntos.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-    FIN SET CONSULTORIO -->
-
-    <section class="blk">
-      <div class="wrap">
-        <div class="kicker-wrap rv">
-          <span class="eyebrow">Quienes ya lo tienen</span>
-          <h2 class="sec-title">Llegaron sanos. <em>Siguen vivos.</em></h2>
-        </div>
-        <!-- Cada reseña es una tarjeta con sus fotos arriba. Para sumar una:
-             copia un <article class="card resena">. Las fotos son opcionales;
-             con dos o más en el mismo .resena-fotos, app.js arma el carrusel. -->
-        <div class="resenas rv">
-          <article class="card resena">
-            <div class="resena-fotos">
-              <img src="Images/testimonio-1.webp" alt="Mensaje de Christopher confirmando que su bonsái llegó bien"
-                onerror="this.remove()" loading="lazy" decoding="async">
-            </div>
-            <div class="stars">★★★★★</div>
-            <div class="quote">El bonsái llegó muy bien. Muchas gracias, ahí está, llegó muy bien.</div>
-            <div class="who">— Christopher, Ambato</div>
-          </article>
-          <article class="card resena">
-            <div class="resena-fotos">
-              <img src="Images/testimonio-2.webp" alt="Bonsái de dos juníperos en maceta de barro, en casa del cliente"
-                onerror="this.remove()" loading="lazy" decoding="async">
-            </div>
-            <div class="stars">★★★★★</div>
-            <div class="quote">Excelente experiencia de compra. El bonsái que adquirí es hermoso, saludable y se nota el
-              cuidado y dedicación en cada detalle. La atención fue amable, paciente y con recomendaciones claras sobre
-              su mantenimiento. Sin duda, se percibe el amor por las plantas y el respeto por el arte del bonsái.
-              Totalmente recomendado.</div>
-            <div class="who">— Jorge Mera, Ibarra</div>
-          </article>
-          <article class="card resena">
-            <div class="stars">★★★★★</div>
-            <div class="quote">Primera vez que tengo un bonsái y no sabía nada. Con la ficha que me dieron fue fácil, ya
-              lleva semanas sano.</div>
-            <div class="who">— Andrés, Cuenca</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Los últimos artículos del blog. Lo de entre las marcas BLOG-HOME lo
-         escribe scripts/generar_blog.py: no lo edites a mano. Sin artículos
-         publicados, el propio script oculta la sección. -->
-    <section class="blk blog-home" id="blog">
-      <div class="wrap">
-        <div class="kicker-wrap rv">
-          <span class="eyebrow">Del blog</span>
-          <h2 class="sec-title">Lo que aprendo <em>cuidándolos.</em></h2>
-        </div>
-        <!-- BLOG-HOME:INICIO -->
-        <div class="post-grid">
-        <a class="post-card" href="/blog/bonsai-de-interior">
-          <div class="post-card-pic"><img src="Images/blog/bonsai-de-interior.webp" alt="Bonsái sobre un escritorio de madera, junto a una ventana con vista a las montañas" loading="lazy" decoding="async"></div>
-          <div class="post-card-cuerpo">
-            <div class="post-card-meta"><time datetime="2026-09-29">29 de septiembre de 2026</time><span class="post-tag">interior</span><span class="post-tag">luz</span><span class="post-tag">principiantes</span></div>
-            <h3>Bonsái de interior: lo que nadie te dice antes de ponerlo en tu sala</h3>
-            <p>Ningún bonsái es 100% de interior, pero sí puede vivir en tu casa o en tu oficina. Dónde ponerlo, el test de la mano para saber si tu sitio sirve y las señales de que le falta luz.</p>
-            <span class="post-card-mas">Leer el artículo →</span>
-          </div>
-        </a>
-        <a class="post-card" href="/blog/cada-cuanto-regar-un-bonsai">
-          <div class="post-card-pic"><img src="Images/blog/cada-cuanto-regar-un-bonsai.webp" alt="Mano sobre el musgo de un bonsái mientras el agua cae junto al tronco" loading="lazy" decoding="async"></div>
-          <div class="post-card-cuerpo">
-            <div class="post-card-meta"><time datetime="2026-09-07">7 de septiembre de 2026</time><span class="post-tag">cuidado</span><span class="post-tag">riego</span><span class="post-tag">principiantes</span></div>
-            <h3>Cada cuánto regar un bonsái (y por qué esa pregunta no tiene respuesta)</h3>
-            <p>Casi todos los bonsáis que se mueren en una casa no se mueren de sed. Se mueren ahogados, regados por alguien que los quería mucho. Te explico cómo saber cuándo tu árbol necesita agua de verdad.</p>
-            <span class="post-card-mas">Leer el artículo →</span>
-          </div>
-        </a>
-        </div>
-        <!-- BLOG-HOME:FIN -->
         <div class="more-wrap">
-          <a class="btn-more claro" href="/blog">Ver todos los artículos</a>
+          <button type="button" class="btn-flecha btn-flecha--borde btn-flecha--abajo" id="verMas" aria-expanded="false"><span class="btn-flecha-texto">Ver más bonsáis</span><span class="btn-flecha-circulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
         </div>
       </div>
     </section>
 
-    <section class="faq blk" id="faq">
-      <div class="wrap">
-        <div class="kicker-wrap rv">
-          <span class="eyebrow">Antes de escribirme</span>
-          <h2 class="sec-title">Lo que todos preguntan.</h2>
+    <section class="blk" aria-labelledby="resenasTitulo">
+      <div class="wrap dos">
+        <div class="dos-titulo">
+          <h2 class="sec-title" id="resenasTitulo">Llegan bien</h2>
         </div>
-        <div class="faq-list rv">
-          <details open>
-            <summary>No sé nada de plantas. ¿Igual puedo?<span class="plus"></span></summary>
-            <p>Sí, y de hecho la mayoría de mis clientes empezó justo ahí. Para eso existe la ficha de cuidado y el
-              soporte de 30 días: te digo exactamente cuánta agua, cuánta luz y cuándo. No necesitas experiencia,
-              necesitas que alguien te guíe — y esa es la parte que yo pongo.</p>
+        <div class="dos-cuerpo">
+          <!-- Las reseñas salen de datos/resenas.json. La primera es la grande -->
+          <div class="resenas">
+<!-- resenas:inicio -->
+          <article class="card resena">
+            <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="quote">Excelente servicio. No solo la atención sino que el bonsai además de estar hermoso llegó muy bien cuidado.</div>
+            <div class="who">— Harry Vinces · Reseña en Google</div>
+          </article>
+          <p class="resenas-google">5,0 en Google · 9 reseñas · <a href="https://www.google.com/maps?cid=17303690880627929792" target="_blank" rel="noopener">Ver en Google</a></p>
+          <details class="dg-acordeon resenas-resto">
+          <summary>Leer más reseñas<span class="plus" aria-hidden="true"></span></summary>
+          <div class="dg-cont resenas-mas">
+          <article class="card resena">
+            <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="quote">(…) La atención fue amable, paciente y con recomendaciones claras sobre su mantenimiento. (…)</div>
+            <details class="dg-acordeon resena-completa"><summary>Leer la reseña completa<span class="plus" aria-hidden="true"></span></summary><div class="dg-cont"><p>Excelente experiencia de compra. El bonsái que adquirí es hermoso, saludable y se nota el cuidado y dedicación en cada detalle. La atención fue amable, paciente y con recomendaciones claras sobre su mantenimiento. Sin duda, se percibe el amor por las plantas y el respeto por el arte del bonsái. Totalmente recomendado.</p></div></details>
+            <div class="who">— Jorge Mera · Reseña en Google</div>
+          </article>
+          <article class="card resena">
+            <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="quote">Quiero agradecer la atención oportuna responsable y cuidadosa que me ha dejado una grata impresión en DecoGarden.
+Los bónsais que compre son hermosos 💜
+Muchas gracias.</div>
+            <div class="who">— Monica Leon · Reseña en Google</div>
+          </article>
+          </div>
           </details>
-          <details>
-            <summary>¿Cómo pido un bonsái del catálogo?<span class="plus"></span></summary>
-            <p>Muy fácil: mira el <a href="#catalogo">catálogo</a>, toca “Lo quiero” en el árbol que te gustó y se abre
-              WhatsApp con el mensaje ya
-              escrito y el nombre del bonsái. Me llega, te confirmo disponibilidad, coordinamos pago y envío.</p>
-          </details>
-          <details>
-            <summary>¿Cómo llega si vivo en otra ciudad?<span class="plus"></span></summary>
-            <p>Depende de dónde vivas. <strong>A domicilio solo llegamos a Quito</strong>: ahí te lo dejamos en
-              la puerta al día siguiente del despacho. Al resto del país lo mando con <strong>Urbano Express</strong>
-              y lo retiras en la oficina que elijas de tu ciudad — te paso la guía por WhatsApp para que lo recojas.
-              Lo hago así a propósito: el reparto a domicilio fuera de Quito añade varios días, y un bonsái metido en
-              una caja no aguanta esa espera. En los dos casos el envío ya va incluido en el precio. Si prefieres,
-              también puedes retirarlo con cita previa en Los Galeanos, en Ibarra, al mismo precio.</p>
-          </details>
-          <details>
-            <summary>¿Cuánto cuesta el envío?<span class="plus"></span></summary>
-            <p><strong>Nada aparte: el envío ya está incluido en el precio</strong> de cada bonsái, a cualquier
-              ciudad del Ecuador continental, sea Quito o Loja. Lo que ves en la tarjeta es lo que pagas, lo recibas
-              a domicilio en Quito o lo retires en tu oficina de Urbano Express. Despachamos de lunes a miércoles: si
-              confirmas antes de las 12:00, sale ese mismo día, y llega en 24 horas a Quito y en hasta 72 horas a
-              otras ciudades.</p>
-          </details>
-          <details>
-            <summary>¿La garantía es real?<span class="plus"></span></summary>
-            <p>Real. Si el árbol llega dañado o no supera sus primeros días siguiendo la ficha de cuidado, te lo
-              repongo.
-              No te vendo un árbol y desaparezco: mi negocio depende de que el tuyo viva.</p>
-          </details>
-          <details>
-            <summary>¿Cuánto cuesta?<span class="plus"></span></summary>
-            <p>El precio de cada bonsái está en su tarjeta del <a href="#catalogo">catálogo</a>, va desde $25,99 y ya incluye el envío. Es el
-              mismo para todos: no se negocia en el chat, porque cada árbol lo formo yo y la garantía corre por mi
-              cuenta. Los de entrada son más accesibles e incluyen ficha, garantía y soporte; los de colección son
-              piezas únicas con años de formación. Si tienes un presupuesto en mente, escríbeme y te muestro
-              opciones.</p>
-          </details>
-          <details>
-            <summary>¿Cómo puedo pagar?<span class="plus"></span></summary>
-            <p>Transferencia bancaria directa, o con tarjeta a través de link de pago si lo prefieres. Coordinamos el
-              método que te resulte más fácil al confirmar tu pedido por WhatsApp.</p>
-          </details>
-          <details>
-            <summary>¿Cuánto tiempo me quita al día?<span class="plus"></span></summary>
-            <p>Menos del que imaginas: un bonsái sano necesita minutos, no horas. Riego según su especie, buena luz y
-              una
-              revisada. Todo eso está en tu ficha, y cualquier duda me la consultas.</p>
-          </details>
-          <details>
-            <summary>¿Cómo cuido mi bonsái cuando llegue?<span class="plus"></span></summary>
-            <p>Cada árbol trae su ficha de cuidado específica: cuánta agua, cuánta luz y cada cuánto revisarlo, según su
-              especie. No es un instructivo genérico — es la guía exacta para el bonsái que elegiste. Y si algo no
-              cuadra con lo que ves, me escribes por WhatsApp durante tus primeros 30 días y lo resolvemos juntos, con
-              foto si hace falta.</p>
-          </details>
+          <!-- resenas:fin -->
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="final blk" id="cierre">
-      <div class="glow"></div>
+    <section class="blk" id="como-funciona" aria-labelledby="pasosTitulo">
+      <div class="wrap dos">
+        <div class="dos-titulo">
+          <h2 class="sec-title" id="pasosTitulo">Así compras</h2>
+        </div>
+        <ol class="pasos dos-cuerpo">
+          <li><b aria-hidden="true">1</b><span>Arma tu pedido aquí.</span></li>
+          <li><b aria-hidden="true">2</b><span>Envíalo y paga por WhatsApp.</span></li>
+          <li><b aria-hidden="true">3</b><span>Te mandamos foto antes del envío.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- puertas:inicio -->
+    <section class="regalo" aria-labelledby="regaloTitulo">
+      <div class="wrap regalo-caja">
+          <img src="Images/portada/gardenia.webp" alt="Bonsái Gardenia en maceta de barro" sizes="(max-width: 899px) 100vw, 560px" loading="lazy" decoding="async" width="761" height="951" srcset="Images/w/portada/gardenia-480.webp 480w, Images/w/portada/gardenia-720.webp 720w, Images/portada/gardenia.webp 761w">
+        <div>
+          <h2 id="regaloTitulo">Para regalar</h2>
+          <p>Con una tarjeta y tu dedicatoria. Desde $30,99.</p>
+          <a class="btn-flecha btn-flecha--claro" href="/regalo"><span class="btn-flecha-texto">Ver regalos</span><span class="btn-flecha-circulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+    <!-- puertas:fin -->
+
+    <!-- El test «Encuentra tu bonsái ideal», para quien sigue con la duda -->
+    <section class="blk ayuda" id="test" aria-labelledby="ayudaTitulo">
       <div class="wrap">
-        <span class="eyebrow">Empecemos</span>
-        <h2>Cuéntame para quién es y te ayudo a <em>elegirlo</em>.</h2>
-        <p>Un mensaje y arrancamos. Sin compromiso: primero te recomiendo el árbol correcto, después decides.</p>
-        <a class="btn btn-primary"
-          href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20quiero%20que%20me%20ayudes%20a%20elegir%20un%20bonsai.%20Es%20para%3A%20"
-          target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.48-.01a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28" />
-          </svg>
-          Escríbeme por WhatsApp
-        </a>
-        <div class="micro">Respuesta el mismo día · Atendido personalmente por Pierre</div>
+        <h2 id="ayudaTitulo">¿No sabes cuál?</h2>
+        <p>Cinco preguntas. Te decimos cuál va con tu luz.</p>
+        <a class="btn-flecha" href="/encuentra-tu-bonsai"><span class="btn-flecha-texto">Hacer el test</span><span class="btn-flecha-circulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="faq blk" id="faq" aria-labelledby="faqTitulo">
+      <div class="wrap dos">
+        <div class="dos-titulo">
+          <h2 class="sec-title" id="faqTitulo">Preguntas</h2>
+        </div>
+        <div class="faq-list dos-cuerpo">
+          <details class="dg-acordeon">
+            <summary>¿Y si llega mal o se me muere?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <p>Es la duda de casi todos, y es justa: es un árbol vivo. Lo que más ayuda es darle sol y no ahogarlo con agua. Tu ficha te dice cómo hacerlo.</p>
+              <p><strong>Garantía de llegada sana.</strong> <span data-texto="garantia">Si llega en mal estado, te lo reponemos sin costo. Mándanos fotos de la planta y del empaque dentro de las primeras 48 horas. No cubre daños por no seguir los cuidados de su ficha.</span></p>
+              <p>Después, durante tus primeros 30 días, si algo te preocupa nos mandas una foto por WhatsApp y te decimos qué hacer.</p>
+              <p class="firma">Pierre, DecoGarden</p>
+            </div>
+          </details>
+          <details class="dg-acordeon" id="incluye">
+            <summary>¿Qué incluye cada bonsái?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <ul>
+                <li><strong>Su maceta.</strong> Llega plantado.</li>
+                <li><strong>Abono.</strong></li>
+                <li><strong>Ficha de cuidados.</strong> Luz y riego de su especie.</li>
+                <li><strong>Garantía de llegada sana.</strong> <span data-texto="garantia-corta">Si llega en mal estado, escríbenos en las primeras 48 horas y te lo reponemos.</span></li>
+                <li><strong>Ayuda por WhatsApp.</strong> Durante 30 días nos mandas una foto y te decimos qué hacer.</li>
+                <li><strong>Envío</strong> a Ecuador continental.</li>
+              </ul>
+              <p>Si es regalo, también lleva una tarjeta con tu dedicatoria.</p>
+            </div>
+          </details>
+          <details class="dg-acordeon">
+            <summary>¿Cómo llega? El envío va incluido<span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <p>El envío ya está incluido en el precio, a cualquier ciudad de Ecuador continental. No enviamos a Galápagos.</p>
+              <p><span data-texto="regla-despacho">Despachamos de lunes a miércoles. Tu pedido sale al día siguiente del pago; si pagas de miércoles a sábado, sale el lunes.</span></p>
+              <p>En Quito llega a domicilio en 24 horas. En otras ciudades lo retiras en la oficina de Urbano Express de tu ciudad, en hasta 72 horas desde el despacho.</p>
+              <p>Antes de que salga te mandamos la foto de tu bonsái, y luego el número de guía.</p>
+              <p>También puedes retirarlo en Los Galeanos, Ibarra, con cita y al mismo precio.</p>
+            </div>
+          </details>
+          <details class="dg-acordeon">
+            <summary>¿Cómo pago?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <p>Por transferencia o con un link de tarjeta. Te mandamos los datos por WhatsApp después de tu pedido. La web no cobra. Se paga antes del despacho.</p>
+            </div>
+          </details>
+          <details class="dg-acordeon">
+            <summary>Nunca he cuidado uno. ¿Igual puedo?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="dg-cont">
+              <p>Sí. Empieza por uno resistente, como el Junípero o el Guayacán, y ponlo donde le dé el sol. Cada bonsái trae su ficha y nos tienes por WhatsApp durante los primeros 30 días.</p>
+            </div>
+          </details>
+          <details class="faq-mas">
+            <summary>Ver más preguntas</summary>
+            <details class="dg-acordeon">
+              <summary>¿Dentro de la casa? Solo con sol<span class="plus" aria-hidden="true"></span></summary>
+              <div class="dg-cont">
+                <p>Solo junto a una ventana donde le dé el sol directo, al menos de 3 a 4 horas al día. Para eso te recomendamos la Gardenia. En la sombra o con luz de foco, ningún bonsái vive bien.</p>
+              </div>
+            </details>
+            <details class="dg-acordeon">
+              <summary>¿Tienen local? Visitas solo con cita<span class="plus" aria-hidden="true"></span></summary>
+              <div class="dg-cont">
+                <p>No tenemos local abierto al público. Trabajamos desde nuestro vivero en Los Galeanos, Ibarra, y recibimos visitas solo con cita.</p>
+              </div>
+            </details>
+          </details>
+          <p class="faq-otra">¿Otra duda? <a
+              href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20necesito%20ayuda%20para%20elegir%20un%20bons%C3%A1i."
+              target="_blank" rel="noopener">Escríbeme por WhatsApp</a></p>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- pie:inicio — lo escriben los generadores desde plantillas/parciales/pie.html:
        no lo edites aquí, edita el parcial y publica. -->
-  <footer>
+  <footer class="pie">
     <div class="wrap">
-      <div class="brand">
-        <img src="Media/Decogarden 2.svg" style="width: 9rem;" alt="DecoGarden logo">
-      </div>
-      <div class="fnav">
+      <svg class="pie-marca" viewBox="7 -162 941 164" role="img" aria-label="DecoGarden">
+        <text textLength="956" lengthAdjust="spacingAndGlyphs">DECOGARDEN</text>
+      </svg>
+      <nav class="pie-enlaces" aria-label="Más enlaces">
+        <a href="https://wa.me/593963136655" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.instagram.com/decogarden_ibarra" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.facebook.com/decogarden.ec" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.tiktok.com/@decogarden_ibarra" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://wa.me/593963136655" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://whatsapp.com/channel/0029Vb8QEhIAYlUGzhu3G60J" target="_blank" rel="noopener">Canal</a>
         <a href="/blog">Blog</a>
-        <a href="/#catalogo">Catálogo</a>
         <a href="/privacidad">Privacidad</a>
         <a href="/terminos">Términos</a>
         <a href="#" data-abrir-cookies>Cookies</a>
-      </div>
-      <div class="loc">Vivero de bonsáis y plantas · Los Galeanos, Ibarra, Imbabura — Ecuador · Envío incluido a todo el país
-      </div>
+      </nav>
+      <p class="pie-loc">Vivero de bonsáis en Los Galeanos, Ibarra, Ecuador</p>
     </div>
   </footer>
   <!-- pie:fin -->
 
-  <a class="float" href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20quiero%20info%20de%20sus%20bonsais"
-    target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path
-        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.48-.01a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28" />
-    </svg>
-    <span>Escríbeme</span>
-  </a>
+  <script src="assets/js/app.js?v=e09796e2" defer></script>
+  <!-- pedido:inicio — lo pegan los generadores desde plantillas/parciales/pedido.html -->
+  <!-- La ventana del pedido, la misma en todas las páginas. La pinta
+       assets/js/pedido.js con lo que dice data/tienda.json. -->
+  <div class="dg-pedido" id="dgPedido" hidden>
+    <div class="dg-fondo" data-cerrar-pedido></div>
+    <div class="dg-panel" role="dialog" aria-modal="true" aria-labelledby="dgTitulo" tabindex="-1">
+      <div class="dg-cab">
+        <div>
+          <p class="dg-paso" id="dgPasoNum"><span>1. Tu pedido</span> · <span>2. Entrega y pago</span></p>
+          <h2 id="dgTitulo" tabindex="-1">Tu pedido</h2>
+          <button type="button" class="dg-enlace dg-volver" id="dgVolver" hidden>Volver a mi pedido</button>
+        </div>
+        <button type="button" class="dg-cerrar" data-cerrar-pedido aria-label="Cerrar el pedido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
 
-  <script src="assets/js/app.js?v=ae059574" defer></script>
+      <form class="dg-form" id="dgForm" novalidate>
+        <div class="dg-cuerpo" id="dgCuerpo">
+          <p class="dg-cargando" id="dgCargando">Cargando tu pedido…</p>
+
+          <div class="dg-fallo" id="dgFallo" hidden>
+            <p>No pudimos cargar los precios. Revisa tu internet y vuelve a intentar.</p>
+            <button type="button" class="dg-btn dg-btn-principal" id="dgReintentar">Intentar otra vez</button>
+            <a href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20no%20me%20carga%20el%20pedido%20en%20la%20web.%20%C2%BFMe%20ayudan%3F"
+              target="_blank" rel="noopener">Si sigue fallando, escríbeme por WhatsApp</a>
+          </div>
+
+          <div data-paso="1" hidden>
+            <p class="dg-estado" id="dgEstado" role="status" hidden></p>
+            <div class="dg-sugerencia" id="dgSugerencia" hidden>
+              <p id="dgSugerenciaTexto"></p>
+              <button type="button" class="dg-btn dg-btn-sec" id="dgSugerenciaBoton">Cambiar al Set de 3</button>
+            </div>
+
+            <ul class="dg-lineas" id="dgLineas" aria-label="Bonsáis de tu pedido" tabindex="-1"></ul>
+            <p class="dg-error" id="dgError-carrito" role="alert" hidden></p>
+            <div class="dg-deshacer" id="dgDeshacer" role="status" hidden>
+              <span id="dgDeshacerTexto"></span>
+              <button type="button" class="dg-enlace" id="dgDeshacerBoton">Deshacer</button>
+            </div>
+            <div class="dg-vacio" id="dgVacio" hidden>
+              <h3>Tu pedido está vacío</h3>
+              <p>Agrega un bonsái y aquí verás el total, con el envío ya incluido.</p>
+              <a class="dg-btn dg-btn-principal" href="/#catalogo" data-ir>Ver bonsáis</a>
+              <a class="dg-btn dg-btn-sec" id="dgVerSet" href="/" data-ir hidden>Ver el Set de 3</a>
+            </div>
+            <div id="dgExtras">
+              <fieldset class="dg-grupo">
+                <legend>¿Para quién es?</legend>
+                <div class="dg-dos">
+                  <label class="dg-opcion"><input type="radio" name="para" value="mi" checked><span>Para mí</span></label>
+                  <label class="dg-opcion"><input type="radio" name="para" value="regalo"
+                      aria-describedby="dgAyudaRegalo"><span>Para regalo</span></label>
+                </div>
+                <p class="dg-ayuda" id="dgAyudaRegalo">Si es regalo, lleva una tarjeta con tu dedicatoria.</p>
+              </fieldset>
+              <details class="dg-sumar" id="dgSumar">
+                <summary>Sumar otro bonsái</summary>
+                <ul class="dg-lineas" id="dgSumables"></ul>
+              </details>
+              <button type="button" class="dg-enlace" data-vaciar>Vaciar mi pedido</button>
+            </div>
+          </div>
+
+          <div data-paso="2" hidden>
+            <div class="dg-campo" data-campo="ciudad">
+              <label for="dgCiudad">Ciudad de entrega</label>
+              <select id="dgCiudad" name="ciudad" autocomplete="address-level2"
+                aria-describedby="dgAyudaCiudad dgError-ciudad dgNotaEntrega"></select>
+              <p class="dg-ayuda" id="dgAyudaCiudad" hidden>Si es regalo, la ciudad de quien lo recibe.</p>
+              <p class="dg-error" id="dgError-ciudad" hidden></p>
+              <p class="dg-ayuda">¿No ves tu ciudad?
+                <a href="https://wa.me/593963136655?text=Hola%20DecoGarden%2C%20no%20veo%20mi%20ciudad%20en%20la%20lista."
+                  target="_blank" rel="noopener">Escríbenos y vemos qué oficina queda más cerca.</a></p>
+            </div>
+
+            <fieldset class="dg-grupo" data-campo="entrega" id="dgModo" hidden aria-describedby="dgError-entrega">
+              <legend>¿Cómo lo quieres recibir?</legend>
+              <label class="dg-opcion"><input type="radio" name="entrega" value="domicilio">
+                <span><span id="dgModoCasa">A domicilio en Quito</span><em id="dgModoDomicilio"></em></span></label>
+              <label class="dg-opcion"><input type="radio" name="entrega" value="oficina">
+                <span><span id="dgModoRetiro">Retiro en la oficina de Urbano Express</span><em>Al mismo precio.</em></span></label>
+              <p class="dg-error" id="dgError-entrega" hidden></p>
+            </fieldset>
+
+            <p class="dg-nota" id="dgNotaEntrega" aria-live="polite"></p>
+
+            <div class="dg-campo" data-campo="direccion" id="dgCampoDireccion" hidden>
+              <label for="dgDireccion" id="dgDireccionEtiqueta">Dirección en Quito</label>
+              <input type="text" id="dgDireccion" name="direccion" maxlength="160" autocomplete="street-address"
+                aria-describedby="dgAyudaDireccion dgError-direccion">
+              <p class="dg-ayuda" id="dgAyudaDireccion">Calle principal, número, calle secundaria y una referencia.</p>
+              <p class="dg-error" id="dgError-direccion" hidden></p>
+            </div>
+
+            <div class="dg-campo" id="dgCampoOficina" aria-live="polite" hidden>
+              <p class="dg-unica" id="dgOficinaUnica">Se retira aquí:</p>
+              <p class="dg-oficina" id="dgDatosOficina"></p>
+              <p class="dg-unica" id="dgSinOficina" hidden></p>
+              <p class="dg-ayuda">Para retirar, lleva una copia de tu cédula.</p>
+            </div>
+
+            <div class="dg-campo" data-campo="nombre">
+              <label for="dgNombre">¿Quién lo recibe?</label>
+              <input type="text" id="dgNombre" name="nombre" maxlength="80" autocomplete="name"
+                aria-describedby="dgAyudaNombre dgError-nombre">
+              <p class="dg-ayuda" id="dgAyudaNombre">Nombre y apellido.</p>
+              <p class="dg-error" id="dgError-nombre" hidden></p>
+            </div>
+
+            <div id="dgRegalo" hidden>
+              <div class="dg-campo" data-campo="dedicatoria">
+                <label for="dgDedicatoria">Dedicatoria (opcional)</label>
+                <textarea id="dgDedicatoria" name="dedicatoria" rows="2"
+                  aria-describedby="dgAyudaDedicatoria dgError-dedicatoria"></textarea>
+                <p class="dg-ayuda" id="dgAyudaDedicatoria">Corta, para que entre bien en la tarjeta.</p>
+                <p class="dg-error" id="dgError-dedicatoria" hidden></p>
+              </div>
+              <div class="dg-campo" data-campo="fecha">
+                <label for="dgFecha">¿Para qué fecha lo necesitas? (opcional)</label>
+                <input type="date" id="dgFecha" name="fecha" aria-describedby="dgAyudaFecha dgError-fecha">
+                <p class="dg-ayuda" id="dgAyudaFecha">Te decimos por WhatsApp si alcanza, antes de que pagues.</p>
+                <p class="dg-error" id="dgError-fecha" hidden></p>
+              </div>
+            </div>
+
+            <fieldset class="dg-grupo" data-campo="pago" aria-describedby="dgError-pago">
+              <legend>¿Cómo quieres pagar?</legend>
+              <label class="dg-opcion"><input type="radio" name="pago" value="transferencia">
+                <span>Transferencia bancaria<em>Pichincha, Guayaquil o Internacional.</em></span></label>
+              <label class="dg-opcion"><input type="radio" name="pago" value="tarjeta">
+                <span>Tarjeta<em>Te mandamos un link de pago por WhatsApp.</em></span></label>
+              <p class="dg-error" id="dgError-pago" hidden></p>
+            </fieldset>
+
+            <div class="dg-despues">
+              <h3>Qué pasa después</h3>
+              <ol>
+                <li>Se abre WhatsApp con tu pedido escrito. Presionas Enviar.</li>
+                <li>Te mandamos los datos para pagar.</li>
+                <li id="dgReglaDespacho"></li>
+                <li>Te mandamos la foto de tu bonsái y el número de guía.</li>
+              </ol>
+              <p>Aquí no se cobra nada.</p>
+            </div>
+          </div>
+
+          <div data-paso="3" hidden>
+            <p class="dg-falta">En WhatsApp, presiona Enviar. Cuando lo recibamos, te mandamos los datos para pagar.</p>
+            <p class="dg-ayuda">¿No se abrió? Escríbenos al <b id="dgTelefono"></b> y pega tu pedido.</p>
+            <a class="dg-btn dg-btn-principal" id="dgOtraVez" href="#" target="_blank" rel="noopener"
+              data-sin-contacto>Abrir WhatsApp otra vez</a>
+            <button type="button" class="dg-btn dg-btn-sec" id="dgCopiar">Copiar mi pedido</button>
+            <p class="dg-ayuda" id="dgCopiado" role="status"></p>
+            <textarea class="dg-copia" id="dgCopia" rows="9" readonly hidden aria-label="Tu pedido escrito"></textarea>
+            <button type="button" class="dg-enlace" data-vaciar>Ya lo envié, vaciar mi pedido</button>
+          </div>
+        </div>
+
+        <div class="dg-pie" id="dgPie" hidden>
+          <p class="dg-total"><span>Total</span><b id="dgTotal" aria-live="polite"></b></p>
+          <p class="dg-total-nota">Envío incluido a Ecuador continental</p>
+          <p class="dg-sin-pago" id="dgSinPago" hidden>Aquí no pagas. Te mandamos los datos por WhatsApp.</p>
+          <div class="dg-acciones">
+            <button type="submit" class="dg-btn dg-btn-principal" id="dgSeguir">Continuar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- El aviso de "lo agregaste": no se va solo -->
+  <div class="dg-aviso" id="dgAviso" hidden>
+    <img id="dgAvisoImagen" src="data:," alt="">
+    <div class="dg-aviso-texto">
+      <p id="dgAvisoTitulo">Agregado a tu pedido</p>
+      <strong id="dgAvisoNombre"></strong>
+      <span id="dgAvisoPrecio"></span>
+    </div>
+    <div class="dg-aviso-acciones">
+      <button type="button" class="dg-btn dg-btn-principal" data-abrir-pedido>Ver mi pedido</button>
+      <button type="button" class="dg-btn dg-btn-sec" id="dgSeguirViendo">Seguir viendo</button>
+    </div>
+  </div>
+  <p class="dg-sr" id="dgAnuncio" aria-live="polite"></p>
+  <!-- pedido:fin -->
+  <script src="assets/js/pedido-motor.js?v=62937c9e" defer></script>
+  <script src="assets/js/pedido.js?v=0bc1576e" defer></script>
 </body>
 
 </html>

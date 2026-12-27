@@ -20,7 +20,6 @@ const CATEGORIAS = [
 // como fuera de stock en los datos estructurados, así que el texto importa.
 const BADGES = [
   ['ok', 'Disponible'],
-  ['last', 'Última pieza'],
   ['soft', 'Reservado'],
   ['soft', 'Vendido'],
 ];
@@ -150,13 +149,13 @@ function detalleProducto(p) {
       ${campo(p, 'articulo', 'Artículo', { lista: [['el', 'el (el Guayacán…)'], ['la', 'la (la Gardenia…)']], pista: 'para el mensaje de WhatsApp del test' })}
       ${campo(p, 'especie', 'Especie')}
       ${campo(p, 'altura', 'Altura', { pista: 'ej. 30 cm' })}
-      ${campo(p, 'edad', 'Edad', { pista: 'ej. 10 años' })}
+      ${campo(p, 'edad', 'Edad', { pista: 'vacío si no está confirmada' })}
       ${campo(p, 'categoria', 'Categoría', { lista: CATEGORIAS })}
       ${campo(p, 'precio', 'Precio', { pista: 'con el $' })}
       ${campo(p, 'detallePrecio', 'Bajo el precio')}
       ${campo(p, 'badgeTexto', 'Etiqueta', { lista: BADGES.map(([, t]) => [t, t]) })}
       ${campo(p, 'badgeClass', 'Color de la etiqueta', {
-        lista: [['ok', 'Verde (disponible)'], ['last', 'Ámbar (última pieza)'], ['soft', 'Gris (reservado o vendido)']],
+        lista: [['ok', 'Verde (disponible)'], ['last', 'Ámbar'], ['soft', 'Gris (reservado o vendido)']],
       })}
       ${campo(p, 'imagen', 'Foto del catálogo', { ancho: true, pista: 'ruta dentro del proyecto' })}
       ${campo(p, 'descripcion', 'Descripción de la tarjeta', { ancho: true, filas: 4 })}

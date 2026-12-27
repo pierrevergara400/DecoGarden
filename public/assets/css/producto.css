@@ -1,1798 +1,383 @@
-/* Estilos exclusivos de la subpage de producto individual.
-   Los componentes compartidos (topbar, botones, eyebrow, cards, FAQ, footer)
-   viven en style.css y se reutilizan tal cual aquí. */
+/* ==========================================================================
+   La ficha de un bonsái (/bonsais/<slug>): fotos y compra, reseñas y otros
+   árboles. Las tarjetas vienen de tarjetas.css; los botones y acordeones, de
+   style.css.
+   ========================================================================== */
 
-/* Paleta nueva para esta subpage — sobreescribe las variables de style.css.
-   Como producto.css solo se carga en esta página, el resto del sitio
-   (index.html) no se ve afectado. Contraste verificado contra WCAG AA. */
+/* --- Las fotos, en el teléfono: de borde a borde, con el dedo -------------- */
 
-.marquee-bar {
-  background: var(--pine);
-  color: var(--paper);
-  overflow: hidden;
-  height: 40px;
-  margin-top: 88px;
-  display: flex;
-  align-items: center;
-}
-
-.marquee-bar .track {
-  display: flex;
-  gap: 56px;
-  white-space: nowrap;
-  animation: marquee 22s linear infinite;
-  font-size: 12.5px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  font-weight: 700;
-  padding-right: 56px;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0) }
-  to { transform: translateX(-50%) }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-bar .track {
-    animation: none;
-  }
-
-  .product-hero .pic .gallery-media.is-active {
-    animation: none;
-  }
-
-  .product-hero .pic .gallery-zoom:hover {
-    transform: none;
-  }
-}
-
-.product-hero .grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 0;
-}
-
-.product-hero .pic {
-  background: var(--pine);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-}
-
-.product-hero .pic .main-shot {
+.ficha-fotos {
   position: relative;
-  aspect-ratio: 1/1;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #0f1a14;
 }
 
-.product-hero .pic .main-shot img {
+.galeria {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.galeria::-webkit-scrollbar {
+  display: none;
+}
+
+/* El alto deja a la vista el nombre, el precio y el botón, aun con el aviso de
+   cookies */
+.foto {
+  position: relative;
+  flex: 0 0 100%;
+  height: clamp(240px, calc(100svh - 400px), 125vw);
+  overflow: hidden;
+  background: var(--papel);
+  scroll-snap-align: start;
+}
+
+.foto img,
+.foto video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
-.product-hero .pic .counter {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  font-size: 12px;
-  color: var(--on-dark-soft);
-  letter-spacing: .04em;
-  background: rgba(0, 0, 0, .35);
-  padding: 3px 9px;
-  border-radius: 100px;
+.foto video {
+  object-fit: contain;
+  background: var(--noche);
 }
 
-.product-hero .pic .gallery-shot {
+.foto img {
   cursor: zoom-in;
 }
 
-/* Cambiar de foto era un salto instantáneo. Va como animación y no como
-   transición porque el medio entra desde display:none y no hay estado
-   anterior que interpolar. */
-.product-hero .pic .gallery-media.is-active {
-  animation: gallery-entra .32s cubic-bezier(.2, .8, .3, 1) both;
+.foto img:focus-visible {
+  outline: 3px solid var(--sol);
+  outline-offset: -6px;
 }
 
-@keyframes gallery-entra {
-  from {
-    opacity: 0;
-    transform: scale(1.02);
-  }
-}
-
-.product-hero .pic .gallery-zoom {
+.foto .pie-foto {
   position: absolute;
-  bottom: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--pine);
-  color: var(--paper);
-  border: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background .18s ease, transform .18s ease;
+  bottom: 8px;
+  left: 8px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(19, 39, 29, .8);
+  color: var(--crema);
+  pointer-events: none;
 }
 
-.product-hero .pic .gallery-zoom:hover,
-.product-hero .pic .gallery-zoom:focus-visible {
-  background: var(--pine-soft);
-  transform: scale(1.08);
-}
-
-.product-hero .pic .gallery-zoom svg {
-  width: 17px;
-  height: 17px;
-}
-
-/* Flechas anterior/siguiente sobre el visor. Van centradas a los lados para no
-   chocar con el contador (arriba) ni con el zoom y los controles del video (abajo). */
-.product-hero .pic .gallery-nav {
+.contador {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(15, 26, 20, .55);
-  color: var(--paper);
-  border: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background .15s ease;
+  top: 12px;
+  right: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(19, 39, 29, .8);
+  color: var(--crema);
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.product-hero .pic .gallery-nav:hover,
-.product-hero .pic .gallery-nav:focus-visible {
-  background: var(--pine);
+/* --- La compra ------------------------------------------------------------- */
+
+.ficha-info {
+  padding: 16px var(--margen) 0;
 }
 
-.product-hero .pic .gallery-nav.prev { left: 14px; }
-.product-hero .pic .gallery-nav.next { right: 14px; }
-
-.product-hero .pic .gallery-nav svg {
-  width: 20px;
-  height: 20px;
+.ficha-volver {
+  display: none;
 }
 
-/* Las miniaturas miden 56px fijos y no encogen: a partir de seis fotos la fila
-   pasaba del ancho del móvil y estiraba toda la página (aparecía scroll lateral y
-   el texto se cortaba). Con wrap la fila salta de línea y la galería admite las
-   fotos que haga falta. */
-.product-hero .pic .thumbs {
+.ficha-info h1 {
+  font-size: 40px;
+  line-height: 1.02;
+}
+
+.ficha-dato {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-.product-hero .pic .thumbs button {
-  width: 56px;
-  height: 56px;
-  border-radius: 6px;
-  overflow: hidden;
-  padding: 0;
-  cursor: pointer;
-  background: rgba(255, 255, 255, .06);
-  border: 2px solid transparent;
-  flex-shrink: 0;
-  opacity: .72;
-  transition: border-color .2s ease, opacity .2s ease;
-}
-
-.product-hero .pic .thumbs button:hover,
-.product-hero .pic .thumbs button:focus-visible {
-  opacity: 1;
-}
-
-.product-hero .pic .thumbs button.active {
-  border-color: var(--sage);
-  opacity: 1;
-}
-
-.product-hero .pic .thumbs button img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Video dentro del visor principal */
-.product-hero .pic .main-shot video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  background: #0f1a14;
-}
-
-/* Miniatura de video: overlay con el triángulo de play */
-.product-hero .pic .thumbs .gallery-thumb.is-video {
-  position: relative;
-}
-
-.product-hero .pic .thumbs .gallery-thumb.is-video .play-badge {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 26, 20, .45);
-  color: #FFFFFF;
-}
-
-.product-hero .pic .thumbs .gallery-thumb.is-video .play-badge svg {
-  width: 16px;
-  height: 16px;
-}
-
-.product-hero .pic .thumbs .more-slot {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  border-radius: 6px;
-  border: 1px dashed rgba(169, 199, 154, .55);
-  background: rgba(255, 255, 255, .05);
-  color: var(--on-dark-soft);
-}
-
-.product-hero .pic .thumbs .more-slot svg {
-  width: 15px;
-  height: 15px;
-}
-
-.product-hero .pic .thumbs .more-slot span {
-  font-size: 8px;
+  column-gap: 4px;
+  margin-top: 8px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  line-height: 1;
 }
 
-.product-hero .info {
-  background: var(--paper-deep);
-  padding: 52px 36px;
+.ficha-dato span + span::before {
+  content: "· ";
+}
+
+.ficha-precio {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  justify-content: center;
-}
-
-.product-hero .benefit-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.product-hero .benefit-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--ink);
-  list-style: none;
-}
-
-.product-hero .benefit-list svg {
-  width: 17px;
-  height: 17px;
-  color: var(--pine);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.product-hero .spec-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 18px;
-  background: var(--paper);
-  border-radius: 12px;
-  padding: 16px 18px;
-}
-
-.product-hero .spec-grid div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.product-hero .spec-grid dt {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted-ink);
-}
-
-.product-hero .spec-grid dd {
-  margin: 0;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--pine);
-}
-
-.product-hero .reassure-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.product-hero .reassure-row div {
-  background: var(--paper);
-  border-radius: 10px;
-  padding: 12px 10px;
-  text-align: center;
-}
-
-.product-hero .reassure-row svg {
-  width: 18px;
-  height: 18px;
-  color: var(--pine);
-  margin-bottom: 6px;
-}
-
-.product-hero .reassure-row strong {
-  display: block;
-  font-size: 12.5px;
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.product-hero .reassure-row span {
-  display: block;
-  font-size: 11px;
-  color: var(--muted-ink);
-  margin-top: 2px;
-  line-height: 1.35;
-}
-
-.product-hero h1 {
-  font-size: clamp(36px, 5vw, 54px);
-  font-weight: 300;
-  margin: 0;
-  line-height: 1.05;
-}
-
-.product-hero h1 em {
-  font-style: italic;
-  color: var(--moss);
-}
-
-.product-hero .lead {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--ink);
-  max-width: 48ch;
-}
-
-.product-hero .price-row {
-  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
+  column-gap: 12px;
+  margin-top: 10px;
 }
 
-.product-hero .price-now {
-  font-family: var(--display);
-  font-size: 48px;
-  font-weight: 500;
-  color: var(--pine);
-  line-height: 1;
+.ficha-precio .price-now {
+  font: 900 48px/1 var(--display);
 }
 
-.product-hero .price-was {
-  font-size: 15px;
-  text-decoration: line-through;
-  color: var(--muted-ink);
-  opacity: .75;
+.ficha-comprar {
+  margin-top: 14px;
 }
 
-.product-hero .save-tag {
-  background: var(--sunshine);
-  color: var(--pine);
-  font-size: 12.5px;
-  font-weight: 800;
-  padding: 6px 12px;
-  border-radius: 100px;
-}
-
-.product-hero .envio-nota {
-  margin: 10px 0 0;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--muted-ink);
-  max-width: 42ch;
-}
-
-.product-hero .rating-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  color: var(--muted-ink);
-}
-
-.product-hero .rating-row .stars {
-  color: var(--accent);
-  letter-spacing: 2px;
-}
-
-.product-hero .info .btn-primary,
-.scarcity-cta .btn-primary {
-  background: var(--accent-deep);
-  color: #FFFFFF;
-  box-shadow: none;
-}
-
-.product-hero .info .btn-primary:hover,
-.scarcity-cta .btn-primary:hover {
-  background: var(--pine-soft);
-}
-
-.product-hero .info .btn-primary {
-  justify-content: center;
-  padding: 17px 28px;
-  font-size: 17px;
-  box-shadow: 0 14px 30px -12px rgba(25, 83, 43, .5);
-}
-
-.checkout-cta svg {
-  width: 21px;
-  height: 21px;
-}
-
-.checkout-cta-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  line-height: 1.15;
-}
-
-.checkout-cta-text strong {
-  font-weight: 700;
-}
-
-.checkout-cta-text em {
-  font-style: normal;
-  font-size: 13.5px;
-  font-weight: 600;
-  opacity: .85;
-}
-
-/* Subtitulo dentro de un paso, para separar dos preguntas distintas sin
-   partirlo en dos pantallas. */
-.checkout-sublabel {
-  margin: 16px 0 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* --- La oficina elegida, dentro de la pasarela ---------------------------
-
-   La dirección y el horario del mostrador aparecen en cuanto se elige, no solo
-   en el WhatsApp del final. Es la pregunta que más se repite después de
-   comprar, y contestarla antes de cobrar quita una fricción real. */
-
-.checkout-oficina {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  margin: 10px 0 0;
-  padding: 11px 13px;
-  background: var(--paper-deep);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 9px 9px 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.checkout-oficina strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.checkout-oficina span {
-  color: var(--muted-ink);
-  font-size: 12.5px;
-}
-
-/* Los desplegables del paso de entrega llevan el mismo trato que los campos
-   de texto de al lado: si no, parecen de otro formulario. */
-#campoCiudad select,
-#campoOficina select {
-  font: inherit;
+.ficha-comprar .btn {
   width: 100%;
-  padding: 11px 12px;
-  margin-top: 5px;
-  border: 1px solid var(--accent-line);
-  border-radius: 10px;
-  background: #FFFFFF;
-  color: var(--ink);
-}
-
-#campoCiudad select:focus,
-#campoOficina select:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: -1px;
-}
-
-.product-hero .trust-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 12.5px;
-  color: var(--muted-ink);
-  padding-top: 10px;
-  border-top: 1px solid rgba(25, 83, 43, .12);
-  margin-top: 2px;
-  line-height: 1.5;
-}
-
-.product-hero .trust-note svg {
-  width: 16px;
-  height: 16px;
-  color: var(--pine);
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.product-hero .trust-note strong {
-  display: block;
-  font-size: 13.5px;
-  color: var(--ink);
-  margin-bottom: 2px;
-}
-
-.product-hero .highlight-quote {
-  display: flex;
-  gap: 12px;
-  background: var(--paper);
-  border: 1px solid rgba(25, 83, 43, .16);
-  border-radius: 12px;
-  padding: 16px 18px;
-}
-
-.product-hero .highlight-quote svg {
-  width: 20px;
-  height: 20px;
-  color: var(--pine);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.product-hero .highlight-quote p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 44px;
-}
-
-.why-card {
-  border-radius: 14px;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 220px;
-}
-
-.why-card .n {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 18px;
-}
-
-.why-card h3 {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 22px;
-  margin: 8px 0 0;
-}
-
-.why-card p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.care-row {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 44px;
-  align-items: center;
-}
-
-.care-row:not(:first-child) {
-  margin-top: 60px;
-}
-
-.care-row.reverse {
-  grid-template-columns: 1.1fr .9fr;
-}
-
-.care-row.reverse .care-photo {
-  order: 2;
-}
-
-.care-photo {
-  aspect-ratio: 4/3;
-  border-radius: 12px;
-  background: linear-gradient(150deg, #DFE1D4, #CFD3C2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--moss);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  text-align: center;
-  padding: 12px;
-}
-
-.care-row .tag-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-
-.care-row h3 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 28px;
-  margin: 12px 0 12px;
-  color: var(--pine);
-}
-
-.care-row p {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--muted-ink);
-  max-width: 52ch;
-}
-
-.process-list {
-  max-width: 620px;
-  margin: 44px auto 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.process-step {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 20px;
-  padding-bottom: 30px;
-  position: relative;
-}
-
-.process-step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 21px;
-  top: 44px;
-  bottom: 0;
-  width: 1px;
-  background: rgba(25, 83, 43, .18);
-}
-
-.process-n {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--pine);
-  color: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 16px;
-  flex-shrink: 0;
-  z-index: 1;
-}
-
-.process-step h3 {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 21px;
-  margin: 8px 0 4px;
-  color: var(--pine);
-}
-
-.process-step p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--muted-ink);
-  line-height: 1.5;
-}
-
-.includes-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.includes-item {
-  background: var(--paper);
-  border-radius: 12px;
-  padding: 24px 14px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.includes-item svg {
-  width: 26px;
-  height: 26px;
-  color: var(--pine);
-}
-
-.includes-item span {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.3;
-}
-
-.scarcity-cta {
-  background: var(--pine);
-  padding: 72px 24px;
-  text-align: center;
-}
-
-.scarcity-cta .stock-tag {
-  display: inline-block;
-  background: var(--sunshine);
-  color: var(--pine);
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  padding: 8px 16px;
-  border-radius: 100px;
-}
-
-.scarcity-cta h2 {
-  color: var(--on-dark);
-  font-size: clamp(30px, 4.5vw, 44px);
-  font-weight: 300;
-  margin: 20px auto 12px;
-  max-width: 18ch;
-}
-
-.scarcity-cta p {
-  color: var(--on-dark-soft);
+  min-height: 56px;
   font-size: 17px;
-  margin: 0 auto 28px;
-  max-width: 48ch;
-  line-height: 1.55;
 }
 
-.scarcity-cta .micro {
-  margin-top: 16px;
-  color: var(--sage);
-  font-size: 13.5px;
+.ficha-resumen {
+  margin-top: 20px;
 }
 
-.related-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 36px;
-}
-
-.related-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.related-card .pic {
-  aspect-ratio: 1/1;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.related-card .pic img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.related-card strong {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 17px;
-  color: var(--pine);
-}
-
-.related-card span {
-  font-size: 14.5px;
+.envio-nota {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--muted-ink);
 }
 
-@media (max-width: 900px) {
-  .product-hero .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .why-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .care-row,
-  .care-row.reverse {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .care-row.reverse .care-photo {
-    order: 0;
-  }
-
-  .related-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .includes-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.ficha-datos {
+  margin-top: 24px;
+  border-top: 1px solid var(--accent-line);
+  font-size: 15px;
+  line-height: 1.4;
 }
 
-@media (max-width: 560px) {
-  .marquee-bar {
-    margin-top: 84px;
-  }
-
-  /* En táctil el objetivo debe ser cómodo de acertar con el pulgar. */
-  .product-hero .pic .gallery-nav {
-    width: 44px;
-    height: 44px;
-  }
-
-  .product-hero .info {
-    padding: 36px 20px;
-    gap: 20px;
-  }
-
-  .product-hero .price-now {
-    font-size: 34px;
-  }
-
-  .includes-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .process-list {
-    margin-top: 32px;
-  }
-
-  .why-grid {
-    margin-top: 32px;
-    gap: 14px;
-  }
-
-  .why-card {
-    padding: 24px;
-    min-height: 0;
-  }
-
-  .care-row:not(:first-child) {
-    margin-top: 40px;
-  }
-
-  .scarcity-cta {
-    padding: 56px 20px;
-  }
-
-  .related-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .related-card:nth-child(3) {
-    display: none;
-  }
-}
-
-/* ==========================================================================
-   Pasarela de pedido — tres pasos: el pedido, a dónde va y cómo se paga.
-
-   El precio de cada bonsái ya incluye el envío, así que aquí no hay cuentas de
-   envío que hacer: el total es la suma de los árboles y se ve siempre abajo.
-   ========================================================================== */
-
-[hidden] {
-  display: none !important;
-}
-
-.checkout-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  background: rgba(15, 26, 20, .62);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  animation: checkout-fondo-entra .22s ease-out both;
-}
-
-/* Cerrar es tan visible como abrir. Sin .closing el modal desaparecía de un
-   fotograma al siguiente; app.js la pone, deja correr la salida y recién
-   entonces oculta el overlay. */
-/* Nombres distintos a los de la entrada, a propósito: con el mismo nombre el
-   navegador no arranca una animación nueva y animationend no vuelve a sonar,
-   así que el cierre dependía siempre del temporizador de respaldo. */
-.checkout-overlay.closing {
-  animation: checkout-fondo-sale .2s ease-in both;
-}
-
-.checkout-overlay.closing .checkout-panel {
-  animation: checkout-sale .2s ease-in both;
-}
-
-@keyframes checkout-fondo-entra {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes checkout-fondo-sale {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes checkout-sale {
-  to {
-    opacity: 0;
-    transform: translateY(10px) scale(.99);
-  }
-}
-
-.checkout-panel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--paper);
-  border-radius: 18px;
-  width: 100%;
-  max-width: 470px;
-  max-height: min(780px, calc(100vh - 48px));
-  overflow: hidden;
-  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45);
-  animation: checkout-in .28s cubic-bezier(.2, .8, .3, 1);
-}
-
-@keyframes checkout-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(.985);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .checkout-step:not([hidden]),
-  .order-line.es-nueva {
-    animation: none;
-  }
-
-  /* Duración mínima en vez de none: el cierre espera a animationend, y sin
-     animación que termine se quedaría colgado del temporizador de respaldo. */
-  .checkout-overlay,
-  .checkout-panel,
-  .checkout-overlay.closing,
-  .checkout-overlay.closing .checkout-panel {
-    animation-duration: .01ms;
-  }
-}
-
-/* --- Cabecera fija: título, cerrar y los tres pasos --- */
-.checkout-head {
-  flex: none;
-  padding: 17px 22px 0;
-  background: var(--paper);
-}
-
-.checkout-eyebrow {
-  padding-right: 44px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-  opacity: .75;
-  margin: 0 0 3px;
-}
-
-.checkout-panel h3 {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 1.15;
-  color: var(--pine);
-  margin: 0;
-  padding-right: 34px;
-}
-
-.checkout-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  /* Sin este z-index la X queda medio muerta: .checkout-eyebrow lleva opacity,
-     eso le crea contexto de apilamiento y, como va después en el DOM, se pinta
-     encima del botón y se queda con los clics de su mitad superior. */
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--paper-deep);
-  color: var(--pine);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background .18s ease;
-}
-
-.checkout-close:hover {
-  background: var(--sage);
-}
-
-.checkout-close svg {
-  width: 15px;
-  height: 15px;
-}
-
-.checkout-stepper {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 13px 0 0;
-  padding: 0 0 11px;
+.ficha-datos div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
   border-bottom: 1px solid var(--accent-line);
 }
 
-.checkout-stepper li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
+.ficha-datos dt {
   font-weight: 700;
-  color: var(--muted);
-  white-space: nowrap;
 }
 
-.checkout-stepper li+li::before {
-  content: "";
-  width: 14px;
-  height: 1px;
-  background: var(--accent-line);
-  margin-right: 1px;
-}
-
-.checkout-stepper li span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  background: var(--paper-deep);
-  color: var(--muted);
-  font-size: 11.5px;
-  transition: background .2s ease, color .2s ease;
-}
-
-.checkout-stepper li.is-active {
-  color: var(--pine);
-}
-
-.checkout-stepper li.is-active span {
-  background: var(--pine);
-  color: #FFFFFF;
-}
-
-.checkout-stepper li.is-done {
-  color: var(--accent-ink);
-}
-
-.checkout-stepper li.is-done span {
-  background: var(--sage);
-  color: var(--pine-deep);
-}
-
-/* --- Cuerpo con scroll --- */
-.checkout-form {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  flex: 1;
-}
-
-.checkout-body {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 16px 22px 4px;
-}
-
-/* Los pasos entran desde display:none, así que va como animación. El
-   desplazamiento es neutro a propósito: sirve igual al avanzar que al volver. */
-.checkout-step:not([hidden]) {
-  animation: checkout-paso .3s cubic-bezier(.2, .8, .3, 1) both;
-}
-
-@keyframes checkout-paso {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-/* --- Paso 1: las piezas del pedido --- */
-.order-list {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.order-line {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 12px 9px 9px;
-  border-radius: 12px;
-  background: #FFFFFF;
-  border: 1px solid rgba(25, 83, 43, .16);
-}
-
-.order-line.es-nueva {
-  animation: order-entra .42s cubic-bezier(.2, .8, .3, 1) both;
-}
-
-@keyframes order-entra {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-    border-color: var(--sunshine);
-  }
-}
-
-.order-line img {
-  flex: none;
-  width: 50px;
-  height: 50px;
-  border-radius: 9px;
-  object-fit: cover;
-  background: var(--paper-deep);
-}
-
-.order-line-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.order-line-text strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.3;
-}
-
-.order-line-text span {
-  display: block;
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.order-line-price {
-  flex: none;
-  font-weight: 700;
-  font-size: 14.5px;
-  color: var(--pine);
-}
-
-.order-line-drop {
-  flex: none;
-  border: 0;
-  background: none;
-  padding: 4px;
-  cursor: pointer;
-  color: var(--muted);
-  line-height: 0;
-  border-radius: 6px;
-}
-
-.order-line-drop:hover {
-  color: #9B3B2F;
-  background: rgba(155, 59, 47, .08);
-}
-
-.order-line-drop svg {
-  width: 15px;
-  height: 15px;
-}
-
-/* --- Paso 1: los bonsáis que puedes sumar --- */
-.addons-title {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-  margin: 0 0 4px;
-}
-
-.addons-sub {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--muted-ink);
-  margin: 0 0 12px;
-}
-
-.addon-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.addon-row {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 8px 10px 8px 8px;
-  border-radius: 12px;
-  border: 1px solid rgba(25, 83, 43, .16);
-  background: var(--paper-deep);
-  transition: border-color .18s ease, background .18s ease;
-}
-
-.addon-row img {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  object-fit: cover;
-  background: #FFFFFF;
-}
-
-.addon-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.addon-text strong {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.3;
-}
-
-.addon-text span {
-  display: block;
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.addon-add {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid var(--pine);
-  background: transparent;
-  color: var(--pine);
-  border-radius: 99px;
-  padding: 7px 13px;
-  font-family: var(--body);
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background .18s ease, color .18s ease;
-}
-
-.addon-add svg {
-  width: 13px;
-  height: 13px;
-}
-
-.addon-add:hover {
-  background: var(--pine);
-  color: #FFFFFF;
-}
-
-.addons-more {
-  width: 100%;
-  margin-top: 10px;
-  border: 0;
-  background: none;
-  color: var(--accent-ink);
-  font-family: var(--body);
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 6px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.addons-empty {
-  font-size: 12.5px;
-  color: var(--muted-ink);
-  margin: 0;
-}
-
-/* --- Pasos 2 y 3: formulario --- */
-.checkout-step-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-  margin: 0 0 14px;
-}
-
-.checkout-step label {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 14px;
-}
-
-.checkout-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.checkout-step input[type="text"],
-.checkout-step input[type="tel"],
-.checkout-step select {
-  display: block;
-  width: 100%;
-  margin-top: 6px;
-  padding: 12px 14px;
-  border-radius: 9px;
-  border: 1px solid rgba(25, 83, 43, .25);
-  background: #FFFFFF;
-  font-family: var(--body);
-  font-size: 16px;
-  color: var(--ink);
-  box-sizing: border-box;
-}
-
-.checkout-step input:focus,
-.checkout-step select:focus {
-  outline: 2px solid var(--pine);
-  outline-offset: 1px;
-}
-
-.payment-option {
-  display: flex !important;
-  align-items: flex-start;
-  gap: 11px;
-  border: 1px solid rgba(25, 83, 43, .25);
-  border-radius: 11px;
-  padding: 13px 14px;
-  cursor: pointer;
-  margin-bottom: 10px !important;
-  font-weight: 600 !important;
-  background: #FFFFFF;
-  transition: border-color .18s ease, background .18s ease;
-}
-
-.payment-option:has(input:checked) {
-  border-color: var(--pine);
-  background: rgba(169, 199, 154, .18);
-}
-
-.payment-option input {
-  margin: 2px 0 0;
-  accent-color: var(--pine);
-  flex: none;
-}
-
-.payment-option em {
-  display: block;
-  font-style: normal;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.checkout-bank select {
-  margin-bottom: 4px;
-}
-
-.checkout-note {
-  font-size: 12.5px;
-  color: var(--muted-ink);
-  line-height: 1.5;
-  margin: 4px 0 16px;
-}
-
-/* Repaso del pedido en el último paso, para confirmar sin volver atrás */
-.checkout-recap {
-  list-style: none;
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border-radius: 11px;
-  background: var(--paper-deep);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.checkout-recap li {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  font-size: 13px;
-  color: var(--muted-ink);
-}
-
-.checkout-recap li b {
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-/* --- Pie fijo: el total y el botón, siempre visibles --- */
-.checkout-foot {
-  flex: none;
-  padding: 12px 22px 15px;
-  background: var(--paper);
-  border-top: 1px solid var(--accent-line);
-  box-shadow: 0 -10px 20px -18px rgba(0, 0, 0, .5);
-}
-
-.checkout-desglose {
-  list-style: none;
-  margin: 0 0 10px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.checkout-desglose li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 13.5px;
-  color: var(--muted-ink);
-}
-
-.checkout-desglose li b {
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.checkout-desglose .free {
-  color: var(--pine);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: .05em;
-}
-
-.checkout-desglose li.total {
-  border-top: 1px solid var(--accent-line);
-  margin-top: 3px;
-  padding-top: 8px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.checkout-desglose li.total b {
-  font-family: var(--display);
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--pine);
-}
-
-.checkout-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.checkout-foot .btn-primary {
-  flex: 1;
-  justify-content: center;
-  background: var(--accent-deep);
-  color: #FFFFFF;
-  padding: 14px 22px;
-  font-size: 15.5px;
-  box-shadow: none;
-}
-
-.checkout-foot .btn-primary:hover {
-  background: var(--pine-soft);
-}
-
-.checkout-back {
-  background: none;
-  border: 0;
-  color: var(--muted-ink);
-  font-family: var(--body);
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 6px 2px;
-  white-space: nowrap;
-}
-
-.checkout-back:hover {
-  color: var(--pine);
-}
-
-.checkout-foot-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 8px 0 0;
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-}
-
-.checkout-foot-note svg {
-  width: 13px;
-  height: 13px;
-  flex: none;
-}
-
-@media (max-width: 560px) {
-  .checkout-overlay {
-    padding: 0;
-    align-items: flex-end;
-  }
-
-  .checkout-panel {
-    max-width: none;
-    border-radius: 18px 18px 0 0;
-    max-height: 94vh;
-  }
-
-  .checkout-head {
-    padding: 18px 18px 0;
-  }
-
-  /* En el móvil se toca con el pulgar: la X necesita más superficie */
-  .checkout-close {
-    top: 12px;
-    right: 12px;
-    width: 42px;
-    height: 42px;
-  }
-
-  .checkout-body {
-    padding: 14px 18px 4px;
-  }
-
-  .checkout-foot {
-    padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
-  }
-
-  .checkout-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .checkout-panel h3 {
-    font-size: 22px;
-  }
-}
-
-.rich-footer {
-  background: var(--pine-deep);
-  color: var(--on-dark-muted);
-  padding: 64px 40px 32px;
-}
-
-.rich-footer .cols {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.4fr .8fr .8fr 1fr;
-  gap: 40px;
-}
-
-/* Sin canal de WhatsApp la cuarta columna no se imprime: el pie se reparte
-   entre tres en vez de dejar un hueco a la derecha. */
-.rich-footer .cols:not(:has(> :nth-child(4))) {
-  grid-template-columns: 1.6fr .9fr .9fr;
-}
-
-.rich-footer .brand-col strong {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 24px;
-  color: var(--on-dark);
-}
-
-.rich-footer .brand-col strong .leaf {
-  color: var(--accent);
-}
-
-.rich-footer .brand-col p {
-  margin: 14px 0 0;
+.ficha-garantia {
+  margin-top: 16px;
   font-size: 15px;
-  line-height: 1.6;
-  max-width: 34ch;
+  line-height: 1.5;
 }
 
-.rich-footer h4 {
-  font-family: var(--body);
-  color: var(--on-dark);
-  font-size: 14px;
+.ficha-mas {
+  margin-top: 24px;
+  border-top: 1px solid var(--accent-line);
+}
+
+.ficha-mas .dg-cont h3 {
+  margin-top: 16px;
+  font-size: 17px;
+}
+
+.ficha-duda {
+  margin-top: 8px;
+}
+
+.ficha-duda a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  font-weight: 600;
+}
+
+/* --- Aire entre la compra, las reseñas, los otros árboles y el pie --------- */
+
+section.ficha-resenas {
+  padding: 76px 0 0;
+}
+
+section.ficha-otros {
+  padding: 76px 0;
+}
+
+/* --- Reseñas: una grande y las demás plegadas, como en la portada ---------- */
+
+.ficha-resenas h2,
+.ficha-otros h2 {
+  margin-bottom: 24px;
+  font-size: 48px;
+  line-height: 1.02;
+}
+
+.ficha-resenas .card {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.ficha-resenas .card .stars {
+  color: var(--noche);
+}
+
+.ficha-resenas .card .quote {
+  margin: 8px 0 12px;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ficha-resenas .resenas-resto {
+  margin-top: 16px;
+  border-top: 1px solid var(--accent-line);
+}
+
+.ficha-resenas .resenas-resto > summary {
+  min-height: 56px;
   font-weight: 700;
-  margin: 0 0 12px;
 }
 
-.rich-footer .links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.resenas-mas .card .quote {
+  font-size: var(--t-texto);
+  font-weight: 400;
+  line-height: 1.45;
 }
 
-.rich-footer a {
-  color: var(--on-dark-muted);
-  text-decoration: none;
-  font-size: 14px;
+.resenas-mas .card + .card {
+  margin-top: 32px;
 }
 
-.rich-footer a:hover {
-  color: var(--accent);
+.ficha-resenas .resenas-google a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
 }
 
-.rich-footer .canal-texto {
-  font-size: 14px;
-  line-height: 1.55;
-  margin-top: 10px;
-}
+/* --- Otros árboles: en el teléfono se pasan con el dedo -------------------- */
 
-.rich-footer .canal-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 14px;
-  background: var(--accent-deep);
-  color: #FFFFFF;
-  border-radius: 100px;
-  padding: 12px 20px;
-  font-weight: 700;
-  font-size: 14px;
-  text-decoration: none;
-  transition: opacity .2s;
-}
-
-.rich-footer .canal-btn:hover {
-  opacity: .88;
-}
-
-.rich-footer .canal-btn svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-.rich-footer .social {
-  display: flex;
+.otros {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
   gap: 16px;
-  margin-top: 14px;
-  font-size: 14px;
+  margin: 0 calc(var(--margen) * -1);
+  padding: 0 var(--margen) 4px;
+  overflow-x: auto;
+  scroll-padding: 0 var(--margen);
+  scroll-snap-type: x mandatory;
 }
 
-.rich-footer .bottom {
-  max-width: 1180px;
-  margin: 44px auto 0;
-  padding-top: 22px;
-  border-top: 1px solid rgba(215, 232, 196, .14);
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  color: var(--on-dark-muted);
-  flex-wrap: wrap;
-  gap: 12px;
+.otros .bonsai-card {
+  scroll-snap-align: start;
 }
 
-@media (max-width: 900px) {
-  .rich-footer .cols {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 32px;
+@media (min-width: 600px) {
+  .otros {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
   }
 }
 
-@media (max-width: 560px) {
-  .rich-footer {
-    padding: 48px 20px 28px;
+/* --- Computadora: dos columnas; la más corta queda fija -------------------- */
+
+@media (min-width: 901px) {
+  .ficha {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: 64px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 48px 0;
   }
 
-  .rich-footer .cols {
-    grid-template-columns: 1fr;
+  .ficha-col {
+    position: sticky;
+    top: calc(var(--cabecera) + 24px);
   }
-}
 
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    overflow: visible;
+  }
 
-/* Plan B cuando el navegador bloquea la ventana de WhatsApp */
-.checkout-fallback {
-  padding: 20px 22px 26px;
-}
+  .foto {
+    height: auto;
+    aspect-ratio: 1;
+  }
 
-.checkout-fallback p {
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--ink);
-  margin: 0 0 18px;
-}
+  .foto:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 5;
+  }
 
-.checkout-fallback .checkout-step-label {
-  margin-bottom: 12px;
-}
+  /* Una sola suelta al final ocupa todo el ancho */
+  .foto:nth-child(even):last-child {
+    grid-column: 1 / -1;
+  }
 
-.checkout-fallback .btn-primary {
-  width: 100%;
-  justify-content: center;
+  .contador {
+    display: none;
+  }
+
+  .ficha-info {
+    padding: 0;
+  }
+
+  .ficha-volver {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 8px;
+    color: var(--verde);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .ficha-volver::before {
+    content: "←";
+    margin-right: 8px;
+  }
+
+  .ficha-info h1 {
+    font-size: 72px;
+  }
+
+  .ficha-precio .price-now {
+    font-size: 56px;
+  }
+
+  section.ficha-resenas {
+    padding: 120px 0 0;
+  }
+
+  section.ficha-otros {
+    padding: 120px 0;
+  }
+
+  /* Titular en las 4 columnas izquierdas, contenido en las 8 derechas */
+  .ficha-resenas .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .ficha-resenas h2,
+  .ficha-otros h2 {
+    font-size: 72px;
+  }
+
+  .ficha-resenas .card .quote {
+    font-size: 34px;
+  }
+
+  .resenas-mas .card .quote {
+    font-size: var(--t-texto);
+  }
+
+  .otros {
+    gap: 32px;
+  }
 }

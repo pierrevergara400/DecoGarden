@@ -1,0 +1,128 @@
+/* ==========================================================================
+   El rincón blanco: el árbol recortado sobre una mesa. Lo usan las fichas, las
+   páginas de los anuncios y el test. Las variables las escribe el generador
+   (piso_recorte y public/data/rincones.json). La caja necesita su alto puesto.
+   ========================================================================== */
+
+
+/* El generador pone en cada uno la caja real del recorte (--cx, --w, --alto,
+   --bajo), dónde apoya la maceta (--pie) y sus sombras (--sombra). --lado es el
+   lienzo del recorte ya agrandado y --apoyo, la altura donde queda la maceta.
+   Según la foto, además: --fondo (cuánto sobre la base empieza la mesa),
+   --baja (conjunto más abajo) y --lleno (cuánto del ancho ocupa) */
+:where(.rincon) {
+  position: relative;
+  overflow: hidden;
+}
+
+.rincon {
+  container-type: size;
+  background:
+    radial-gradient(130% 95% at 92% 12%, #fffefc 0%, #fdfaf5 42%, #f7f3eb 100%);
+}
+
+.foto.rincon {
+  background:
+    radial-gradient(130% 95% at 92% 12%, #fffefc 0%, #fdfaf5 42%, #f7f3eb 100%);
+}
+
+.rincon > img,
+.rincon::before,
+.rincon::after,
+.rincon.trio > * {
+  --lado: min(var(--lleno, 92cqw) / var(--w, .82), 81cqh / (var(--alto, .78) + var(--bajo, 0)));
+  --apoyo: calc(50cqh + (var(--alto, .78) - var(--bajo, 0)) * var(--lado) / 2 + var(--baja, 1cqh));
+}
+
+/* La superficie: su borde de atrás pasa detrás de la maceta, a media altura */
+.rincon::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--apoyo) - var(--fondo, .095) * var(--lado)) 0 0;
+  background:
+    linear-gradient(to left, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 75%),
+    linear-gradient(to bottom, rgba(234, 227, 214, 0) 0, #e7dfd0 7px, #ede7dc 30%, #f3eee5 100%);
+}
+
+/* Las sombras, en el mismo lienzo que el recorte pero detrás de él */
+.rincon::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--apoyo) - var(--pie, .9) * var(--lado));
+  left: calc(50cqw - (var(--cx, .5) + .2) * var(--lado));
+  width: calc(1.4 * var(--lado));
+  height: calc(1.1 * var(--lado));
+  background: var(--sombra, none) center / 100% 100% no-repeat;
+}
+
+.rincon.rincon > img,
+.foto.rincon img,
+.otros .rincon img,
+.dg-inner.rincon img {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--apoyo) - var(--pie, .9) * var(--lado));
+  left: calc(50cqw - var(--cx, .5) * var(--lado));
+  width: var(--lado);
+  height: var(--lado);
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* La tarjeta no se acerca al pasar el mouse: la maceta se despegaría */
+.otros .bonsai-card:hover .rincon img {
+  transform: none;
+}
+
+.rincon .badge,
+.rincon .pie-foto {
+  z-index: 2;
+}
+
+/* Ampliada: el mismo rincón, en 4:5 */
+.dg-lightbox .dg-inner.rincon {
+  width: min(100vw - 28px, (100vh - 28px) * .8, 900px);
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: zoom-out;
+}
+
+.dg-lightbox .dg-inner.rincon img {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Tres árboles sobre una sola mesa (las páginas del Set). Aquí --lado son los
+   px de 1 cm: --w, --alto, --bajo y --fondo de la escena van en cm, y cada pieza
+   trae dónde va su lienzo (--x, --y) y cuánto mide (--s). Las sombras, todas
+   debajo de las macetas: ninguna pinta sobre otra */
+.rincon.trio > img,
+.rincon.trio > span {
+  position: absolute;
+  left: calc(50cqw + var(--x) * var(--lado));
+  top: calc(var(--apoyo) + var(--y) * var(--lado));
+  width: calc(var(--s) * var(--lado));
+  height: calc(var(--s) * var(--lado));
+  max-width: none;
+}
+
+.rincon.trio > span {
+  left: calc(50cqw + (var(--x) - .2 * var(--s)) * var(--lado));
+  width: calc(1.4 * var(--s) * var(--lado));
+  height: calc(1.1 * var(--s) * var(--lado));
+  background: var(--sombra) center / 100% 100% no-repeat;
+}
+
+.rincon.trio > img {
+  z-index: 1;
+  object-fit: contain;
+}
+
+.rincon.trio > img.delante {
+  z-index: 2;
+}

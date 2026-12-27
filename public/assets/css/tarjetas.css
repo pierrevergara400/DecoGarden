@@ -1,0 +1,160 @@
+/* ==========================================================================
+   tarjetas.css: la tarjeta de un bonsái (tarjeta_home() y renderCatalog()).
+   La usan la portada y "Otros árboles" de las fichas; la rejilla la pone cada una.
+   ========================================================================== */
+
+/* container-type: el nombre se achica si la columna no le alcanza */
+.bonsai-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.shot {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--noche);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+div.shot img {
+  cursor: zoom-in;
+}
+
+a.shot:focus-visible {
+  outline: 3px solid var(--noche);
+  outline-offset: 3px;
+}
+
+.badge.sold {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radio);
+  background: var(--noche);
+  color: var(--crema);
+  font: 700 var(--t-dato) var(--body);
+}
+
+.bonsai-card .info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.bonsai-card h3 {
+  margin-top: 20px;
+  font: 900 min(33px, 9.9cqw)/1.1 var(--display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* El enlace del nombre, con 44 px para el dedo sin mover nada */
+.bonsai-card h3 a {
+  display: block;
+  margin: -4px 0;
+  padding: 4px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.frase {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 26px;
+  text-wrap: pretty;
+}
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 4px;
+  margin: 12px 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.datos .altura + .luz::before {
+  content: "· ";
+}
+
+/* Precio y botón en una fila, siempre abajo: alineados en cada fila */
+.compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: auto;
+}
+
+/* Si no cabe, "envío incluido" baja de renglón */
+.bonsai-card .price {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  min-width: 0;
+}
+
+.price b {
+  font: 900 44px/1 var(--display);
+}
+
+.price span {
+  font-size: 15px;
+}
+
+.bonsai-card .buy .btn {
+  width: auto;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 26px;
+  font-size: 17px;
+}
+
+/* "Coordinar por WhatsApp", en su propio renglón */
+.compra > .buy:has(a) {
+  flex: 1 0 100%;
+}
+
+.bonsai-card .buy a.btn {
+  width: 100%;
+}
+
+@media (max-width: 359px) {
+  .bonsai-card .buy .btn {
+    padding: 0 18px;
+  }
+}
+
+/* El Set, de borde a borde en el teléfono */
+@media (max-width: 599px) {
+  .es-set .shot {
+    margin: 0 calc(var(--margen) * -1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shot img {
+    transition: transform .3s ease;
+  }
+
+  .bonsai-card:hover .shot img {
+    transform: scale(1.03);
+  }
+}

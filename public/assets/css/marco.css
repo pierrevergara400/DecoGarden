@@ -1,0 +1,397 @@
+/* ==========================================================================
+   marco.css: la cabecera y el pie, iguales en todo el sitio. Van aparte para
+   que el test, que no carga style.css, los use también.
+   ========================================================================== */
+
+/* Lo que el pie y la cabecera necesitan donde no está style.css. Con :where no
+   pesan: donde sí está, manda style.css. */
+:where(.cab, .pie) > :where(.wrap) {
+  max-width: calc(var(--ancho) + var(--margen) * 2);
+  margin: 0 auto;
+  padding: 0 var(--margen);
+}
+
+:where(.cab) {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+:where(.pie) {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* --- El botón con flecha: píldora, texto a la izquierda y círculo a la derecha.
+   La píldora es "te lleva"; la compra es el amarillo y no usa esta pieza.
+   Sin apellido va sobre crema u hoja; --claro, sobre noche; --borde es el secundario.
+   No lleva .btn: trae todo lo suyo. El sitio donde va solo le pone el margen. */
+.btn-flecha {
+  --fondo: var(--noche);
+  --texto: var(--crema);
+  --circulo: var(--crema);
+  --flecha: var(--noche);
+  --anillo: var(--verde);
+  --giro: 0deg;
+  --avance: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 60px;
+  padding: 0 4px 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 700 17px/1.2 var(--body);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-flecha--claro {
+  --fondo: var(--crema);
+  --texto: var(--noche);
+  --circulo: var(--noche);
+  --flecha: var(--crema);
+  --anillo: var(--sol);
+}
+
+/* Sin círculo: solo el borde y la flecha. El borde cuenta en el relleno */
+.btn-flecha--borde {
+  --fondo: transparent;
+  --texto: var(--noche);
+  --circulo: transparent;
+  padding: 0 2px 0 26px;
+  border: 2px solid var(--noche);
+}
+
+/* Despliega algo más abajo: la flecha mira abajo, y arriba cuando ya está abierto */
+.btn-flecha--abajo {
+  --giro: 90deg;
+}
+
+.btn-flecha--abajo[aria-expanded="true"] {
+  --giro: -90deg;
+}
+
+.btn-flecha-circulo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--circulo);
+  color: var(--flecha);
+}
+
+.btn-flecha-circulo svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Primero gira: así "avanzar" es siempre hacia donde apunta */
+  transform: rotate(var(--giro)) translateX(var(--avance));
+}
+
+.btn-flecha:focus-visible {
+  outline: 3px solid var(--anillo);
+  outline-offset: 3px;
+}
+
+/* De 600 px en adelante ya no va de borde a borde */
+@media (min-width: 600px) {
+  .btn-flecha {
+    width: 300px;
+  }
+}
+
+@media (min-width: 900px) {
+  .btn-flecha {
+    height: 64px;
+  }
+
+  .btn-flecha-circulo {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-flecha-circulo,
+  .btn-flecha-circulo svg {
+    transition: transform .2s ease;
+  }
+
+  @media (hover: hover) {
+    .btn-flecha:hover {
+      --avance: 4px;
+    }
+
+    .btn-flecha:hover .btn-flecha-circulo {
+      transform: scale(1.06);
+    }
+  }
+}
+
+/* --- La cabecera: una sola en todo el sitio (plantillas/parciales/cabecera.html)
+   Plana, crema, 56 px. Se esconde al bajar y vuelve al subir (menu.js). */
+.cab {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  height: var(--cabecera);
+  background: var(--crema);
+  transition: transform var(--d-cab) var(--curva);
+}
+
+.cab-oculta {
+  transform: translateY(-100%);
+}
+
+.cab > .wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.cab-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+}
+
+.cab-logo img {
+  width: 9rem;
+  height: auto;
+}
+
+.mainnav {
+  display: flex;
+  gap: 28px;
+  margin-right: 20px;
+}
+
+.navlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--noche);
+  font-size: var(--t-dato);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navlink:hover {
+  color: var(--verde);
+}
+
+.cab .dg-carrito {
+  margin: 0;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--noche);
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+/* Las dos líneas se cruzan en el centro: una X */
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+@media (max-width: 899px) {
+  /* En la página el botón va antes que el menú (así el Tab entra a los enlaces);
+     a la vista queda a la derecha de "Mi pedido" */
+  .nav-toggle {
+    display: flex;
+    order: 1;
+    margin-right: -10px;
+  }
+
+  .mainnav {
+    position: absolute;
+    top: 100%;
+    right: var(--margen);
+    flex-direction: column;
+    gap: 0;
+    min-width: 220px;
+    margin: 0;
+    padding: 8px 16px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radio);
+    background: var(--crema);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--d-corta) var(--curva), transform var(--d-corta) var(--curva),
+      visibility 0s linear var(--d-corta);
+  }
+
+  .mainnav.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .navlink {
+    min-height: 48px;
+    font-size: var(--t-texto);
+  }
+}
+
+/* Con dos cifras en el contador no cabe a 320 px: queda el ícono, con el mismo
+   nombre para el lector de pantalla (aria-label) */
+@media (max-width: 359px) {
+  .cab-logo img {
+    width: 8rem;
+  }
+}
+
+/* --- El pie: uno solo (plantillas/parciales/pie.html) ----------------------- */
+.pie {
+  padding: 72px 0 32px;
+  background: var(--noche);
+  color: var(--on-dark);
+}
+
+/* "DECOGARDEN" de margen a margen: el viewBox es lo que ocupa la palabra en
+   Big Shoulders 900 a 200 px, y textLength la ajusta aunque la letra no cargue */
+.pie-marca {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--crema);
+  font: 900 200px var(--display);
+}
+
+.pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  margin-top: 40px;
+}
+
+.pie-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-dark-soft);
+  font-size: var(--t-dato);
+  text-decoration: none;
+}
+
+.pie-enlaces a:hover {
+  color: var(--crema);
+  text-decoration: underline;
+}
+
+.pie-loc {
+  margin-top: 8px;
+  color: var(--on-dark-muted);
+  font-size: var(--t-dato);
+}
+
+@media (min-width: 900px) {
+  .pie {
+    padding-top: 96px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Hasta 620 px el aviso de cookies es una franja de lado a lado (style.css): el
+   pie le deja sitio para que sus enlaces se puedan tocar */
+@media (max-width: 620px) {
+  .pie {
+    padding-bottom: calc(32px + var(--alto-cookies, 0px));
+  }
+}
+
+/* --- Movimiento -------------------------------------------------------------
+   Lo que aparece al bajar lo marca app.js: sin JavaScript todo se ve. */
+.por-aparecer {
+  opacity: 0;
+}
+
+@media print {
+  .por-aparecer {
+    opacity: 1;
+  }
+}
+
+@keyframes dg-sube {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes dg-funde {
+  from {
+    opacity: 0;
+  }
+}
+
+.aparece {
+  animation: dg-sube var(--d-aparece) var(--curva) var(--retraso, 0ms) backwards;
+}
+
+/* La foto que llega tarde (loading="lazy") no aparece de golpe */
+img.llego {
+  animation: dg-funde var(--d-cab) var(--curva);
+}
+
+/* Entre páginas, un fundido corto */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--d-corta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}

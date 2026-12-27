@@ -10,6 +10,8 @@
 # --- URLs antiguas: las escribe generar_productos.py, no las edites ---
 /producto-arbol-del-te  /bonsais/arbol-del-te  301
 /producto-arbol-del-te.html  /bonsais/arbol-del-te  301
+/producto-azalea  /bonsais/azalea  301
+/producto-azalea.html  /bonsais/azalea  301
 /producto-bequia-imperial  /bonsais/bequia-imperial  301
 /producto-bequia-imperial.html  /bonsais/bequia-imperial  301
 /producto-bequia-pequena  /bonsais/bequia-pequena  301

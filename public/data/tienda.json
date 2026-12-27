@@ -1,0 +1,340 @@
+{
+ "productos": [
+  {
+   "id": "guayacan",
+   "nombre": "Guayacán",
+   "detalle": "40 cm",
+   "precio": 30.99,
+   "imagen": "/Images/w/productos/guayacan/1-principal-160.webp",
+   "url": "/bonsais/guayacan"
+  },
+  {
+   "id": "juniperus-shakan",
+   "nombre": "Junípero Shakan",
+   "detalle": "30 cm",
+   "precio": 60.99,
+   "imagen": "/Images/w/productos/juniperus-shakan/1-principal-160.webp",
+   "url": "/bonsais/junipero-shakan"
+  },
+  {
+   "id": "bequia-pequena",
+   "nombre": "Bequia Mini, el Árbol de la Vida",
+   "detalle": "20 cm",
+   "precio": 40.99,
+   "imagen": "/Images/w/productos/bequia-pequena/1-principal-160.webp",
+   "url": "/bonsais/bequia-pequena"
+  },
+  {
+   "id": "bonsai-mini-juniperus-horizontalis",
+   "nombre": "Junípero Cascada Mini",
+   "detalle": "20 cm",
+   "precio": 25.99,
+   "imagen": "/Images/w/bonsai-junipero-cascada-mini-160.webp",
+   "url": "/bonsais/junipero-cascada-mini"
+  },
+  {
+   "id": "gardenia",
+   "nombre": "Gardenia",
+   "detalle": "25 cm",
+   "precio": 30.99,
+   "imagen": "/Images/w/productos/gardenia/1-principal-160.webp",
+   "url": "/bonsais/gardenia"
+  },
+  {
+   "id": "set-de-3",
+   "nombre": "Set de 3 bonsáis",
+   "detalle": "Junípero Shakan, Gardenia y Azalea",
+   "precio": 115,
+   "imagen": "/Images/w/productos/set-de-3/1-principal-160.webp",
+   "url": "/set-de-3",
+   "piezas": [
+    "juniperus-shakan",
+    "gardenia",
+    "azalea"
+   ]
+  },
+  {
+   "id": "arbol-del-te",
+   "nombre": "Árbol del Té o Mānuka",
+   "detalle": "20 cm",
+   "precio": 25.99,
+   "imagen": "/Images/w/tarjetas/arbol-del-te-160.webp",
+   "url": "/bonsais/arbol-del-te"
+  },
+  {
+   "id": "azalea",
+   "nombre": "Azalea",
+   "detalle": "25 cm",
+   "precio": 30,
+   "imagen": "/Images/w/productos/azalea/1-principal-160.webp",
+   "url": "/bonsais/azalea"
+  },
+  {
+   "id": "junipero-dorado",
+   "nombre": "Pino Cola de Pavo",
+   "detalle": "20 cm",
+   "precio": 30.99,
+   "imagen": "/Images/w/bonsai-junipero-dorado-160.webp",
+   "url": null
+  },
+  {
+   "id": "bosque-guayacanes",
+   "nombre": "Bosque de Guayacanes",
+   "detalle": "60 cm",
+   "precio": 55.99,
+   "imagen": "/Images/w/bonsai-bosque-guayacanes-160.webp",
+   "url": null
+  },
+  {
+   "id": "junipero-shakan-mayor",
+   "nombre": "Juniperus Estilo Shakan Mayor",
+   "detalle": "30 cm",
+   "precio": 70,
+   "imagen": "/Images/w/bonsai-junipero-shakan-mayor-160.webp",
+   "url": null
+  },
+  {
+   "id": "flor-arana",
+   "nombre": "Flor de Araña",
+   "detalle": "20 cm",
+   "precio": 35.99,
+   "imagen": "/Images/w/bonsai-flor-arana-160.webp",
+   "url": null
+  }
+ ],
+ "retirados": {
+  "bequia-imperial": "Bequia Imperial, el Árbol de la Vida"
+ },
+ "coordinados": {
+  "bequia-imperial": {
+   "aviso": "La Bequia Imperial se coordina por WhatsApp.",
+   "url": "https://wa.me/593963136655?text=Hola%20DecoGarden.%20Me%20interesa%20la%20Bequia%20Imperial%20%28%24199%2C99%2C%20con%20env%C3%ADo%20incluido%29.%20%C2%BFC%C3%B3mo%20coordinamos%20la%20entrega%3F"
+  }
+ },
+ "entrega": {
+  "transportista": "Urbano Express",
+  "domicilio": [
+   "Quito"
+  ],
+  "diasDespacho": "de lunes a miércoles",
+  "plazoDomicilio": "24 horas",
+  "plazoOficina": "hasta 72 horas",
+  "reglaDespacho": "Despachamos de lunes a miércoles. Tu pedido sale al día siguiente del pago; si pagas de miércoles a sábado, sale el lunes."
+ },
+ "ciudades": [
+  "Ambato",
+  "Babahoyo",
+  "Cayambe",
+  "Chone",
+  "Cuenca",
+  "Esmeraldas",
+  "Guaranda",
+  "Guayaquil",
+  "Ibarra",
+  "La Concordia",
+  "Lago Agrio",
+  "Latacunga",
+  "Libertad",
+  "Loja",
+  "Macas",
+  "Machala",
+  "Manta",
+  "Milagro",
+  "Orellana",
+  "Otavalo",
+  "Portoviejo",
+  "Puyo",
+  "Quevedo",
+  "Quito",
+  "Riobamba",
+  "Santo Domingo",
+  "Tena",
+  "Tulcán"
+ ],
+ "oficinas": {
+  "Ambato": [
+   {
+    "nombre": "Ambato - Primera Imprenta",
+    "direccion": "Calle Primera Imprenta entre Unidad Nacional y Filomentor Cuesta",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Babahoyo": [
+   {
+    "nombre": "Babahoyo",
+    "direccion": "Av. Sucre 520 entre 5 de junio y García Moreno. Sector Clemente Baquerizo",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Cayambe": [
+   {
+    "nombre": "Cayambe",
+    "direccion": "Calle Azcásubi N 4-70 y 24 de Mayo",
+    "horario": "Lunes a viernes de 09:00 a 12:00 y 14:00 a 17:30"
+   }
+  ],
+  "Chone": [
+   {
+    "nombre": "Chone",
+    "direccion": "Calle Rocafuerte entre Atahualpa y Vargas Torres SN, Sector centro, diagonal a la Gasolinera Chimborazo",
+    "horario": "Lunes a viernes de 09h00 a 17h30, cierre a medio día de 12h00 a 14h00"
+   }
+  ],
+  "Cuenca": [
+   {
+    "nombre": "Cuenca - Av. de los conquistadores",
+    "direccion": "Av. de los Conquistadores S/N y Bartolomé Ruiz, diagonal al Centro Educativo NOVA, sector Don Bosco",
+    "horario": "Lunes a viernes de 08h30 a 17h30"
+   }
+  ],
+  "Esmeraldas": [
+   {
+    "nombre": "Esmeraldas",
+    "direccion": "Guayas 209 entre Olmedo y Colón",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Guaranda": [
+   {
+    "nombre": "Guaranda",
+    "direccion": "Jhonson City 203 entre Sucre y Convención. Sector Monturfar, frente al Edificio Radio Surcos",
+    "horario": "Lunes a viernes de 7h30 a 08h30 en la mañana y tarde de 14h30 a 17h30"
+   }
+  ],
+  "Guayaquil": [
+   {
+    "nombre": "Guayaquil - Matriz",
+    "direccion": "Av. Juan Tanca Marengo Km 4 1/2 diagonal al parque vial Bodega Transinversa",
+    "horario": "Lunes a viernes de 08h30 a 17h30"
+   }
+  ],
+  "Ibarra": [
+   {
+    "nombre": "Ibarra",
+    "direccion": "Av. Mariano Acosta 14-77 y Cristóbal de Troya, referencia, redondel de la Madre.",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "La Concordia": [],
+  "Lago Agrio": [
+   {
+    "nombre": "Lago Agrio",
+    "direccion": "Calle La Ronda s/n y Calle Manabí esquina, diagonal a Agripac",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Latacunga": [
+   {
+    "nombre": "Latacunga",
+    "direccion": "Calle Eucalipto y Av. Unidad Nacional, sector EL NIAGARA referencia Diagonal a la fábrica PRODICEREAL",
+    "horario": "Lunes a viernes 09h00 a 17h30"
+   }
+  ],
+  "Libertad": [
+   {
+    "nombre": "Libertad",
+    "direccion": "Barrio 10 de Agosto, Calle 10ma entre 4ta y 5ta Avenida, junto al Colegio Dr. Luis Celleri",
+    "horario": "Lunes a viernes de 09h00 a 17h30, cierre a medio día de 12h00 a 14h00"
+   }
+  ],
+  "Loja": [
+   {
+    "nombre": "Loja",
+    "direccion": "Juan el Bautista y Francisco de Miranda, detrás de Iglesia Daniel Alvarez",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Macas": [
+   {
+    "nombre": "Macas",
+    "direccion": "Bolívar y 24 de Mayo frente al Consejo Provincial junto a Notaria Primera",
+    "horario": "Lunes a viernes de 7h30 a 08h30 en la mañana y tarde de 14h30 a 17h30"
+   }
+  ],
+  "Machala": [
+   {
+    "nombre": "Machala",
+    "direccion": "Páez entre 8va y 9na Norte",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Manta": [
+   {
+    "nombre": "Manta",
+    "direccion": "Av 113 calle Oliva Miranda primera transversal Multibodegas Puerto Plaza Bodegas 2 junto a Bodegas Pinturas Unidas y Pegatanke. Sector sur, Parroquia los esteros, frente a la Urb. Villas del seguro.",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Milagro": [
+   {
+    "nombre": "Milagro",
+    "direccion": "Calle Ernesto Seminario Entre García Moreno y 10 de Agosto Edf Club Rotario junto a UTPL",
+    "horario": "Lunes a viernes de 09h00 a 17h30, cierre a medio día de 12h00 a 14h00"
+   }
+  ],
+  "Orellana": [
+   {
+    "nombre": "Orellana",
+    "direccion": "Av. quito entre enrique castillo y jorge rodriguez referencia diagonal a italcompu",
+    "horario": "De 09h00 a 17h30, cierre a medio día de 12h00 a 14h00"
+   }
+  ],
+  "Otavalo": [],
+  "Portoviejo": [
+   {
+    "nombre": "Portoviejo",
+    "direccion": "Km 3 1/2 Vía a Manta, diagonal a PC Repuestos",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Puyo": [
+   {
+    "nombre": "Puyo",
+    "direccion": "Francisco de Orellana y Av Alberto Zambrano cerca al Cementerio",
+    "horario": "De 09h00 a 17h30, cierre a medio día de 12h00 a 14h00"
+   }
+  ],
+  "Quevedo": [
+   {
+    "nombre": "Quevedo",
+    "direccion": "KM 1 1/2 Vía a Valencia, Diagonal a Comisariato Devis",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Quito": [
+   {
+    "nombre": "Quito - Matriz",
+    "direccion": "Av. de las Azucenas N44-131 y Av. de los Granados",
+    "horario": "Lunes a viernes de 08h30 a 17h30"
+   }
+  ],
+  "Riobamba": [
+   {
+    "nombre": "Riobamba",
+    "direccion": "Pedro Vicente Maldonado y Manuel Albán a una cuadra de la Gasolinera La Politécnica",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Santo Domingo": [
+   {
+    "nombre": "Santo Domingo",
+    "direccion": "Sector Las Palmas Av. Santa Rosa y Padre Iturralde esquina",
+    "horario": "Lunes a viernes de 09h00 a 17h30"
+   }
+  ],
+  "Tena": [
+   {
+    "nombre": "Tena",
+    "direccion": "Barrio La Playa calle Serafin Gutierrez y Rafaela Segala diagonal al restaurante La Fogata",
+    "horario": "De 09h00 a 17h30, cierre a medio día de 12h00 a 14h00"
+   }
+  ],
+  "Tulcán": [
+   {
+    "nombre": "Tulcán",
+    "direccion": "Av. San Francisco y Av. Brasil a 50 metros de la Clínica Cesmed",
+    "horario": "Lunes a viernes de 09h00 a 17h30, cierre a medio día de 12h00 a 14h00"
+   }
+  ]
+ }
+}
