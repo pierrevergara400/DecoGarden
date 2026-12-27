@@ -4,7 +4,7 @@
    "id": "guayacan",
    "nombre": "Guayacán",
    "detalle": "40 cm",
-   "precio": 30.99,
+   "precio": 31,
    "imagen": "/Images/w/productos/guayacan/1-principal-160.webp",
    "url": "/bonsais/guayacan"
   },
@@ -12,7 +12,7 @@
    "id": "juniperus-shakan",
    "nombre": "Junípero Shakan",
    "detalle": "30 cm",
-   "precio": 60.99,
+   "precio": 61,
    "imagen": "/Images/w/productos/juniperus-shakan/1-principal-160.webp",
    "url": "/bonsais/junipero-shakan"
   },
@@ -20,7 +20,7 @@
    "id": "bequia-pequena",
    "nombre": "Bequia Mini, el Árbol de la Vida",
    "detalle": "20 cm",
-   "precio": 40.99,
+   "precio": 41,
    "imagen": "/Images/w/productos/bequia-pequena/1-principal-160.webp",
    "url": "/bonsais/bequia-pequena"
   },
@@ -28,7 +28,7 @@
    "id": "bonsai-mini-juniperus-horizontalis",
    "nombre": "Junípero Cascada Mini",
    "detalle": "20 cm",
-   "precio": 25.99,
+   "precio": 26,
    "imagen": "/Images/w/bonsai-junipero-cascada-mini-160.webp",
    "url": "/bonsais/junipero-cascada-mini"
   },
@@ -36,7 +36,7 @@
    "id": "gardenia",
    "nombre": "Gardenia",
    "detalle": "25 cm",
-   "precio": 30.99,
+   "precio": 31,
    "imagen": "/Images/w/productos/gardenia/1-principal-160.webp",
    "url": "/bonsais/gardenia"
   },
@@ -57,7 +57,7 @@
    "id": "arbol-del-te",
    "nombre": "Árbol del Té o Mānuka",
    "detalle": "20 cm",
-   "precio": 25.99,
+   "precio": 26,
    "imagen": "/Images/w/tarjetas/arbol-del-te-160.webp",
    "url": "/bonsais/arbol-del-te"
   },
@@ -81,7 +81,7 @@
    "id": "bosque-guayacanes",
    "nombre": "Bosque de Guayacanes",
    "detalle": "60 cm",
-   "precio": 55.99,
+   "precio": 56,
    "imagen": "/Images/w/bonsai-bosque-guayacanes-160.webp",
    "url": null
   },
@@ -97,7 +97,7 @@
    "id": "flor-arana",
    "nombre": "Flor de Araña",
    "detalle": "20 cm",
-   "precio": 35.99,
+   "precio": 36,
    "imagen": "/Images/w/bonsai-flor-arana-160.webp",
    "url": null
   }
@@ -108,7 +108,7 @@
  "coordinados": {
   "bequia-imperial": {
    "aviso": "La Bequia Imperial se coordina por WhatsApp.",
-   "url": "https://wa.me/593963136655?text=Hola%20DecoGarden.%20Me%20interesa%20la%20Bequia%20Imperial%20%28%24199%2C99%2C%20con%20env%C3%ADo%20incluido%29.%20%C2%BFC%C3%B3mo%20coordinamos%20la%20entrega%3F"
+   "url": "https://wa.me/593963136655?text=Hola%20DecoGarden.%20Me%20interesa%20la%20Bequia%20Imperial%20%28%24200%2C%20con%20env%C3%ADo%20incluido%29.%20%C2%BFC%C3%B3mo%20coordinamos%20la%20entrega%3F"
   }
  },
  "entrega": {
