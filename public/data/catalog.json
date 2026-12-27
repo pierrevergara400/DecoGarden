@@ -242,7 +242,8 @@
     "badgeTexto": "Disponible",
     "imagen": "Images/bonsai-junipero-shakan-mayor.webp",
     "whatsappMsg": "Hola DecoGarden, me interesa el Juniperus Estilo Shakan Mayor. Esta disponible?",
-    "fraseTarjeta": "Tronco inclinado, como si creciera contra el viento."
+    "fraseTarjeta": "Tronco inclinado, como si creciera contra el viento.",
+    "activo": false
   },
   {
     "id": "flor-arana",
